@@ -1,0 +1,559 @@
+/* HTA Probability Lab — Matrix theme v1.1.
+   Design-only, scoped to opt-in; no changes to layout, chart data or simulations. */
+html[data-theme="matrix"] {
+  --navy:#9cf5af;
+  --teal:#26ed72;
+  --amber:#cbaa59;
+  --background:#020c06;
+  --white:#092016;
+  --footer:#030e08;
+  --text:#d4e8d9;
+  --text-secondary:#afcbb8;
+  --text-muted:#90b69c;
+  --border:#236c40;
+  color-scheme:dark;
+}
+html[data-theme="matrix"] body {
+  background:#020c06;
+  color:#d4e8d9;
+}
+html[data-theme="matrix"] :is(.site-header,.site-footer) {
+  background:#04170b;
+  color:#dbf8e2;
+  border-color:#1c703c;
+  box-shadow:none;
+}
+html[data-theme="matrix"] .site-header {border-bottom:1px solid #1c703c;}
+html[data-theme="matrix"] .site-footer {border-top:1px solid #1c703c;}
+html[data-theme="matrix"] :is(.site-brand,.site-brand span,.main-navigation a,.site-footer a,.footer-bottom a) {color:#b5f6c6;}
+html[data-theme="matrix"] .site-brand svg {filter: hue-rotate(56deg) saturate(1.2);}
+html[data-theme="matrix"] :is(h1,h2,h3,h4) {color:#b9ffd0;}
+html[data-theme="matrix"] :is(.hero h1,.about-intro h1,.module-introduction h1,.ex-intro h1,.md-intro h1,.sv-intro h1,.odds-page h1,.cmp-page h1,.sc-page h1) {
+ color:#b3ffd0;
+}
+html[data-theme="matrix"] :is(.module-kicker,.module-number,.sc-eyebrow,.sc-section-label,.ex-eyebrow,.md-eyebrow,.sv-eyebrow,.hta-eyebrow,.cmp-eyebrow,.odds-kicker) {
+  color:#45ec81;
+  font-family:Menlo,Consolas,"Liberation Mono",monospace;
+  letter-spacing:.07em;
+}
+html[data-theme="matrix"] :is(.module-card,.lab-panel,.graph-panel,.result-item,.result-card,.result-panel,
+ .sv-panel,.sv-result,.sv-formula,.ex-panel,.md-panel,.md-note,.md-value,
+ .sc-question-card,.sc-results-panel,.sc-mode,.sc-setup,.sc-info,.about-section,
+ .hta-didactic,.hta-card,.info-card,.formula-card,.main-result,.chart-card,
+ .comparison-card,.preview-card,.ex-card,.cmp-panel,.odds-panel,.rr-panel,
+ .or-panel,.hta-result,.ex-callout,.ex-method-note,.sv-callout,.md-matrix,
+ .sc-result-row,.formula-panel,.cmp-highlight,.odds-explanation) {
+  background-color:#092016;
+  color:#d7e8dc;
+  border-color:#21713f;
+  border-radius:2px;
+  box-shadow:none;
+}
+html[data-theme="matrix"] :is(.module-card h3,.about-section h2,.lab-panel h3,.sv-panel h3,.ex-panel h3,.md-panel h3,.sc-question-card h3,.ex-card h3,.cmp-panel h3) {color:#b5f8c7;}
+html[data-theme="matrix"] :is(p,li,dt,dd,label,.lead,.ex-lead,.md-lead,.sv-lead,.sc-lead,.cmp-lead,.odds-lead,.ex-desc,.md-muted,.sc-small,.cmp-small,.ex-small) {color:#c3dcc9;}
+html[data-theme="matrix"] :is(.module-description,.about-section .muted-note,.sc-visual-caption) {color:#a8c8b2;}
+html[data-theme="matrix"] :is(a,.ex-back,.sv-back,.md-back,.sc-back,.odds-back,.cmp-back,.back-link) {color:#61e994;}
+html[data-theme="matrix"] a:hover {color:#c6ffda;}
+html[data-theme="matrix"] :is(.hta-section-navigation,.hta-submodule-navigation) {
+  background:transparent;
+  border-color:#24643b;
+}
+html[data-theme="matrix"] :is(.hta-section-navigation a,.hta-submodule-navigation a) {color:#a6eebc;}
+html[data-theme="matrix"] :is(.ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab) {
+  background:#0b2417;
+  color:#a9edbd;
+  border:1px solid #287546;
+  border-radius:2px;
+  box-shadow:none;
+  text-decoration:none;
+}
+html[data-theme="matrix"] :is(.ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab):hover {
+  background:#123d25;
+  color:#e2ffe9;
+}
+html[data-theme="matrix"] :is(.ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab):is(.active,[aria-current="page"]) {
+  background:#13582c;
+  color:#e5ffed;
+  border-color:#35db71;
+  box-shadow:0 0 7px rgba(32,225,105,.18);
+}
+html[data-theme="matrix"] :is(button,.reset-button,.md-btn,.sv-btn,.ex-btn,.sc-primary,.sc-secondary,.cmp-reset,.rr-btn,.odds-btn) {
+  background:#103b23;
+  color:#d5ffe0;
+  border:1px solid #309454;
+  border-radius:2px;
+  box-shadow:none;
+}
+html[data-theme="matrix"] :is(button,.reset-button,.md-btn,.sv-btn,.ex-btn,.sc-primary,.sc-secondary):hover:not(:disabled) {
+  background:#185732;
+  border-color:#43d977;
+  color:#f2fff5;
+}
+html[data-theme="matrix"] :is(button,.sc-option,.sc-mode):focus-visible,
+html[data-theme="matrix"] :is(input,select,textarea,a):focus-visible {
+  outline:2px solid #73ff9e;
+  outline-offset:2px;
+}
+html[data-theme="matrix"] :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  background:#04140c;
+  color:#e0ffe8;
+  border:1px solid #398658;
+  border-radius:2px;
+  box-shadow:none;
+}
+html[data-theme="matrix"] input[type="range"] {accent-color:#28ee70;}
+html[data-theme="matrix"] :is(input[type="checkbox"],input[type="radio"]) {accent-color:#26ed72;}
+html[data-theme="matrix"] :is(.sc-option.correct,.sc-feedback.is-correct) {
+  background:#0d3720;
+  border-color:#3ae784;
+  color:#e3ffe9;
+}
+html[data-theme="matrix"] :is(.sc-option.incorrect,.sc-feedback.is-incorrect) {
+  background:#391a1c;
+  border-color:#df7474;
+  color:#ffe4e4;
+}
+html[data-theme="matrix"] :is(.sc-option.correct,.sc-option.incorrect) :is(.sc-option-letter,.sc-option-content,.sc-option-state),
+html[data-theme="matrix"] :is(.sc-feedback-heading,.sc-feedback p,.sc-feedback-detail) {color:inherit;}
+html[data-theme="matrix"] :is(details,.rr-help,.sv-help,.ex-help) {
+  border:1px solid #286e42;
+  background:#082015;
+  color:#cee8d5;
+  border-radius:2px;
+}
+html[data-theme="matrix"] summary {color:#b8f8c9;cursor:pointer;}
+html[data-theme="matrix"] :is(table,.ex-table,.sv-table,.md-table,.rr-table,.or-table,.cmp-table) {
+  color:#d9e6db;
+  border-color:#2a6b43;
+}
+html[data-theme="matrix"] :is(th,thead th) {background:#133c27;color:#c9ffda;border-color:#2a6b43;}
+html[data-theme="matrix"] :is(td,tbody td) {border-color:#2a6b43;}
+html[data-theme="matrix"] :is(.sc-progress-bar,progress) {background:#234532;}
+html[data-theme="matrix"] #scProgressFill {background:#26ed72;}
+/* White chart surfaces retain their existing JavaScript palette and labels.
+   Dark-theme overrides never recolor chart canvases, SVG plot paths or data. */
+html[data-theme="matrix"] :is(.chart-container,.chart-wrap,.chart-frame,.chart-surface,.graph-canvas,
+ .ex-chart,.sv-chart,.md-chart,.sc-visual,.md-chart-wrap,.ex-chart-wrap,.sv-chart-wrap,
+ .graph-panel canvas,.ex-panel canvas,.sv-panel canvas,.md-panel canvas) {
+  background-color:#f8fbf9;
+  border-radius:2px;
+}
+html[data-theme="matrix"] :is(.sc-visual svg,.sc-visual svg text) {color:#173452;}
+html[data-theme="matrix"] .sc-visual-caption {color:#c0d9c7;}
+html[data-theme="matrix"] .main-navigation .theme-control select {
+  background:#071a0e;
+  color:#e6ffed;
+  border:1px solid #42b86f;
+  box-shadow:none;
+  border-radius:2px;
+}
+/* Decorative transition only; does not participate in layout or page state. */
+.hta-matrix-transition {
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  background:#020905;
+  cursor:pointer;
+  opacity:1;
+}
+.hta-matrix-transition-canvas {display:block;width:100%;height:100%;}
+@media (prefers-reduced-motion:reduce) {
+ .hta-matrix-transition {display:none;}
+}
+
+/* Matrix v1.1 — readable mathematical formulas on dark panels.
+   These are educational formula containers, NOT the Chart.js/SVG plots.
+   Unchanged for classic and oldschool themes. */
+html[data-theme="matrix"] :is(
+  .formula, .rr-equation, .hr-formula, .ex-formula, .sv-formula,
+  .rr-formula-cell, .formula-box, .odds-formula, .cmp-formula
+) {
+  background: #102b1c;
+  color: #dbffe4;
+  border-color: #32774d;
+  box-shadow: none;
+}
+html[data-theme="matrix"] :is(
+  .formula, .rr-equation, .hr-formula, .ex-formula, .sv-formula,
+  .rr-formula-cell, .formula-box, .odds-formula, .cmp-formula
+) :is(span, sub, sup, strong, em) {
+  color: inherit;
+}
+/* Retain vivid accent for worked examples while ensuring contrast. */
+html[data-theme="matrix"] :is(.formula-example,.rr-example,.hr-formula-example) {
+  color: #8cf0ab;
+}
+
+/* Matrix v1.2 / Kód — full contrast in the supplementary calculators.
+   didactic-extras.css assigns a light background to .hta-calc;
+   dark-theme text must never appear on this unchanged light surface. */
+html[data-theme="matrix"] .hta-didactic .hta-calc,
+html[data-theme="matrix"] .hta-calc {
+  background: #102b1c;
+  color: #d7e8dc;
+  border: 1px solid #286e42;
+  border-radius: 2px;
+}
+html[data-theme="matrix"] .hta-calc label,
+html[data-theme="matrix"] .hta-calc label span,
+html[data-theme="matrix"] .hta-calc strong {
+  color: #d2f5db;
+}
+html[data-theme="matrix"] .hta-calc :is(input,select,textarea) {
+  background: #04140c;
+  color: #e8ffec;
+  border-color: #398658;
+}
+html[data-theme="matrix"] .hta-calc :is(input,select,textarea)::placeholder {
+  color: #b3cbb9;
+}
+html[data-theme="matrix"] .hta-calc .hta-result,
+html[data-theme="matrix"] .hta-didactic .hta-result {
+  background: #092016;
+  color: #e0ffe8;
+  border-color: #31aa63;
+}
+html[data-theme="matrix"] .hta-table-example :is(th,td) {
+  color: #dceee1;
+  border-color: #286e42;
+}
+
+
+/* Kód v1.3 — contrast in extrapolation methodology / AIC/BIC.
+   Some section-specific styles are embedded in extrapolation.html and
+   override the general theme panels. Scope these corrections to Kód only.
+   Charts, chart legends, calculated values and all other themes unchanged. */
+html[data-theme="matrix"] .ex-fit-step {
+  background: #102b1c;
+  color: #d7e8dc;
+  border-color: #32774d;
+  border-left-color: #31aa63;
+}
+html[data-theme="matrix"] .ex-fit-step:nth-child(2) {border-left-color:#c9a15c;}
+html[data-theme="matrix"] .ex-fit-step:nth-child(3) {border-left-color:#aa8be1;}
+html[data-theme="matrix"] .ex-fit-step h3 {color:#b9ffd0;}
+html[data-theme="matrix"] .ex-fit-step p {color:#d0e3d4;}
+html[data-theme="matrix"] .ex-fit-table tr.ex-best-fit,
+html[data-theme="matrix"] .ex-fit-table tr.ex-best-fit td {
+  background:#15432a;
+  color:#e6ffec;
+}
+html[data-theme="matrix"] .ex-fit-table th {color:#c8efd2;}
+html[data-theme="matrix"] .ex-fit-table td {color:#dceee1;}
+html[data-theme="matrix"] .ex-fit-table th,
+html[data-theme="matrix"] .ex-fit-table td {border-color:#32774d;}
+html[data-theme="matrix"] .ex-callout :is(strong,b) {color:#a4f5bb;}
+html[data-theme="matrix"] .ex-callout {background:#102b1c;color:#d5e8da;}
+html[data-theme="matrix"] .ex-callout.teal {background:#0e2b1c;}
+html[data-theme="matrix"] .ex-fit-label {color:#65d993;}
+
+/* Kód v1.4 — remaining page-specific light containers.
+   Many module panels are declared in inline <style> blocks with hard-coded
+   #fff and do not use the shared panel classes. Keep these dark and legible.
+   Chart canvas and SVG output are intentionally not changed. */
+html[data-theme="matrix"] :is(
+  .ex-next, .hr-primer, .hr-panel, .hr-primer-highlight,
+  .hr-primary, .hr-live, .hr-result, .hr-note,
+  .hr-primer-content, .ex-details
+) {
+  background: #0c2518;
+  color: #dcefe1;
+  border-color: #2a7547;
+  border-radius: 2px;
+  box-shadow: none;
+}
+html[data-theme="matrix"] :is(.ex-next,.hr-primer,.hr-panel,.hr-primary,.hr-result,.hr-live,.hr-primer-highlight)
+  :is(h2,h3,h4,strong,b,summary) { color:#baf9cc; }
+html[data-theme="matrix"] :is(.ex-next,.hr-primer,.hr-panel,.hr-primary,.hr-result,.hr-live,.hr-primer-highlight)
+  :is(p,span,label,small,.ex-desc,.hr-small,.hr-primer-intro,.hr-primary-label,
+      .hr-result-label,.hr-result-note,.hr-range-labels,.hr-events) {
+  color:#c6dfce;
+}
+html[data-theme="matrix"] .hr-panel .hr-label-row label,
+html[data-theme="matrix"] .hr-panel h3,
+html[data-theme="matrix"] .hr-primer-toggle,
+html[data-theme="matrix"] .hr-primer-toggle span:first-child { color:#baf9cc; }
+html[data-theme="matrix"] .hr-panel :is(output,.hr-label-row output,.hr-primary output,.hr-result output),
+html[data-theme="matrix"] .hr-primer-toggle span:last-child { color:#70f1a0; }
+html[data-theme="matrix"] .ex-next a,
+html[data-theme="matrix"] .hr-primer a { color:#63ee95; }
+html[data-theme="matrix"] .hr-primer-toggle {
+  background:#10412a;
+  padding: 8px 10px;
+  border:1px solid #308755;
+}
+html[data-theme="matrix"] .hr-primer-highlight {
+  border-left:3px solid #40d57c;
+}
+
+/* Kód v1.5 — unified contrast for remaining interpretation, warnings and
+   self-check sections.  Original visual layout and charts are unchanged. */
+html[data-theme="matrix"] :is(
+  .hr-warning,.hr-question,.hr-interpretation-item,
+  .cmp-interpretation-card,.cmp-question,.cmp-note,.cmp-future,
+  .cmp-highlight,.cmp-feedback,.cmp-quiz .cmp-question,
+  .rr-warning,.or-warning,.odds-warning,
+  .rr-question,.or-question,.odds-question,
+  .sv-warning,.ex-warning,.ex-note,.sv-note
+) {
+  background-color:#102b1c !important;
+  color:#d8ecdd !important;
+  border-color:#36764d;
+  border-radius:2px;
+}
+html[data-theme="matrix"] :is(
+  .hr-warning,.hr-question,.hr-interpretation-item,
+  .cmp-interpretation-card,.cmp-question,.cmp-note,.cmp-future,
+  .cmp-highlight,.cmp-feedback,.rr-warning,.or-warning,.odds-warning,
+  .rr-question,.or-question,.odds-question,.sv-warning,.ex-warning,.ex-note,.sv-note
+) :is(p,span,small,em,label) {
+  color:#c9e3d0 !important;
+}
+html[data-theme="matrix"] :is(
+  .hr-warning,.hr-question,.hr-interpretation-item,
+  .cmp-interpretation-card,.cmp-question,.cmp-note,.cmp-future,
+  .cmp-highlight,.cmp-feedback,.rr-warning,.or-warning,.odds-warning,
+  .rr-question,.or-question,.odds-question,.sv-warning,.ex-warning,.ex-note,.sv-note
+) :is(h2,h3,h4,strong,b) {
+  color:#baffce !important;
+}
+/* Keep the distinctive metric accent borders, while making their copy readable. */
+html[data-theme="matrix"] .cmp-interpretation-card {
+  border-left-color:var(--metric-color,#40ba78);
+}
+html[data-theme="matrix"] .cmp-interpretation-card h3 {
+  color:#baffce !important;
+}
+/* Important inline example: comparison.html hardcodes a pale background. */
+html[data-theme="matrix"] .cmp-highlight[style] {
+  background:#102b1c !important;
+  border-left-color:#37a668;
+}
+/* All buttons in embedded quizzes must remain legible and accessible. */
+html[data-theme="matrix"] :is(.hr-answers button,.cmp-options button) {
+  background:#103b23;
+  color:#effff3;
+  border-color:#398a59;
+}
+html[data-theme="matrix"] :is(.hr-answers button,.cmp-options button):hover:not(:disabled) {
+  background:#185c35;
+  color:#ffffff;
+}
+/* Do not affect SVG/Canvas chart areas or their original colors. */
+
+
+/* Kód v1.6 – consistency pass across modules 01–05.
+   Previously unthemed, page-specific light cards and highlighted table rows
+   created pale-green-on-white contrast failures.  Keep chart surfaces and
+   chart scripts untouched; affect the opt-in matrix theme only. */
+
+/* Definition and instructional cards: RR / OR / HR overview, OR explanation,
+   Markov vs DES and interactive interpretation questions. */
+html[data-theme="matrix"] :is(
+  .cmp-definition, .odds-interpretation, .odds-comparison-note,
+  .mc-method-card, .mc-info-card, .learning-question
+) {
+  background:#102b1c !important;
+  color:#d9f1e0 !important;
+  border-color:#36764d;
+  border-radius:2px;
+  box-shadow:none;
+}
+html[data-theme="matrix"] :is(
+  .cmp-definition, .odds-interpretation, .odds-comparison-note,
+  .mc-method-card, .mc-info-card, .learning-question
+) :is(p,span,small,em,label,li) {
+  color:#c9dfcf !important;
+}
+html[data-theme="matrix"] :is(
+  .cmp-definition, .odds-interpretation, .odds-comparison-note,
+  .mc-method-card, .mc-info-card, .learning-question
+) :is(h2,h3,h4,strong,b) {
+  color:#baffce !important;
+}
+html[data-theme="matrix"] :is(
+  .cmp-definition, .odds-interpretation, .odds-comparison-note,
+  .mc-method-card, .mc-info-card, .learning-question
+) a {color:#65f1a1 !important;}
+html[data-theme="matrix"] :is(
+  .cmp-definition, .odds-interpretation, .odds-comparison-note,
+  .mc-method-card, .mc-info-card, .learning-question
+) a:hover {color:#d1ffdf !important;}
+/* Retain the three distinct metric accent stripes and make their headings
+   recognizable even when card backgrounds are all dark. */
+html[data-theme="matrix"] .cmp-definition.cmp-rr {border-top-color:#55cbd4;}
+html[data-theme="matrix"] .cmp-definition.cmp-or {border-top-color:#e0b265;}
+html[data-theme="matrix"] .cmp-definition.cmp-hr {border-top-color:#b6a0f1;}
+html[data-theme="matrix"] .cmp-definition.cmp-rr .cmp-definition-head strong {color:#81e9f0 !important;}
+html[data-theme="matrix"] .cmp-definition.cmp-or .cmp-definition-head strong {color:#f3d191 !important;}
+html[data-theme="matrix"] .cmp-definition.cmp-hr .cmp-definition-head strong {color:#d6c9ff !important;}
+html[data-theme="matrix"] .mc-method-card.markov {border-top-color:#50b9cc;}
+html[data-theme="matrix"] .mc-method-card.des {border-top-color:#ae91dd;}
+html[data-theme="matrix"] .mc-info-card:nth-child(1) {border-left-color:#50b9cc;}
+html[data-theme="matrix"] .mc-info-card:nth-child(2) {border-left-color:#e0b265;}
+html[data-theme="matrix"] .mc-info-card:nth-child(3) {border-left-color:#ae91dd;}
+/* Secondary white strips inside methodological comparison cards. */
+html[data-theme="matrix"] .mc-equation {
+  background:#071b10 !important;
+  color:#d8f7e3 !important;
+  border:1px solid #2d6e44;
+}
+html[data-theme="matrix"] .mc-equation :is(strong,span) {color:inherit !important;}
+
+/* OR: numeric ratios in the darker comparison layout must not retain
+   navy text (#173452) against a dark background. */
+html[data-theme="matrix"] .odds-comparison-head output,
+html[data-theme="matrix"] .odds-comparison-head strong,
+html[data-theme="matrix"] .odds-comparison-note strong,
+html[data-theme="matrix"] .odds-interpretation strong {
+  color:#baffce !important;
+}
+html[data-theme="matrix"] .odds-comparison-bar {background:#1b422d;}
+
+/* Markov transition matrix is built dynamically from div cells.  Its original
+   fixed light cell backgrounds have precedence over the outer .md-matrix. */
+html[data-theme="matrix"] .md-matrix > div,
+html[data-theme="matrix"] .md-matrix .md-matrix-head,
+html[data-theme="matrix"] .md-matrix .md-matrix-number {
+  background:#103321 !important;
+  color:#e3f8e8 !important;
+  border:1px solid #347c4f;
+  border-radius:2px;
+}
+html[data-theme="matrix"] .md-matrix .md-matrix-head {
+  background:#16462e !important;
+  color:#ccffda !important;
+  font-weight:700;
+}
+
+/* Selected cycle / selected model table rows: no pale backgrounds with
+   theme-global pale lettering. Avoid touching the JavaScript graph canvases. */
+html[data-theme="matrix"] :is(.md-table,.ex-table,.sv-table,.cmp-table,.rr-table,.or-table)
+  tr.highlight,
+html[data-theme="matrix"] :is(.md-table,.ex-table,.sv-table,.cmp-table,.rr-table,.or-table)
+  tr.highlight > :is(td,th),
+html[data-theme="matrix"] :is(.md-table,.ex-table,.sv-table,.cmp-table,.rr-table,.or-table)
+  tr.selected > :is(td,th),
+html[data-theme="matrix"] .md-table tr.highlight > td {
+  background:#174a2e !important;
+  color:#edfff0 !important;
+}
+html[data-theme="matrix"] .md-table :is(th,td) {color:#d9eadc;}
+
+/* In-page methodology notes often carry fixed navy inline emphasis. */
+html[data-theme="matrix"] :is(.md-note,.mc-info-card,.mc-method-card,.odds-comparison-note)
+  :is(strong,b) {color:#baffce !important;}
+html[data-theme="matrix"] .md-note {background:#102b1c;color:#d8ecdd;}
+html[data-theme="matrix"] .md-note.warn {background:#302618;border-left-color:#e0b265;}
+
+/* Generic instructional light blocks (not graph plot surfaces), with
+   page-specific classes that otherwise inherit pale text from Kód. */
+html[data-theme="matrix"] :is(
+  .interpretation-block, .odds-comparison-note, .cmp-definition,
+  .mc-method-card, .mc-info-card, .learning-question
+) :is(output) {color:#a5ffbd !important;}
+
+
+/* ===============================================================
+   KÓD v1.7 — complete contrast audit of instructional UI.
+   Only theme-specific visual colors; scientific graphs stay unchanged.
+   =============================================================== */
+
+/* Shared and page-specific instructional containers that otherwise retain
+   white/beige surfaces under pale-green theme typography. */
+html[data-theme="matrix"] :is(
+  .cmp-definition,.cmp-interpretation-card,.cmp-question,.cmp-feedback,
+  .cmp-highlight,.cmp-note,.cmp-future,.cmp-view-switch,
+  .odds-result-main,.odds-interpretation,.odds-comparison-note,
+  .odds-warning,.odds-quiz-feedback,.odds-next,
+  .or-panel,.or-primary,.or-live,.or-formula,.or-warning,.or-question,.or-next,
+  .hr-panel,.hr-primary,.hr-live,.hr-warning,.hr-question,.hr-formula,.hr-answer-feedback,.hr-footer-note,
+  .rr-live,.rr-help-content,.rr-help-tip,.rr-question,.rr-formula-cell,
+  .sv-alert,.sv-info,.sv-return,.sv-quiz,.sv-feedback,.sv-interpret-card,.sv-interpret-summary,.sv-comparison,
+  .ex-result,.ex-method-note,.ex-choice,.ex-next,.ex-fit-step,
+  .md-note,.md-value,.md-matrix,.mc-method-card,.mc-info-card,.mc-mini-result,
+  .mc-equation,.learning-question,.hta-calc,.hta-didactic,.hta-result,
+  .des-event-card,.des-timeline,.des-timeline-track,.des-history-row,
+  .sc-info,.sc-mode,.sc-setup,.sc-question-card,.sc-results-panel,
+  .sc-result-row,.sc-question-meta,.sc-feedback,.sc-option,
+  .formula,.formula-box,.formula-card
+) {
+  background-color:#102b1c !important;
+  color:#dcefe2 !important;
+  border-color:#35784f;
+}
+/* Nested headings, labels and examples: enforce accessible legibility without
+   changing chart canvas/SVG color and without hiding semantic status colors. */
+html[data-theme="matrix"] :is(
+  .cmp-definition,.cmp-interpretation-card,.cmp-question,.cmp-highlight,.cmp-future,
+  .odds-result-main,.odds-interpretation,.odds-comparison-note,.odds-warning,.odds-next,
+  .or-panel,.or-primary,.or-live,.or-formula,.or-warning,.or-question,
+  .hr-panel,.hr-primary,.hr-live,.hr-warning,.hr-question,.hr-formula,.hr-answer-feedback,
+  .rr-live,.rr-help-content,.rr-question,.rr-formula-cell,
+  .sv-alert,.sv-info,.sv-quiz,.sv-interpret-card,.sv-interpret-summary,
+  .ex-result,.ex-method-note,.ex-next,.ex-fit-step,
+  .md-note,.md-value,.mc-method-card,.mc-info-card,.mc-mini-result,.mc-equation,
+  .learning-question,.hta-calc,.hta-didactic,.hta-result,
+  .des-event-card,.des-history-row,.sc-question-card,.sc-results-panel
+) :is(h2,h3,h4,p,li,dt,dd,small,label,span,em,strong,b) {
+  color:#d4ebdb !important;
+}
+html[data-theme="matrix"] :is(
+  .cmp-definition,.cmp-interpretation-card,.odds-interpretation,.hr-warning,
+  .rr-question,.sv-quiz,.md-note,.mc-method-card,.mc-info-card,
+  .learning-question,.ex-fit-step,.sc-question-card
+) :is(h2,h3,h4) {color:#baffcb !important;}
+/* Accent labels explicitly retain useful and distinct legible colors. */
+html[data-theme="matrix"] .cmp-definition.cmp-rr .cmp-definition-head strong {color:#81e9f0 !important;}
+html[data-theme="matrix"] .cmp-definition.cmp-or .cmp-definition-head strong {color:#f3d191 !important;}
+html[data-theme="matrix"] .cmp-definition.cmp-hr .cmp-definition-head strong {color:#d6c9ff !important;}
+html[data-theme="matrix"] :is(.cmp-definition,.mc-method-card,.mc-info-card,.learning-question) a {color:#76f2a1 !important;}
+/* Pale selected/highlighted table rows are a recurring source of failures.
+   Their original light surfaces are not charts, so use deep green. */
+html[data-theme="matrix"] :is(
+  .mc-results,.md-table,.sv-table,.ex-table,.cmp-table,
+  .rr-table,.or-table,.sv-comparison-table,.ex-fit-table,
+  .hta-table-example,.sc-table
+) :is(tr.mc-result-highlight,tr.highlight,tr.selected,tr.active,tr.sv-current-row,tr.ex-best-fit),
+html[data-theme="matrix"] :is(
+  .mc-results,.md-table,.sv-table,.ex-table,.cmp-table,
+  .rr-table,.or-table,.sv-comparison-table,.ex-fit-table,
+  .hta-table-example,.sc-table
+) :is(tr.mc-result-highlight,tr.highlight,tr.selected,tr.active,tr.sv-current-row,tr.ex-best-fit) > :is(td,th),
+html[data-theme="matrix"] .mc-results tr.mc-result-highlight > :is(td,th),
+html[data-theme="matrix"] .md-table tr.highlight > :is(td,th) {
+  background:#17472d !important;
+  color:#e6f8ea !important;
+}
+html[data-theme="matrix"] :is(.mc-results,.md-table,.sv-table,.ex-table,.cmp-table,.rr-table,.or-table,.sv-comparison-table,.ex-fit-table)
+ :is(td,th) {border-color:#306846;}
+html[data-theme="matrix"] .mc-results .mc-markov {color:#83e4e7 !important;}
+html[data-theme="matrix"] .mc-results .mc-des {color:#c6aeff !important;}
+html[data-theme="matrix"] .mc-results tr.mc-result-highlight .mc-markov {color:#83e4e7 !important;}
+html[data-theme="matrix"] .mc-results tr.mc-result-highlight .mc-des {color:#c6aeff !important;}
+/* Other cell-like components that are not semantic table rows. */
+html[data-theme="matrix"] :is(.md-matrix>div,.md-matrix-head,.md-matrix-number,.md-table td,.md-table th) {
+  background-color:#102b1c !important;
+  color:#e0f7e5 !important;
+}
+html[data-theme="matrix"] :is(.md-matrix-head,.md-table th) {
+  background-color:#17442d !important;
+  color:#d7ffe2 !important;
+}
+/* Keep form controls dark/legible within the now-dark cards. */
+html[data-theme="matrix"] :is(.rr-help-content,.sv-panel,.ex-panel,.md-panel,.hr-panel,.or-panel,.odds-panel,.cmp-panel,.hta-calc)
+ :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea) {
+  background:#06190e !important;
+  color:#eaffee !important;
+  border-color:#368a58;
+}
+/* Tables inside component examples, not plot surfaces. */
+html[data-theme="matrix"] :is(.sv-comparison-table,.mc-results,.ex-fit-table,.hta-table-example) thead :is(th,td) {
+  background:#16442d !important;
+  color:#d5ffdf !important;
+}
+/* Correct/incorrect feedback must keep semantic distinctions. */
+html[data-theme="matrix"] .sc-feedback.is-correct {background:#0e3821 !important;border-color:#4ad77f;}
+html[data-theme="matrix"] .sc-feedback.is-incorrect {background:#3a2021 !important;border-color:#ee8b83;}
+html[data-theme="matrix"] .sc-option.correct {background:#0e3821 !important;border-color:#4ad77f;}
+html[data-theme="matrix"] .sc-option.incorrect {background:#3a2021 !important;border-color:#ee8b83;}

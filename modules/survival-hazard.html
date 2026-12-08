@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hazard a přežití | HTA Probability Lab</title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/survival.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+    /* Hazard a funkce přežití – doplňky 1.2 */
+
+    .sv-interpretation {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin: 18px 0;
+    }
+
+    .sv-interpret-card {
+      min-width: 0;
+      padding: 19px;
+      background: #FFFFFF;
+      border: 1px solid #DDE5E9;
+      border-left: 4px solid var(--accent);
+      border-radius: 7px;
+    }
+
+    .sv-interpret-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .sv-interpret-card p {
+      margin: 0;
+      color: #546575;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .sv-interpret-card.hazard {
+      --accent: #D0A05B;
+    }
+
+    .sv-interpret-card.survival {
+      --accent: #307A85;
+    }
+
+    .sv-interpret-card.risk {
+      --accent: #7465A3;
+    }
+
+    .sv-interpret-summary {
+      padding: 19px 22px;
+      border-left: 4px solid #307A85;
+      border-radius: 5px;
+      background: #EDF4F4;
+    }
+
+    .sv-interpret-summary strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #173452;
+      font-size: 15px;
+    }
+
+    .sv-interpret-summary p {
+      margin: 0;
+      color: #546575;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .sv-comparison {
+      padding: 20px;
+      margin-top: 19px;
+      border: 1px solid #DDE5E9;
+      border-radius: 7px;
+      background: #FFFFFF;
+    }
+
+    .sv-comparison h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .sv-comparison p {
+      margin: 0 0 14px;
+      color: #546575;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .sv-comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .sv-comparison-table th,
+    .sv-comparison-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid #E1E9EC;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sv-comparison-table th:first-child,
+    .sv-comparison-table td:first-child {
+      text-align: left;
+    }
+
+    .sv-comparison-table th {
+      color: #70808D;
+      font-size: 12px;
+    }
+
+    .sv-comparison-table tr.selected {
+      background: #EDF4F4;
+      font-weight: 700;
+    }
+
+    @media (max-width: 750px) {
+      .sv-interpretation {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="sv-page">
+<a class="sv-back" href="../index.html">
+    ← Zpět na přehled modulů
+  </a>
+<div class="sv-kicker">
+    MODUL 03 · ANALÝZA PŘEŽITÍ
+  </div>
+<h1>Hazard a funkce přežití</h1>
+<p class="sv-lead">
+    Jak souvisí okamžitá intenzita výskytu události
+    s pravděpodobností přežití? Změňte průběh hazardu
+    a sledujte, jak se mění přežití a kumulativní riziko.
+  </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#hazard">Co je hazard</a><a href="#experiment">Experiment</a><a href="#matematika">Princip výpočtu</a><a href="#interpretace">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<div class="sv-return" hidden="" id="svReturn">
+    Přišli jste z experimentu HR.
+    <a href="relative-effects/hr.html#hr-charts" id="svReturnLink">
+      ← Vrátit se ke grafům HR
+    </a>
+</div>
+<nav aria-label="Části modulu přežití" class="sv-tabs hta-submodule-navigation">
+<a class="sv-tab" href="survival.html" id="svBackKM">
+      1 · Kaplan–Meier a čtení křivky
+    </a>
+<a aria-current="page" class="sv-tab active" href="survival-hazard.html">
+      2 · Hazard a funkce přežití
+    </a>
+
+</nav>
+<!-- ====================================
+       01 / CO JE HAZARD?
+       ==================================== -->
+<section class="sv-section" id="hazard">
+<div class="sv-eyebrow">
+      01 / CO JE HAZARD?
+    </div>
+<h2>Hazard není pravděpodobnost</h2>
+<p class="sv-intro">
+      Hazard vyjadřuje okamžitou intenzitu výskytu
+      události mezi osobami, které jsou v daném
+      okamžiku stále v riziku.
+
+      Kumulativní pravděpodobnost naproti tomu říká,
+      jaká je pravděpodobnost události do určitého času.
+    </p>
+<div class="sv-grid">
+<div class="sv-panel">
+<h3>Hazard h(t)</h3>
+<div class="sv-formula">
+          h(t)
+        </div>
+<p class="sv-desc">
+          Okamžitá intenzita události.
+          Má jednotku převráceného času,
+          například rok⁻¹.
+
+          <strong>Hazard není procento.</strong>
+</p>
+</div>
+<div class="sv-panel">
+<h3>Kumulativní riziko F(t)</h3>
+<div class="sv-formula">
+          F(t) = 1 − S(t)
+        </div>
+<p class="sv-desc">
+          Pravděpodobnost, že událost nastala
+          nejpozději do času t.
+
+          Nabývá hodnot od 0 do 100 %.
+        </p>
+</div>
+</div>
+<div class="sv-alert">
+<strong>Zapamatujte si:</strong>
+      Klesající hazard neznamená klesající
+      kumulativní riziko. Události mohou
+      nadále přibývat, pouze se jejich
+      okamžitá intenzita snižuje.
+    </div>
+</section>
+<!-- ====================================
+       02 / EXPERIMENT
+       ==================================== -->
+<section class="sv-section" id="experiment">
+<div class="sv-eyebrow">
+      02 / INTERAKTIVNÍ EXPERIMENT
+    </div>
+<h2>Jak tvar hazardu ovlivňuje přežití?</h2>
+<p class="sv-intro">
+      Předpokládejme jednu sledovanou událost
+      bez konkurenčních rizik.
+
+      U všech tří modelů nastavíme stejné
+      kumulativní riziko na konci pátého roku.
+      Potom měníme tvar hazardu a porovnáváme
+      průběh během sledování.
+    </p>
+<div class="sv-grid">
+<!-- LEVÝ PANEL -->
+<div class="sv-panel">
+<h3>Vstupní parametry</h3>
+<div class="sv-field">
+<div class="sv-field-head">
+<label for="svModelRisk">
+              Kumulativní riziko za 5 let
+            </label>
+<output id="svModelRiskValue">
+              40 %
+            </output>
+</div>
+<input id="svModelRisk" max="90" min="5" step="5" type="range" value="40"/>
+</div>
+<h3>Vyberte průběh hazardu</h3>
+<div class="sv-choice" id="svShapeButtons">
+<button aria-pressed="false" data-shape="0.6" type="button">
+            Klesající hazard
+          </button>
+<button aria-pressed="true" data-shape="1" type="button">
+            Konstantní hazard
+          </button>
+<button aria-pressed="false" data-shape="1.8" type="button">
+            Rostoucí hazard
+          </button>
+</div>
+<div class="sv-chart">
+<canvas aria-label="Průběh hazardu v čase" id="svHazardChart" role="img">
+</canvas>
+</div>
+<p class="sv-note" id="svHazardText">
+          Konstantní hazard znamená stejnou
+          okamžitou intenzitu po celé sledování.
+        </p>
+</div>
+<!-- PRAVÝ PANEL -->
+<div class="sv-panel">
+<h3>Přežití a kumulativní riziko</h3>
+<div class="sv-choice" id="svViewButtons">
+<button aria-pressed="true" data-view="survival" type="button">
+            Přežití S(t)
+          </button>
+<button aria-pressed="false" data-view="risk" type="button">
+            Kumulativní riziko F(t)
+          </button>
+</div>
+<div class="sv-chart">
+<canvas aria-label="Modelový průběh přežití
+                  nebo kumulativního rizika" id="svModelChart" role="img">
+</canvas>
+</div>
+<div class="sv-field">
+<div class="sv-field-head">
+<label for="svModelTime">
+              Odečtěte hodnotu v čase
+            </label>
+<output id="svModelTimeValue">
+              3,0 roku
+            </output>
+</div>
+<input id="svModelTime" max="5" min="0" step="0.1" type="range" value="3"/>
+</div>
+<div class="sv-results">
+<div class="sv-result">
+<span>Přežití S(t)</span>
+<output id="svModelSurvival">—</output>
+</div>
+<div class="sv-result">
+<span>Riziko F(t)</span>
+<output id="svModelProbability">—</output>
+</div>
+<div class="sv-result">
+<span>Kumulativní hazard H(t)</span>
+<output id="svModelCumHazard">—</output>
+</div>
+<div class="sv-result">
+<span>Hazard h(t)</span>
+<output id="svModelHazardValue">—</output>
+</div>
+</div>
+<p class="sv-desc" id="svModelExplanation">
+</p>
+</div>
+</div>
+</section>
+<!-- ====================================
+       03 / MATEMATICKÝ PRINCIP
+       ==================================== -->
+<section class="sv-section" id="matematika">
+<div class="sv-eyebrow">
+      03 / MATEMATICKÝ PRINCIP
+    </div>
+<h2>Jak spolu veličiny souvisejí?</h2>
+<div class="sv-grid">
+<div class="sv-panel">
+<h3>Kumulativní hazard</h3>
+<div class="sv-formula">
+          H(t) = ∫₀ᵗ h(u) du
+        </div>
+<p class="sv-desc">
+          Kumulativní hazard představuje
+          nahromaděnou intenzitu události
+          od začátku sledování do času t.
+
+          Není to pravděpodobnost.
+        </p>
+</div>
+<div class="sv-panel">
+<h3>Funkce přežití</h3>
+<div class="sv-formula">
+          S(t) = exp[−H(t)]
+        </div>
+<p class="sv-desc">
+          Z kumulativního hazardu odvozujeme
+          funkci přežití.
+
+          Kumulativní riziko je pak
+          F(t) = 1 − S(t).
+        </p>
+</div>
+</div>
+<details class="sv-details">
+<summary>
+        Volitelné rozšíření: Proč mají křivky různé tvary?
+      </summary>
+<p class="sv-desc">
+        Pro konstantní hazard využíváme
+        exponenciální model.
+
+        Rostoucí a klesající hazard
+        ilustrujeme Weibullovým modelem.
+      </p>
+<div class="sv-formula">
+        S(t) = exp[−(t/θ)ᵏ]
+      </div>
+<p class="sv-desc">
+        Parametr k ovlivňuje tvar hazardu:
+
+        k = 1 znamená konstantní hazard,
+        k &gt; 1 rostoucí hazard
+        a k &lt; 1 klesající hazard.
+
+        Podrobné přizpůsobování modelů
+        pozorovaným datům zde neřešíme.
+      </p>
+</details>
+</section>
+<!-- ====================================
+       04 / DYNAMICKÁ INTERPRETACE
+       ==================================== -->
+<section class="sv-section" id="interpretace">
+<div class="sv-eyebrow">
+      04 / INTERPRETACE
+    </div>
+<h2>Jak správně interpretovat průběh hazardu?</h2>
+<p class="sv-intro">
+      Význam jednotlivých křivek závisí na
+      aktuálně zvoleném průběhu hazardu.
+
+      Změňte scénář nebo hodnocený čas
+      v experimentu výše a sledujte,
+      jak se interpretace aktualizuje.
+    </p>
+<div class="sv-interpretation">
+<div class="sv-interpret-card hazard">
+<h3>Hazard h(t)</h3>
+<p id="svInterpretHazard">
+          Okamžitá intenzita události
+          je během sledování konstantní.
+        </p>
+</div>
+<div class="sv-interpret-card survival">
+<h3>Přežití S(t)</h3>
+<p id="svInterpretSurvival">
+          Pravděpodobnost přežití
+          bez události postupně klesá.
+        </p>
+</div>
+<div class="sv-interpret-card risk">
+<h3>Kumulativní riziko F(t)</h3>
+<p id="svInterpretRisk">
+          Kumulativní pravděpodobnost
+          události postupně roste.
+        </p>
+</div>
+</div>
+<div class="sv-interpret-summary">
+<strong id="svInterpretTitle">
+        Co vyplývá z aktuálního scénáře?
+      </strong>
+<p id="svInterpretSummary">
+        I při konstantním hazardu
+        se pravděpodobnost přežití
+        v čase mění.
+      </p>
+</div>
+<div class="sv-comparison">
+<h3>Stejné pětileté riziko, rozdílný průběh</h3>
+<p>
+        Porovnejte všechny tři scénáře
+        ve stejném časovém okamžiku.
+
+        Ve všech případech je pětileté
+        kumulativní riziko shodné.
+        Rozdíl je v tom, jak se riziko
+        během pěti let postupně vytváří.
+      </p>
+<div style="overflow-x:auto">
+<table class="sv-comparison-table">
+<thead>
+<tr>
+<th>Průběh hazardu</th>
+<th>Riziko ve zvoleném čase</th>
+<th>Přežití ve zvoleném čase</th>
+</tr>
+</thead>
+<tbody>
+<tr data-compare-shape="0.6">
+<td>Klesající</td>
+<td id="svCompareRiskDecreasing">—</td>
+<td id="svCompareSurvivalDecreasing">—</td>
+</tr>
+<tr data-compare-shape="1">
+<td>Konstantní</td>
+<td id="svCompareRiskConstant">—</td>
+<td id="svCompareSurvivalConstant">—</td>
+</tr>
+<tr data-compare-shape="1.8">
+<td>Rostoucí</td>
+<td id="svCompareRiskIncreasing">—</td>
+<td id="svCompareSurvivalIncreasing">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sv-note" id="svComparisonNote">
+        Při kratším horizontu se jednotlivé
+        průběhy mohou výrazně lišit.
+      </p>
+</div>
+<div class="sv-info">
+<strong>Souvislost s HTA:</strong>
+
+      Při modelování záleží nejen na pravděpodobnosti
+      události na konci sledování, ale také na tom,
+      <strong>kdy události nastávají</strong>.
+
+      Rozdílný průběh přežití může znamenat rozdílný
+      očekávaný čas bez události, a tím i odlišné
+      náklady nebo výsledky léčby.
+
+    </div>
+</section>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Hazard, funkce přežití a RMST</h2><p>Hazard v čase t lze zapsat <strong>h(t) = f(t)/S(t)</strong>. Součin h(t)·Δt přibližuje pravděpodobnost události v krátkém intervalu u pacienta, který je v jeho počátku stále v riziku. Aby se parametr škály Weibullova modelu nepletl s intenzitou λ, označujeme jej θ.</p><p>Stejné riziko po pěti letech nevylučuje různé plochy pod křivkou přežití. Očekávaný čas bez události omezený na pět let (RMST) se proto může lišit i při stejné hodnotě S(5).</p><p><strong>Vhodné pokračování:</strong> <a href="extrapolation.html">extrapolace přežití</a>.</p></section>
+<div class="sv-footer">
+    Modul 03 · Hazard a přežití · sestavení 1.2
+  </div>
+</main>
+<script src="../js/survival-hazard.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

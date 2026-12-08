@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Čas do události v DES | HTA Probability Lab</title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/modeling.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+        /* Doplňky stránky DES – ostatní CSS neměníme */
+
+        .des-event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .des-event-card {
+            border: 1px solid #DDE5E9;
+            border-radius: 7px;
+            padding: 17px;
+            background: #fff;
+        }
+
+        .des-event-card.progress {
+            border-left: 4px solid #D0A05B;
+        }
+
+        .des-event-card.death {
+            border-left: 4px solid #8A95A3;
+        }
+
+        .des-event-card span {
+            display: block;
+            font-size: 12px;
+            color: #70808D;
+        }
+
+        .des-event-card strong {
+            display: block;
+            margin-top: 10px;
+            color: #173452;
+            font-size: 25px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .des-event-card small {
+            display: block;
+            margin-top: 8px;
+            color: #70808D;
+            line-height: 1.5;
+        }
+
+        .des-event-card.winner {
+            background: #EDF4F4;
+            border-color: #307A85;
+        }
+
+        .des-timeline {
+            position: relative;
+            min-height: 175px;
+            margin: 17px 0;
+            padding: 18px 12px 38px;
+            border: 1px solid #DDE5E9;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .des-timeline-track {
+            position: relative;
+            height: 28px;
+            margin-top: 65px;
+            border-radius: 5px;
+            background: #EDF1F3;
+            overflow: hidden;
+        }
+
+        .des-segment {
+            position: absolute;
+            top: 0;
+            height: 100%;
+        }
+
+        .des-segment.stable {
+            background: #307A85;
+        }
+
+        .des-segment.progress {
+            background: #D0A05B;
+        }
+
+        .des-marker {
+            position: absolute;
+            top: 38px;
+            width: 2px;
+            height: 65px;
+            background: #173452;
+            transform: translateX(-50%);
+        }
+
+        .des-marker span {
+            position: absolute;
+            bottom: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 7px;
+            color: #173452;
+            background: #F2F6F7;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .des-marker.death {
+            background: #8A95A3;
+        }
+
+        .des-marker.death span {
+            color: #65727F;
+        }
+
+        .des-timeline-axis {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 9px;
+            color: #70808D;
+            font-size: 11px;
+        }
+
+        .des-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 14px 0;
+            color: #546575;
+            font-size: 12px;
+        }
+
+        .des-legend i {
+            display: inline-block;
+            width: 13px;
+            height: 9px;
+            border-radius: 2px;
+            margin-right: 5px;
+        }
+
+        .des-legend .stable {
+            background: #307A85;
+        }
+
+        .des-legend .progress {
+            background: #D0A05B;
+        }
+
+        .des-legend .death {
+            background: #8A95A3;
+        }
+
+        .des-history {
+            display: grid;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .des-history-row {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr);
+            gap: 12px;
+            padding: 10px 12px;
+            background: #F3F7F8;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .des-history-row strong {
+            color: #307A85;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .des-history-row span {
+            color: #546575;
+        }
+
+        .des-patients {
+            display: grid;
+            gap: 7px;
+            margin-top: 16px;
+        }
+
+        .des-patient-row {
+            display: grid;
+            grid-template-columns: 45px minmax(0, 1fr);
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+            color: #546575;
+        }
+
+        .des-patient-bar {
+            display: flex;
+            height: 12px;
+            border-radius: 3px;
+            overflow: hidden;
+            background: #EEF1F3;
+        }
+
+        .des-patient-bar span.stable {
+            background: #307A85;
+        }
+
+        .des-patient-bar span.progress {
+            background: #D0A05B;
+        }
+
+        .des-axis-caption {
+            margin-top: 9px;
+            text-align: right;
+            font-size: 11px;
+            color: #70808D;
+        }
+
+        .des-batch-note {
+            color: #546575;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        @media (max-width: 520px) {
+
+            .des-event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .des-event-card strong {
+                font-size: 21px;
+            }
+
+            .des-history-row {
+                grid-template-columns: 66px minmax(0, 1fr);
+            }
+
+        }
+    </style>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/layout-v2-3.css?v=2.3" rel="stylesheet"/><link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="md-page">
+<a class="md-back" href="../index.html">
+        ← Zpět na přehled modulů
+    </a>
+<p class="md-eyebrow" style="margin-top:25px">
+        MODUL 05 · MARKOVOVY MODELY A DES
+    </p>
+<h1>Čas do události v DES</h1>
+<p class="md-lead">
+        Jak se z klinického hazardu stane konkrétní čas události
+        u jednotlivého pacienta? A jak z mnoha individuálních
+        pacientských historií vzniká souhrnný výsledek modelu?
+    </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#des-inputs">Vstupy</a><a href="#des-patient">Pacient</a><a href="#des-cohort">Kohorta</a><a href="#des-interpretation">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<div class="md-note">
+<strong>Zaměření této stránky:</strong>
+        Neučíme se podrobně programovat simulaci diskrétních
+        událostí (Discrete Event Simulation, DES).
+
+        Ukážeme si především, jak do ní vstupují rizika,
+        hazardy a účinky léčby a jak ovlivňují simulované
+        pacientské historie.
+
+        Náklady, utility a QALY zde neřešíme.
+    </div>
+<!-- NAVIGACE MODULU 05 -->
+<nav aria-label="Části modulu 05" class="md-tabs hta-submodule-navigation">
+<a class="md-tab" href="markov.html">
+            1 · Pravděpodobnosti v Markovově modelu
+        </a>
+<a aria-current="page" class="md-tab active" href="des.html">
+            2 · Čas do události v DES
+        </a>
+<a class="md-tab" href="modeling-comparison.html">
+            3 · Stejná data, různé přístupy
+        </a>
+
+</nav>
+<!-- ======================================
+         01 / OD HAZARDU K ČASU UDÁLOSTI
+         ====================================== -->
+<section class="md-section" id="des-inputs">
+<div class="md-eyebrow">
+            01 / OD HAZARDU K ČASU UDÁLOSTI
+        </div>
+<h2>Jak se z hazardu stane konkrétní čas?</h2>
+<p class="md-intro">
+            Ve stabilním stavu mohou nastat dvě konkurenční
+            události: progrese a úmrtí.
+
+            Každé události přiřadíme intenzitu (hazard)
+            a vylosujeme čas jejího možného výskytu.
+
+            Nastane ta událost, jejíž čas je kratší.
+        </p>
+<div class="md-grid">
+<!-- KLINICKÉ VSTUPY -->
+<div class="md-panel">
+<h3>Klinické vstupy</h3>
+<div class="des-input-fields-grid"><div class="md-field">
+<div class="md-field-head">
+<label for="desProgress">
+                            Roční riziko progrese (samostatně)
+                        </label>
+<output id="desProgressOut">
+                            20 %
+                        </output>
+</div>
+<input id="desProgress" max="60" min="1" step="1" type="range" value="20"/>
+</div><div class="md-field">
+<div class="md-field-head">
+<label for="desDeathStable">
+                            Roční riziko úmrtí ve stabilním stavu
+                            (samostatně)
+                        </label>
+<output id="desDeathStableOut">
+                            5 %
+                        </output>
+</div>
+<input id="desDeathStable" max="40" min="1" step="1" type="range" value="5"/>
+</div><div class="md-field">
+<div class="md-field-head">
+<label for="desDeathProgress">
+                            Roční riziko úmrtí po progresi
+                        </label>
+<output id="desDeathProgressOut">
+                            12 %
+                        </output>
+</div>
+<input id="desDeathProgress" max="60" min="1" step="1" type="range" value="12"/>
+</div><div class="md-field">
+<div class="md-field-head">
+<label for="desHR">
+                            HR progrese při léčbě
+                        </label>
+<output id="desHROut">
+                            0,70
+                        </output>
+</div>
+<input id="desHR" max="1.50" min="0.30" step="0.05" type="range" value="0.70"/>
+</div></div>
+<label class="md-check">
+<input id="desTreated" type="checkbox"/>
+
+                    Použít léčbu (HR na hazard progrese)
+
+                </label>
+<div class="md-field" style="margin-top:22px">
+<div class="md-field-head">
+<label for="desHorizon">
+                            Horizont simulace
+                        </label>
+<output id="desHorizonOut">
+                            10 let
+                        </output>
+</div>
+<input id="desHorizon" max="30" min="1" step="1" type="range" value="10"/>
+</div>
+<div class="md-actions">
+<button class="md-btn alt" id="desReset" type="button">
+                        Obnovit výchozí údaje
+                    </button>
+</div>
+<p class="md-muted">
+                    Vstupní rizika jsou syntetická.
+                    Odpovídají riziku při samostatném
+                    působení dané příčiny.
+
+                    Pro DES se převádějí na konstantní
+                    intenzity událostí.
+                </p>
+</div>
+<!-- HAZARD A ČEKACÍ ČAS -->
+<div class="md-panel">
+<h3>Od ročního rizika k čekacímu času</h3>
+<div class="md-values">
+<div class="md-value">
+<span>Hazard progrese</span>
+<output id="desRateProgress">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Hazard úmrtí ve stabilním stavu
+                        </span>
+<output id="desRateDeathStable">
+                            —
+                        </output>
+</div>
+</div>
+<div class="md-note" style="margin-top:18px">
+<strong>Princip:</strong>
+
+                    Vyšší hazard znamená, že událost
+                    má tendenci nastat dříve.
+
+                    Neznamená to však, že u každého
+                    pacienta nastane ve stejném čase.
+
+                </div>
+<details class="md-sectiondetails">
+<summary>
+                        Jak náhodně generujeme čas do události?
+                    </summary>
+<p class="md-micro">
+                        Při konstantním hazardu λ používáme
+                        exponenciální rozdělení.
+
+                        Z náhodného čísla U z intervalu (0, 1)
+                        získáme čas:
+                    </p>
+<p class="md-micro">
+<strong>T = −ln(U) / λ</strong>
+</p>
+<p class="md-micro">
+                        Při dvou konkurenčních událostech
+                        generujeme dva potenciální časy.
+                        První z nich určuje následující
+                        událost pacienta.
+                    </p>
+</details>
+<div class="md-note warn" style="margin-top:17px">
+<strong>Vztah k Markovovu modelu:</strong>
+
+                    Používáme stejné intenzity přechodů
+                    jako na předchozí stránce.
+
+                    Rozdíl je ve způsobu reprezentace:
+                    Markovův kohortový výpočet pracuje
+                    s očekávanými podíly,
+                    DES generuje individuální časy událostí.
+
+                </div>
+</div>
+</div>
+</section>
+<!-- ======================================
+         02 / SIMULACE JEDNOHO PACIENTA
+         ====================================== -->
+<section class="md-section" id="des-patient">
+<div class="md-eyebrow">
+            02 / SIMULACE JEDNOHO PACIENTA
+        </div>
+<h2>Která událost nastane jako první?</h2>
+<p class="md-intro">
+            Pacient začíná ve stabilním stavu.
+
+            Simulace mu vylosuje čas do progrese
+            a čas do úmrtí ze stabilního stavu.
+            Kratší čas určí další událost.
+
+            Pokud pacient progreduje, vylosujeme
+            nový čas do úmrtí odpovídající stavu
+            po progresi.
+        </p>
+<div class="md-panel">
+<div class="md-actions">
+<button class="md-btn" id="desNewPatient" type="button">
+                    Simulovat dalšího pacienta
+                </button>
+<button class="md-btn alt" id="desReplayPatient" type="button">
+                    Zobrazit průběh krok po kroku
+                </button>
+<button class="md-btn alt" id="desPatientFull" type="button">
+                    Celá historie
+                </button>
+</div>
+<!-- KONKURENČNÍ UDÁLOSTI -->
+<div class="des-event-grid">
+<div class="des-event-card progress" id="desProgressCard">
+<span>
+                        Potenciální čas do progrese
+                    </span>
+<strong id="desWaitProgress">
+                        —
+                    </strong>
+<small>
+                        Losováno ze stabilního stavu
+                    </small>
+</div>
+<div class="des-event-card death" id="desDeathCard">
+<span>
+                        Potenciální čas do úmrtí
+                    </span>
+<strong id="desWaitDeath">
+                        —
+                    </strong>
+<small>
+                        Losováno ze stabilního stavu
+                    </small>
+</div>
+</div>
+<div aria-live="polite" class="md-note" id="desWinnerText">
+                —
+            </div>
+<!-- ČASOVÁ OSA -->
+<h3 style="margin-top:24px">
+                Pacientská časová osa
+            </h3>
+<div class="des-timeline">
+<div class="des-timeline-track" id="desTimelineTrack">
+</div>
+<div id="desTimelineMarkers">
+</div>
+<div class="des-timeline-axis">
+<span>0</span>
+<span id="desTimelineMiddle">
+                        5 let
+                    </span>
+<span id="desTimelineEnd">
+                        10 let
+                    </span>
+</div>
+</div>
+<div class="des-legend">
+<span>
+<i class="stable"></i>
+                    Stabilní stav
+                </span>
+<span>
+<i class="progress"></i>
+                    Progrese
+                </span>
+<span>
+<i class="death"></i>
+                    Úmrtí
+                </span>
+</div>
+<div class="des-history" id="desHistory">
+</div>
+<p class="md-muted">
+                Čas události může ležet za nastaveným
+                horizontem. Takovou událost v rámci
+                modelu nepozorujeme.
+
+                Neznamená to, že pacient nikdy
+                neprogreduje nebo nezemře.
+            </p>
+</div>
+</section>
+<!-- ======================================
+         03 / SIMULACE VÍCE PACIENTŮ
+         ====================================== -->
+<section class="md-section" id="des-cohort">
+<div class="md-eyebrow">
+            03 / SIMULACE VÍCE PACIENTŮ
+        </div>
+<h2>Jak vzniká výsledek celé simulace?</h2>
+<p class="md-intro">
+            U každého pacienta generujeme individuální
+            historii. Z těchto historií následně vypočítáme
+            souhrnné výsledky.
+
+            Při opakování náhodné simulace
+            se mohou mírně lišit.
+        </p>
+<div class="md-grid">
+<!-- VELIKOST KOHORTY -->
+<div class="md-panel">
+<h3>
+                    Nastavení simulované populace
+                </h3>
+<div class="md-choice">
+<label for="desCohortSize" style="font-size:13px;font-weight:700">
+                        Počet pacientů:
+                    </label>
+<select id="desCohortSize">
+<option value="10">
+                            10
+                        </option>
+<option value="100">
+                            100
+                        </option>
+<option selected="" value="1000">
+                            1 000
+                        </option>
+<option value="5000">
+                            5 000
+                        </option>
+</select>
+</div>
+<div class="md-actions">
+<button class="md-btn" id="desRunCohort" type="button">
+                        Spustit simulaci
+                    </button>
+</div>
+<div class="md-values">
+<div class="md-value">
+<span>
+                            Pacienti naživu na konci horizontu
+                        </span>
+<output id="desAlive">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Pacienti s progresí během horizontu
+                        </span>
+<output id="desProgressed">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Pacienti zemřelí během horizontu
+                        </span>
+<output id="desDeaths">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Průměrný čas naživu
+                        </span>
+<output id="desMeanAliveTime">
+                            —
+                        </output>
+</div>
+</div>
+<div class="md-note" id="desCohortExplanation" style="margin-top:18px">
+                    —
+                </div>
+<p class="md-muted">
+                    Počet pacientů s progresí znamená
+                    všechny, kteří během sledování
+                    progredovali, včetně těch,
+                    kteří následně zemřeli.
+                </p>
+</div>
+<!-- GRAF KOHORTY -->
+<div class="md-panel">
+<h3>
+                    Vývoj pacientů ve stavech
+                </h3>
+<div class="md-chart">
+<canvas aria-label="Vývoj pacientů v jednotlivých zdravotních stavech" id="desCohortChart" role="img">
+</canvas>
+</div>
+<p class="md-muted">
+                    Jde o realizaci jedné náhodné simulace.
+
+                    Větší počet pacientů obvykle vede
+                    k hladšímu průběhu a menším relativním
+                    náhodným výkyvům.
+                </p>
+</div>
+</div>
+<!-- INDIVIDUÁLNÍ HISTORIE -->
+<div class="md-panel" style="margin-top:19px">
+<h3>
+                Ukázka individuálních pacientských historií
+            </h3>
+<p class="md-micro">
+                Každý vodorovný pruh představuje jednoho pacienta.
+
+                Zelenomodrá část znamená čas ve stabilním stavu,
+                žlutá čas po progresi.
+
+                Po úmrtí už další čas ve zdravotním stavu
+                nezapočítáváme.
+            </p>
+<div class="des-patients" id="desPatientRows">
+</div>
+<div class="des-axis-caption" id="desPatientAxis">
+                Čas od 0 do 10 let
+            </div>
+</div>
+</section>
+<!-- ======================================
+         04 / INTERPRETACE
+         ====================================== -->
+<section class="md-section" id="des-interpretation">
+<div class="md-eyebrow">
+            04 / INTERPRETACE
+        </div>
+<h2>Co nám DES ukazuje o klinických datech?</h2>
+<div class="md-halves">
+<div class="md-panel">
+<h3>
+                    Stejný hazard, různí pacienti
+                </h3>
+<p class="md-micro">
+                    Dva pacienti se stejnými klinickými
+                    vstupy nemusí mít stejný průběh
+                    onemocnění.
+
+                    Jejich časy událostí jsou náhodné
+                    realizace daných pravděpodobnostních
+                    rozdělení.
+                </p>
+<p class="md-micro">
+                    To neznamená, že vstupní data
+                    nejsou důležitá.
+
+                    Právě tato data určují rozdělení,
+                    ze kterých individuální časy generujeme.
+                </p>
+</div>
+<div class="md-panel">
+<h3>
+                    Stejné vstupy jako v Markovově modelu
+                </h3>
+<p class="md-micro">
+                    DES nepotřebuje pevné modelové cykly.
+
+                    Pro pacienty generuje konkrétní časy
+                    událostí a posouvá simulační čas
+                    mezi událostmi.
+                </p>
+<p class="md-micro">
+                    Při stejných hazardech a dostatečném
+                    počtu simulovaných pacientů by souhrnné
+                    výsledky měly být blízké očekávaným
+                    výsledkům odpovídajícího
+                    kohortového modelu.
+                </p>
+</div>
+</div>
+<div class="md-note warn" style="margin-top:19px">
+<strong>Metodické omezení:</strong>
+
+            Tento příklad používá konstantní hazardy
+            a jednoduchou posloupnost zdravotních stavů.
+
+            Neřeší čekací fronty, omezené kapacity,
+            komplexní historii pacienta ani časově
+            proměnlivé intenzity.
+
+            DES zde používáme k vysvětlení,
+            jak klinické parametry vytvářejí časy událostí.
+
+        </div>
+</section>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Časová závislost a historie pacienta</h2><p>V tomto syntetickém DES experimentu jsou hazardy konstantní a čekací časy exponenciální. U Weibullova či jiného časově proměnlivého rozdělení bychom losovali čas do události odpovídající konkrétní funkci přežití. Délka času od poslední události může být v individuální simulaci přímo součástí pacientské historie.</p></section>
+<div class="md-foot">
+        Modul 05 · Čas do události v DES · sestavení 1.1 ·
+        syntetická data
+    </div>
+</main>
+<script src="../js/modeling-core.js?v=2.2"></script>
+<script src="../js/des.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

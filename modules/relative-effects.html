@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RR, OR a HR | HTA Probability Lab</title>
+
+    <meta name="description"
+          content="Interaktivní výukový modul zaměřený na relativní riziko, poměr šancí, poměr hazardů a jejich interpretaci.">
+
+    <!-- Společná grafická identita -->
+    <link rel="stylesheet" href="../css/home.css?v=2.2">
+
+    <!-- Styly modulu RR, OR a HR -->
+    <link rel="stylesheet" href="../css/relative-effects.css?v=2.2">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/ui-refinements.css?v=2.2">
+<link rel="stylesheet" href="../css/didactic-extras.css?v=2.2">
+    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+
+<body>
+
+    <!-- ======================================
+         IKONY PODMODULŮ
+         ====================================== -->
+
+    <svg class="svg-definitions"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+        <!-- RR: dvě skupiny s odlišným rizikem -->
+        <symbol id="icon-rr" viewBox="0 0 48 48">
+            <path d="M5 41V7"></path>
+            <path d="M5 41h38"></path>
+            <rect x="12" y="14"
+                  width="10" height="27" rx="1"></rect>
+            <rect x="29" y="25"
+                  width="10" height="16" rx="1"></rect>
+        </symbol>
+
+        <!-- OR: šance a poměr -->
+        <symbol id="icon-or" viewBox="0 0 48 48">
+            <circle cx="13" cy="14" r="5"></circle>
+            <circle cx="35" cy="14" r="5"></circle>
+            <circle cx="13" cy="35" r="5"></circle>
+            <circle cx="35" cy="35" r="5"></circle>
+            <path d="M20 14h8"></path>
+            <path d="M20 35h8"></path>
+            <path d="M24 20v9"></path>
+        </symbol>
+
+        <!-- HR: dvě křivky přežití -->
+        <symbol id="icon-hr" viewBox="0 0 48 48">
+            <path d="M5 6v36h38"></path>
+            <path d="M9 11c9 3 16 13 33 27"></path>
+            <path d="M9 11c12 1 23 9 33 18"></path>
+        </symbol>
+
+        <!-- Porovnání -->
+        <symbol id="icon-comparison" viewBox="0 0 48 48">
+            <path d="M8 7v34"></path>
+            <path d="M24 7v34"></path>
+            <path d="M40 7v34"></path>
+            <path d="M3 15h10"></path>
+            <path d="M19 25h10"></path>
+            <path d="M35 35h10"></path>
+            <circle cx="8" cy="15" r="3"></circle>
+            <circle cx="24" cy="25" r="3"></circle>
+            <circle cx="40" cy="35" r="3"></circle>
+        </symbol>
+
+        <!-- Šipka na kartě -->
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+        </symbol>
+
+    </svg>
+
+
+    <!-- ======================================
+         HORNÍ NAVIGACE
+         ====================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+            <a href="../index.html" class="site-brand">
+
+                <svg class="brand-symbol"
+                     viewBox="0 0 50 38"
+                     aria-hidden="true">
+
+                    <path d="M3 5h11v7h10v8h10v8h12"
+                          fill="none"
+                          stroke="#83D6CD"
+                          stroke-width="2.8"></path>
+
+                    <circle cx="34" cy="28" r="3.2"
+                            fill="#D0A05B"></circle>
+
+                </svg>
+
+                <span>Interaktivní výuková laboratoř</span>
+
+            </a>
+
+            <nav class="main-navigation"
+                 aria-label="Hlavní navigace">
+
+                <a href="../index.html#moduly">
+                    Moduly
+                </a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+
+                <a href="../o-projektu.html">
+                    O projektu
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         HLAVNÍ OBSAH
+         ====================================== -->
+
+    <main class="container relative-effects-page">
+
+        <!-- ÚVOD -->
+
+        <section class="relative-effects-intro">
+
+            <a href="../index.html#moduly" class="back-link">
+                ← Zpět na výukové moduly
+            </a>
+
+            <div class="module-kicker">
+                MODUL 02 / 06
+            </div>
+
+            <h1>RR, OR a HR</h1>
+
+            <p class="module-lead">
+                Míry relativního účinku pomáhají vyjádřit
+                rozdíly mezi skupinami pacientů.
+                Relativní riziko, poměr šancí a poměr
+                hazardů však popisují odlišné veličiny
+                a nejsou vzájemně zaměnitelné.
+            </p>
+
+            <p class="module-description">
+                Vyberte si jednu z oblastí a prostřednictvím
+                interaktivních experimentů prozkoumejte
+                matematické vztahy, interpretaci výsledků
+                a jejich význam pro hodnocení zdravotnických
+                technologií a zdravotně-ekonomické modelování.
+            </p>
+
+        </section>
+
+
+        <!-- ROZCESTNÍK PODMODULŮ -->
+
+        <section class="relative-effects-modules"
+                 id="podmoduly">
+
+            <div class="section-heading">
+
+                <h2>Výukové nástroje</h2>
+
+                <span>Vyberte si téma</span>
+
+            </div>
+
+
+            <div class="effects-grid">
+
+                <!-- ==================================
+                     01 / RELATIVNÍ RIZIKO
+                     ================================== -->
+
+                <a class="module-card effects-card"
+                   href="relative-effects/rr.html">
+
+                    <div class="card-top">
+
+                        <svg class="module-icon"
+                             aria-hidden="true">
+                            <use href="#icon-rr"></use>
+                        </svg>
+
+                        <span class="module-number">
+                            01 / 04
+                        </span>
+
+                    </div>
+
+                    <div class="effects-card-content">
+
+                        <h3>Relativní riziko (RR)</h3>
+
+                        <p>
+                            Vztah mezi relativním a absolutním
+                            rizikem, výchozí riziko, relativní
+                            a absolutní snížení rizika a NNT.
+                        </p>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ==================================
+                     02 / POMĚR ŠANCÍ
+                     ================================== -->
+
+                <a class="module-card effects-card"
+                   href="relative-effects/or.html">
+
+                    <div class="card-top">
+
+                        <svg class="module-icon"
+                             aria-hidden="true">
+                            <use href="#icon-or"></use>
+                        </svg>
+
+                        <span class="module-number">
+                            02 / 04
+                        </span>
+
+                    </div>
+
+                    <div class="effects-card-content">
+
+                        <h3>Poměr šancí (OR)</h3>
+
+                        <p>
+                            Rozdíl mezi rizikem a šancí,
+                            interpretace OR a převod
+                            na absolutní riziko při známém
+                            výchozím riziku.
+                        </p>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ==================================
+                     03 / POMĚR HAZARDŮ
+                     ================================== -->
+
+                <a class="module-card effects-card"
+                   href="relative-effects/hr.html">
+
+                    <div class="card-top">
+
+                        <svg class="module-icon"
+                             aria-hidden="true">
+                            <use href="#icon-hr"></use>
+                        </svg>
+
+                        <span class="module-number">
+                            03 / 04
+                        </span>
+
+                    </div>
+
+                    <div class="effects-card-content">
+
+                        <h3>Poměr hazardů (HR)</h3>
+
+                        <p>
+                            Intenzita rizika v čase,
+                            funkce přežití, interpretace HR
+                            a předpoklad proporcionálních
+                            hazardů.
+                        </p>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+
+                    </div>
+
+                </a>
+
+
+                <!-- ==================================
+                     04 / POROVNÁNÍ
+                     ================================== -->
+
+                <a class="module-card effects-card"
+                   href="relative-effects/comparison.html">
+
+                    <div class="card-top">
+
+                        <svg class="module-icon"
+                             aria-hidden="true">
+                            <use href="#icon-comparison"></use>
+                        </svg>
+
+                        <span class="module-number">
+                            04 / 04
+                        </span>
+
+                    </div>
+
+                    <div class="effects-card-content">
+
+                        <h3>Porovnání RR, OR a HR</h3>
+
+                        <p>
+                            Porovnání jednotlivých měr
+                            relativního účinku, jejich
+                            interpretace a důsledků
+                            použití ve zdravotně-ekonomických
+                            modelech.
+                        </p>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <svg aria-hidden="true">
+                            <use href="#icon-arrow"></use>
+                        </svg>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================
+         FAKULTNÍ ZÁPATÍ
+         ====================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="faculty-mark"
+                     aria-hidden="true">
+                    ČVUT
+                </div>
+
+                <div class="faculty-information">
+
+                    <h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+
+                    <p>
+                        České vysoké učení technické v Praze
+                    </p>
+
+                    <p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    HTA Probability Lab · FBMI ČVUT
+                </span>
+
+                <nav aria-label="Odkazy v zápatí">
+
+                    <a href="../index.html">
+                        Úvodní stránka
+                    </a>
+
+                    <a href="../o-projektu.html">
+                        O projektu
+                    </a>
+
+                    <a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+
+                    <a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

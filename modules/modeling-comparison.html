@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Markov versus DES | HTA Probability Lab</title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/modeling.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+        /* Styly specifické pro srovnávací stránku */
+
+        .mc-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .mc-method-card {
+            padding: 20px;
+            border: 1px solid #DDE5E9;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .mc-method-card.markov {
+            border-top: 4px solid #307A85;
+        }
+
+        .mc-method-card.des {
+            border-top: 4px solid #7465A3;
+        }
+
+        .mc-method-card h3 {
+            margin: 0 0 10px;
+        }
+
+        .mc-method-card p {
+            margin: 0;
+            color: #546575;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        .mc-method-kicker {
+            display: block;
+            margin-bottom: 8px;
+            color: #70808D;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .8px;
+        }
+
+        .mc-results {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .mc-results th,
+        .mc-results td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #E1E9EC;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mc-results th:first-child,
+        .mc-results td:first-child {
+            text-align: left;
+        }
+
+        .mc-results thead th {
+            color: #70808D;
+            font-size: 12px;
+        }
+
+        .mc-results .mc-markov {
+            color: #307A85;
+            font-weight: 700;
+        }
+
+        .mc-results .mc-des {
+            color: #7465A3;
+            font-weight: 700;
+        }
+
+        .mc-result-highlight {
+            background: #F3F7F8;
+        }
+
+        .mc-info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .mc-info-card {
+            padding: 17px;
+            border: 1px solid #DDE5E9;
+            border-left: 3px solid #307A85;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .mc-info-card:nth-child(2) {
+            border-left-color: #D0A05B;
+        }
+
+        .mc-info-card:nth-child(3) {
+            border-left-color: #7465A3;
+        }
+
+        .mc-info-card h3 {
+            margin: 0 0 9px;
+            font-size: 15px;
+        }
+
+        .mc-info-card p {
+            margin: 0;
+            color: #546575;
+            font-size: 12px;
+            line-height: 1.75;
+        }
+
+        .mc-equation {
+            margin: 14px 0;
+            padding: 14px;
+            border-radius: 5px;
+            background: #F3F7F8;
+            color: #173452;
+            font-size: 15px;
+            text-align: center;
+            font-weight: 650;
+        }
+
+        .mc-mini-results {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .mc-mini-result {
+            padding: 14px;
+            border-radius: 6px;
+            background: #F3F7F8;
+        }
+
+        .mc-mini-result span {
+            display: block;
+            color: #70808D;
+            font-size: 12px;
+        }
+
+        .mc-mini-result strong {
+            display: block;
+            margin-top: 7px;
+            color: #173452;
+            font-size: 21px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 800px) {
+            .mc-comparison-grid,
+            .mc-info-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .mc-mini-results {
+                grid-template-columns: 1fr;
+            }
+
+            .mc-results {
+                min-width: 490px;
+            }
+        }
+    </style>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="md-page">
+<a class="md-back" href="../index.html">
+        ← Zpět na přehled modulů
+    </a>
+<p class="md-eyebrow" style="margin-top:25px">
+        MODUL 05 · MARKOVOVY MODELY A DES
+    </p>
+<h1>Stejná klinická data, různé modelovací přístupy</h1>
+<p class="md-lead">
+        Jak se liší výsledky kohortového Markovova modelu
+        a simulace diskrétních událostí (DES), pokud
+        oba modely využívají stejné klinické vstupy?
+    </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#mc-introduction">Úvod</a><a href="#mc-inputs">Experiment</a><a href="#mc-results">Výsledky</a><a href="#mc-experiments">Co vyzkoušet</a><a href="#mc-conclusion">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<div class="md-note">
+<strong>Cíl experimentu:</strong>
+        Neukazujeme, která modelovací technika je obecně lepší.
+        Zkoumáme, jak lze stejné pravděpodobnosti a hazardy
+        využít ve dvou přístupech a proč se jejich výsledky
+        mohou mírně lišit. Náklady, utility a QALY
+        nejsou součástí tohoto experimentu.
+    </div>
+<nav aria-label="Části modulu 05" class="md-tabs hta-submodule-navigation">
+<a class="md-tab" href="markov.html">
+            1 · Pravděpodobnosti v Markovově modelu
+        </a>
+<a class="md-tab" href="des.html">
+            2 · Čas do události v DES
+        </a>
+<a aria-current="page" class="md-tab active" href="modeling-comparison.html">
+            3 · Stejná data, různé přístupy
+        </a>
+
+</nav>
+<!-- ==================================
+         01 / DVA PŘÍSTUPY
+         ================================== -->
+<section class="md-section" id="mc-introduction">
+<div class="md-eyebrow">
+            01 / JEDNA KLINICKÁ SITUACE
+        </div>
+<h2>Dva způsoby simulace stejného procesu</h2>
+<p class="md-intro">
+            Oba modely používají tři zdravotní stavy:
+            stabilní onemocnění, progresi a úmrtí.
+            Z výchozího stabilního stavu může pacient
+            progredovat nebo zemřít. Po progresi
+            může následně zemřít.
+        </p>
+<div class="mc-comparison-grid">
+<div class="mc-method-card markov">
+<span class="mc-method-kicker">
+                    KOHORTOVÝ MARKOVŮV MODEL
+                </span>
+<h3>Očekávaný vývoj celé kohorty</h3>
+<p>
+                    Model vypočítává očekávané zastoupení
+                    pacientů v jednotlivých zdravotních stavech.
+                    Výsledky jsou pro stejné parametry
+                    vždy totožné.
+                </p>
+<div class="mc-equation">
+                    Výchozí kohorta → přechodová matice
+                    → obsazenost stavů
+                </div>
+<p>
+                    Přechodovou matici odvozujeme
+                    ze spojitých intenzit přechodů.
+                    Délku cyklu lze měnit bez změny
+                    základního klinického procesu.
+                </p>
+</div>
+<div class="mc-method-card des">
+<span class="mc-method-kicker">
+                    SIMULACE DISKRÉTNÍCH UDÁLOSTÍ
+                </span>
+<h3>Individuální historie pacientů</h3>
+<p>
+                    Model každému pacientovi náhodně generuje
+                    čas do progrese nebo úmrtí.
+                    Souhrnné výsledky vznikají
+                    agregací jednotlivých historií.
+                </p>
+<div class="mc-equation">
+                    Hazard → čas do události
+                    → historie pacienta
+                </div>
+<p>
+                    Simulace nevyužívá pevné cykly.
+                    Při novém spuštění mohou vzniknout
+                    odlišné individuální průběhy
+                    i souhrnné výsledky.
+                </p>
+</div>
+</div>
+</section>
+<!-- ==================================
+         02 / SPOLEČNÉ VSTUPY
+         ================================== -->
+<section class="md-section" id="mc-inputs">
+<div class="md-eyebrow">
+            02 / SPOLEČNÉ KLINICKÉ VSTUPY
+        </div>
+<h2>Co se stane, když změníme klinická data?</h2>
+<p class="md-intro">
+            Parametry zadané níže použijeme současně
+            pro oba výpočty. Roční rizika jsou
+            v tomto syntetickém příkladu definována
+            jako rizika při samostatném působení
+            jednotlivých příčin. Nejdříve je převádíme
+            na hazardy.
+        </p>
+<div class="md-grid">
+<div class="md-panel">
+<h3>Vstupní parametry</h3>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mcProgress">
+                            Roční riziko progrese
+                        </label>
+<output id="mcProgressOut">20 %</output>
+</div>
+<input id="mcProgress" max="60" min="1" step="1" type="range" value="20"/>
+</div>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mcDeathStable">
+                            Roční riziko úmrtí ve stabilním stavu
+                        </label>
+<output id="mcDeathStableOut">5 %</output>
+</div>
+<input id="mcDeathStable" max="40" min="1" step="1" type="range" value="5"/>
+</div>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mcDeathProgress">
+                            Roční riziko úmrtí po progresi
+                        </label>
+<output id="mcDeathProgressOut">12 %</output>
+</div>
+<input id="mcDeathProgress" max="60" min="1" step="1" type="range" value="12"/>
+</div>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mcHR">
+                            HR progrese při léčbě
+                        </label>
+<output id="mcHROut">0,70</output>
+</div>
+<input id="mcHR" max="1.50" min="0.30" step="0.05" type="range" value="0.70"/>
+</div>
+<label class="md-check">
+<input id="mcTreated" type="checkbox"/>
+                    Použít léčbu (HR na hazard progrese)
+                </label>
+<div class="md-field" style="margin-top:20px">
+<div class="md-field-head">
+<label for="mcHorizon">
+                            Časový horizont
+                        </label>
+<output id="mcHorizonOut">10 let</output>
+</div>
+<input id="mcHorizon" max="30" min="1" step="1" type="range" value="10"/>
+</div>
+<div class="md-choice">
+<label for="mcCycle" style="font-size:13px;font-weight:700">
+                        Markovův cyklus:
+                    </label>
+<select id="mcCycle">
+<option value="1">1 rok</option>
+<option value="4">3 měsíce</option>
+<option selected="" value="12">1 měsíc</option>
+</select>
+</div>
+<div class="md-choice">
+<label for="mcCohort" style="font-size:13px;font-weight:700">
+                        Počet pacientů:
+                    </label>
+<select id="mcCohort">
+<option value="100">100</option>
+<option selected="" value="1000">1 000</option>
+<option value="5000">5 000</option>
+<option value="10000">10 000</option>
+</select>
+</div>
+<div class="md-actions">
+<button class="md-btn" id="mcRun" type="button">
+                        Vypočítat oba modely
+                    </button>
+<button class="md-btn alt" id="mcRepeat" type="button">
+                        Opakovat DES se stejnými vstupy
+                    </button>
+<button class="md-btn alt" id="mcReset" type="button">
+                        Obnovit výchozí hodnoty
+                    </button>
+</div>
+</div>
+<div class="md-panel">
+<h3>Co vstupuje do obou modelů?</h3>
+<div class="md-values">
+<div class="md-value">
+<span>Hazard progrese</span>
+<output id="mcRateProgress">—</output>
+</div>
+<div class="md-value">
+<span>Hazard úmrtí – stabilní stav</span>
+<output id="mcRateDeathStable">—</output>
+</div>
+<div class="md-value">
+<span>Hazard úmrtí – progrese</span>
+<output id="mcRateDeathProgress">—</output>
+</div>
+<div class="md-value">
+<span>Velikost kohorty</span>
+<output id="mcCohortOut">—</output>
+</div>
+</div>
+<div class="md-note" style="margin-top:18px">
+<strong>Stejný základní proces:</strong>
+                    Konstantní hazardy progrese a úmrtí
+                    jsou použity v obou přístupech.
+                    Při léčbě násobíme HR pouze hazard
+                    progrese, nikoliv hazard úmrtí.
+                </div>
+<div class="md-note warn" style="margin-top:14px">
+<strong>Proč zde můžeme měnit délku
+                    Markovova cyklu?</strong>
+                    Přechodovou matici získáváme
+                    z analytického řešení spojitého
+                    modelu. Zohledňujeme i možnost,
+                    že pacient během jednoho cyklu
+                    progreduje a následně zemře.
+                    DES používá stejné intenzity,
+                    ale žádný pevný cyklus.
+                </div>
+<div class="mc-mini-results" style="margin-top:18px">
+<div class="mc-mini-result">
+<span>Počet spuštění DES</span>
+<strong id="mcRuns">—</strong>
+</div>
+<div class="mc-mini-result">
+<span>Orientační směrodatná chyba podílu přeživších v DES</span>
+<strong id="mcSE">—</strong>
+</div>
+</div>
+<p class="md-muted">
+                    Směrodatná chyba je orientačně
+                    odhadnuta z binomického rozdělení
+                    pro výsledný podíl přeživších.
+                    Nejde o nejistotu klinických vstupů.
+                </p>
+</div>
+</div>
+</section>
+<!-- ==================================
+         03 / VÝSLEDKY
+         ================================== -->
+<section class="md-section" id="mc-results">
+<div class="md-eyebrow">
+            03 / PŘÍMÉ POROVNÁNÍ VÝSLEDKŮ
+        </div>
+<h2>Jak blízké jsou výsledky obou přístupů?</h2>
+<p class="md-intro">
+            Porovnáváme stejné výstupy při stejném
+            časovém horizontu. U Markovova modelu
+            jde o očekávané hodnoty, u DES
+            o jednu náhodnou realizaci.
+        </p>
+<div class="md-panel">
+<div class="md-table-wrap">
+<table class="mc-results">
+<thead>
+<tr>
+<th>Výstup</th>
+<th class="mc-markov">Markov</th>
+<th class="mc-des">DES</th>
+<th>DES − Markov</th>
+</tr>
+</thead>
+<tbody id="mcResultRows"></tbody>
+</table>
+</div>
+<div aria-live="polite" class="md-note" id="mcInterpretation" style="margin-top:20px">
+                —
+            </div>
+</div>
+<div class="md-halves" style="margin-top:19px">
+<div class="md-panel">
+<h3>Pravděpodobnost přežití v čase</h3>
+<div class="md-chart">
+<canvas aria-label="Porovnání přežití
+                            v Markovově modelu a DES" id="mcSurvivalChart" role="img">
+</canvas>
+</div>
+<p class="md-muted">
+                    Markovova křivka představuje
+                    očekávané přežití, DES podíl
+                    simulovaných pacientů naživu.
+                </p>
+</div>
+<div class="md-panel">
+<h3>Pacienti ve stavu progrese</h3>
+<div class="md-chart">
+<canvas aria-label="Porovnání obsazenosti
+                            stavu progrese v čase" id="mcProgressChart" role="img">
+</canvas>
+</div>
+<p class="md-muted">
+                    Graf ukazuje podíl pacientů,
+                    kteří jsou právě ve stavu progrese.
+                    Nejde o kumulativní podíl pacientů,
+                    kteří někdy progredovali.
+                </p>
+</div>
+</div>
+</section>
+<!-- ==================================
+         04 / VÝUKOVÉ EXPERIMENTY
+         ================================== -->
+<section class="md-section" id="mc-experiments">
+<div class="md-eyebrow">
+            04 / CO SI VYZKOUŠET
+        </div>
+<h2>Jaké rozdíly stojí za pozornost?</h2>
+<div class="mc-info-cards">
+<div class="mc-info-card">
+<h3>1. Opakování DES</h3>
+<p>
+                    Neměňte žádný parametr a několikrát
+                    spusťte DES. Markovův výsledek
+                    zůstane stejný, ale simulované
+                    výsledky se budou mírně lišit.
+                    Pozorujete náhodnou variabilitu.
+                </p>
+</div>
+<div class="mc-info-card">
+<h3>2. Počet pacientů</h3>
+<p>
+                    Porovnejte simulaci 100 a 10 000 pacientů.
+                    Při větším počtu pacientů by měly být
+                    relativní náhodné odchylky typicky
+                    menší. Každá jednotlivá simulace
+                    ale může dopadnout jinak.
+                </p>
+</div>
+<div class="mc-info-card">
+<h3>3. Délka cyklu a léčba</h3>
+<p>
+                    Změňte délku Markovova cyklu
+                    z roku na měsíc. Potom zapněte
+                    léčbu s HR = 0,70. Sledujte,
+                    které výstupy se mají změnit
+                    a které by měly zůstat konzistentní.
+                </p>
+</div>
+</div>
+<div class="md-note warn" style="margin-top:19px">
+<strong>Interpretace:</strong>
+            Případný rozdíl mezi výsledky Markovova
+            modelu a DES v tomto experimentu
+            neznamená, že jedna metoda je automaticky
+            správnější. Oba přístupy popisují
+            stejný spojitý proces. DES navíc obsahuje
+            náhodnost výběru jednotlivých trajektorií.
+
+        </div>
+</section>
+<!-- ==================================
+         05 / ZÁVĚR
+         ================================== -->
+<section class="md-section" id="mc-conclusion">
+<div class="md-eyebrow">
+            05 / CO SI ODNÉST
+        </div>
+<h2>Co je pro práci s klinickými daty nejdůležitější?</h2>
+<div class="md-halves">
+<div class="md-panel">
+<h3>Rozumět vstupním parametrům</h3>
+<p class="md-micro">
+                    Musíme znát význam klinického rizika,
+                    časový interval, ke kterému se vztahuje,
+                    a předpoklady použitého převodu
+                    na hazard nebo přechodovou pravděpodobnost.
+                </p>
+<p class="md-micro">
+                    Stejně důležité je vědět,
+                    na který přechod se vztahuje
+                    relativní účinek léčby.
+                </p>
+</div>
+<div class="md-panel">
+<h3>Rozumět výsledkům</h3>
+<p class="md-micro">
+                    Výsledkem může být obsazenost
+                    zdravotních stavů, kumulativní
+                    výskyt události, doba strávená
+                    v jednotlivých stavech nebo přežití.
+                </p>
+<p class="md-micro">
+                    Tyto ukazatele nejsou zaměnitelné.
+                    Jejich interpretace závisí
+                    na struktuře modelu i na vstupních datech.
+                </p>
+</div>
+</div>
+<div class="md-note" style="margin-top:19px">
+<strong>Hlavní sdělení modulu 05:</strong>
+            Klinická data sama o sobě neurčují podobu
+            modelovacího přístupu. Klíčové je,
+            jak jsou pravděpodobnosti, hazardy,
+            relativní účinky a časy událostí
+            převedeny do modelu a jaké předpoklady
+            při tom používáme.
+
+        </div>
+</section>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Dvě ramena a typy nejistoty</h2><p>V rozhodování HTA nás obvykle zajímá také rozdíl mezi intervencí a komparátorem. Volitelný výpočet níže srovnává očekávaný čas naživu pro oba přístupy ze stejných klinických parametrů.</p><div class="hta-calc" data-calc="arms"><output aria-live="polite" class="hta-result" id="hta-arms-output"></output></div><p>Rozptyl jednotlivých náhodně generovaných pacientských historií v DES představuje <strong>nejistotu prvního řádu</strong>; nejistota klinických parametrů představuje <strong>nejistotu druhého řádu</strong> a analyzuje se například PSA.</p><p>Při časově proměnlivém hazardu mohou být přechody kohortového modelu závislé na čase. Pokud rozhoduje délka pobytu v konkrétním stavu, mohou být zapotřebí tunelové stavy či semi-Markovovský přístup. DES může přímo generovat časy událostí z parametrického rozdělení.</p></section>
+<div class="md-foot">
+        Modul 05 · Markov versus DES · sestavení 1.0 · syntetická data
+    </div>
+</main>
+<script src="../js/modeling-core.js?v=2.2"></script>
+<script src="../js/modeling-comparison.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+/* HTA Probability Lab — Oldschool theme v0.1. Scoped to opt-in only. */
+html[data-theme="oldschool"] {
+  --navy: #000080;
+  --teal: #000080;
+  --amber: #a36b20;
+  --background: #c0c0c0;
+  --white: #ffffff;
+  --footer: #c0c0c0;
+  --text: #111111;
+  --text-secondary: #333333;
+  --text-muted: #484848;
+  --border: #858585;
+  color-scheme: light;
+}
+html[data-theme="oldschool"] body {
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Arial, sans-serif;
+  background: #c0c0c0;
+  color: #101010;
+}
+html[data-theme="oldschool"] :is(h1,h2,h3,h4) { letter-spacing: 0; }
+html[data-theme="oldschool"] .site-header {
+  background: linear-gradient(90deg,#000080,#1067a4);
+  color: white;
+  border-bottom: 3px solid #eeeeee;
+  box-shadow: 0 2px 0 #777;
+}
+html[data-theme="oldschool"] .site-footer {
+  background: #bfbfbf;
+  border-top: 3px solid #ffffff;
+  box-shadow: inset 0 2px #777777;
+}
+/* Shared beveled panels. We keep original dimensions, positioning and grids. */
+html[data-theme="oldschool"] :is(
+ .module-card,.lab-panel,.graph-panel,.result-item,.result-card,.result-panel,
+ .sv-panel,.sv-result,.sv-formula,.ex-panel,.md-panel,.md-note,.md-value,
+ .sc-question-card,.sc-results-panel,.sc-mode,.sc-setup,.sc-info,
+ .about-section,.hta-didactic,.hta-card,.info-card,.formula-card,
+ .main-result,.chart-card,.comparison-card,.preview-card
+) {
+  background-color:#c0c0c0;
+  color:#111111;
+  border:2px solid;
+  border-color:#ffffff #797979 #797979 #ffffff;
+  border-radius:0;
+  box-shadow: inset 1px 1px #eeeeee, inset -1px -1px #9a9a9a;
+}
+/* Inner plots and result areas remain light for legibility. */
+html[data-theme="oldschool"] :is(
+ .chart-container,.chart-wrap,.chart-frame,.chart-surface,.graph-canvas,
+ .ex-chart,.sv-chart,.md-chart,.sc-visual,.sc-visual svg,
+ .md-chart-wrap,.ex-chart-wrap,.sv-chart-wrap,
+ .graph-panel canvas,.ex-panel canvas,.sv-panel canvas,.md-panel canvas
+) { background-color:#ffffff; border-radius:0; }
+html[data-theme="oldschool"] :is(
+ .module-card h3,.about-section h2,.lab-panel h3,.sv-panel h3,
+ .ex-panel h3,.md-panel h3,.sc-question-card h3
+) { color:#000080; }
+html[data-theme="oldschool"] :is(
+ .module-kicker,.section-eyebrow,.sv-eyebrow,.ex-eyebrow,.md-eyebrow,
+ .hta-eyebrow,.sc-eyebrow,.sc-section-label,.module-number
+) { color:#000080; }
+html[data-theme="oldschool"] :is(
+ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+ select,textarea
+) {
+  background:#ffffff; color:#101010; border:2px solid;
+  border-color:#797979 #ffffff #ffffff #797979; border-radius:0;
+  box-shadow: inset 1px 1px #888888;
+}
+html[data-theme="oldschool"] :is(
+ button,.reset-button,.md-btn,.sv-btn,.ex-btn,.sc-primary,.sc-secondary,
+ .sc-option,.sc-mode,.sc-related,.md-tab
+) {
+  border-radius:0;
+}
+html[data-theme="oldschool"] :is(button,.reset-button,.md-btn,.sv-btn,.ex-btn,.sc-primary,.sc-secondary) {
+  border:2px solid; border-color:#ffffff #555555 #555555 #ffffff;
+  box-shadow:inset 1px 1px #eeeeee;
+  background:#c0c0c0; color:#101010;
+}
+html[data-theme="oldschool"] :is(button,.reset-button,.md-btn,.sv-btn,.ex-btn,.sc-primary,.sc-secondary):active:not(:disabled) {
+  border-color:#555555 #ffffff #ffffff #555555;
+  box-shadow:inset 1px 1px #888888;
+}
+html[data-theme="oldschool"] :is(.sc-option.correct,.sc-feedback.is-correct) {
+  background:#d4e9d3;
+  border-color:#40825c;
+}
+html[data-theme="oldschool"] :is(.sc-option.incorrect,.sc-feedback.is-incorrect) {
+  background:#f6dcd8;
+  border-color:#a54535;
+}
+html[data-theme="oldschool"] :is(.topic-navigation,.hta-section-navigation,.md-tabs,.sv-tabs,.ex-tabs) {
+  border-color:#8b8b8b;
+  background:#c0c0c0;
+}
+html[data-theme="oldschool"] :is(.topic-navigation a,.hta-section-navigation a,.md-tab) {
+  color:#000080;
+}
+html[data-theme="oldschool"] :is(.md-note,.sv-note,.ex-note,.sc-info) {
+  border-left-color:#000080;
+}
+html[data-theme="oldschool"] :is(.sc-progress-bar,.md-progress) { border-radius:0; }
+html[data-theme="oldschool"] :is(.sc-progress-bar > div,.md-progress > div) { background:#000080; }
+/* Classic title-bar feel without adding fake window controls. */
+html[data-theme="oldschool"] :is(.module-card,.lab-panel,.sv-panel,.ex-panel,.md-panel) > h3:first-child {
+  background:linear-gradient(90deg,#000080,#1666a3);
+  color:white; padding:7px 10px; margin:-2px -2px 12px;
+}
+/* Existing icon/data colors are kept where necessary to distinguish series. */
+html[data-theme="oldschool"] :is(.hta-didactic,.sc-feedback,.sc-question-card) a {
+  color:#000080;
+}
+@media (max-width:640px) {
+ html[data-theme="oldschool"] .header-inner {gap:10px;}
+ html[data-theme="oldschool"] .main-navigation { gap:10px; }
+}
+
+/* ============================================================
+   OLDSCHOOL v1.1 — finish pass
+   Strictly visual. Never changes chart/canvas/SVG series,
+   element IDs, behavior, layout structure or text.
+   ============================================================ */
+html[data-theme="oldschool"] {
+  --os-surface: #c0c0c0;
+  --os-raised: #d4d4d4;
+  --os-ink: #171717;
+  --os-navy: #000080;
+  --os-light: #fff;
+  --os-shadow: #777;
+}
+
+/* A consistent beveled treatment for panels that use their own
+   module-specific classes, without changing their dimensions. */
+html[data-theme="oldschool"] :is(
+  .rr-panel,.or-panel,.hr-panel,.cmp-panel,.odds-panel,
+  .ex-card,.ex-callout,.ex-formula,.ex-fit-panel,
+  .sv-formula,.sv-callout,.sv-result,.sv-panel,
+  .md-value,.md-note,.md-panel,.md-table-wrap,
+  .rr-formula-cell,.or-formula-item,.or-result,.hr-result,
+  .ex-next,.rr-help-content,.hta-calc,.hta-result,
+  .sc-feedback,.sc-option,.sc-result-row,.sc-visual,
+  .effects-card,.module-card,.hta-didactic
+) {
+  border-radius: 0;
+  box-shadow: inset 1px 1px #f5f5f5, inset -1px -1px #989898;
+}
+html[data-theme="oldschool"] :is(
+  .rr-panel,.or-panel,.hr-panel,.cmp-panel,.odds-panel,
+  .ex-card,.ex-formula,.ex-fit-panel,.sv-panel,
+  .md-panel,.rr-formula-cell,.effects-card
+) {
+  background-color: var(--os-surface);
+  border: 2px solid;
+  border-color: var(--os-light) var(--os-shadow) var(--os-shadow) var(--os-light);
+}
+
+/* Explanatory cards keep color meaning but lose modern floating-card look. */
+html[data-theme="oldschool"] :is(
+  .ex-callout,.sv-note,.md-note,.rr-example,.or-example,
+  .hta-didactic,.hta-result,.sc-info,.ex-next,.rr-help-content
+) {
+  border-radius:0;
+  background-color:#d8d8d8;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #777;
+  border-bottom: 2px solid #777;
+  /* Preserve the original meaningful left accent color. */
+}
+html[data-theme="oldschool"] .ex-card {
+  /* Keep the existing model-specific colors as identification. */
+  border-top: 4px solid var(--model-color, #000080);
+}
+html[data-theme="oldschool"] .ex-card h3 {
+  /* Do not turn model labels into hard-to-read white-on-gray. */
+  font-weight: 800;
+}
+
+/* Submodule tabs: consistent Windows-era raised / selected states.
+   No size, grid, DOM or navigation changes. */
+html[data-theme="oldschool"] :is(
+  .ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab
+) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:43px;
+  padding:10px 17px;
+  border:2px solid;
+  border-color:#fff #606060 #606060 #fff;
+  background:#d4d4d4;
+  color:#000080;
+  border-radius:0;
+  box-shadow:inset 1px 1px #ececec;
+  text-decoration:none;
+  font-weight:750;
+}
+html[data-theme="oldschool"] :is(
+  .ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab
+ ):hover {
+  background:#e4e4e4;
+  color:#000080;
+}
+html[data-theme="oldschool"] :is(
+  .ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab
+ ):is(.active,[aria-current="page"]) {
+  color:#fff;
+  background:#000080;
+  border-color:#777 #fff #fff #777;
+  box-shadow:inset 1px 1px #000048;
+}
+html[data-theme="oldschool"] :is(
+  .ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab
+ ):focus-visible {
+  outline:3px dotted #000080;
+  outline-offset:3px;
+}
+
+/* Results, tables and expandable explanations: squared edges and
+   readable neutral backgrounds. Avoid affecting actual chart canvases. */
+html[data-theme="oldschool"] :is(
+  .ex-table,.sv-table,.md-table,.hta-table-example table,
+  .rr-table,.or-table,.cmp-table
+ ) {
+  border-radius:0;
+}
+html[data-theme="oldschool"] :is(
+  .ex-table,.sv-table,.md-table,.hta-table-example table
+ ) :is(th,thead th) {
+  background:#d4d4d4;
+  color:#171717;
+}
+html[data-theme="oldschool"] :is(
+  details,.rr-help,.sv-help,.ex-help,.sc-result-row
+ ) {
+  border-radius:0;
+}
+html[data-theme="oldschool"] details {
+  background:#d9d9d9;
+  border:2px solid;
+  border-color:#fff #777 #777 #fff;
+}
+html[data-theme="oldschool"] summary {
+  cursor:pointer;
+  color:#000080;
+  font-weight:700;
+}
+html[data-theme="oldschool"] details[open] {
+  border-color:#777 #fff #fff #777;
+}
+
+/* Preserve correct/error semantics in quizzes with high contrast. */
+html[data-theme="oldschool"] .sc-option.correct {
+  background:#d8e9d9;
+  border-color:#40794d;
+}
+html[data-theme="oldschool"] .sc-option.incorrect {
+  background:#f3d9d5;
+  border-color:#9b4439;
+}
+
+/* Original page navigation remains the same plain, underlined-on-hover
+   section navigation (not a second row of giant buttons). */
+html[data-theme="oldschool"] .hta-section-navigation {
+  background:transparent;
+  border-color:#808080;
+}
+html[data-theme="oldschool"] .hta-section-navigation a {
+  color:#000080;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+
+/* Keep controls comfortably tappable without creating new controls. */
+@media (max-width:640px) {
+ html[data-theme="oldschool"] :is(
+   .ex-tab,.sv-tab,.md-tab,.odds-tab,.or-tab
+ ) {min-height:44px; padding:9px 12px;}
+}

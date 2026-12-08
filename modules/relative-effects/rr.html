@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Relativní riziko (RR) | HTA Probability Lab</title>
+<meta content="Interaktivní vysvětlení RR, ARR, RRR, NNT a NNH." name="description"/>
+<link href="../../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/relative-effects.css?v=2.2" rel="stylesheet"/>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/layout-v2-3.css?v=2.3" rel="stylesheet"/><link href="../../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../../js/theme-manager.js?v=0.5"></script>
+    <script src="../../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="container rr-page">
+<!-- ÚVOD -->
+<header class="rr-intro">
+<a class="rr-back" href="../relative-effects.html">
+      ← Zpět na RR, OR a HR
+    </a>
+
+<div class="rr-kicker">
+      MODUL 02 / 06 · PODMODUL 01 / 04
+    </div>
+<h1>Relativní riziko (RR)</h1>
+<p class="rr-lead">
+      Relativní riziko je <strong>poměr dvou rizik</strong>,
+      tedy dvou pravděpodobností výskytu stejné události
+      ve srovnatelných skupinách a během stejného
+      sledovaného období.
+    </p>
+<p class="rr-note">
+      V experimentu sledujeme <strong>nepříznivou událost</strong>.
+      RR pod 1 proto znamená relativně nižší riziko při intervenci.
+      U příznivé události (například uzdravení) může být
+      klinická interpretace opačná.
+    </p>
+</header><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#experiment">Experiment</a><a href="#grafy">Grafy</a><a href="#princip">Princip výpočtu</a><a href="#interpretace">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<!-- NAVIGACE V MODULU -->
+
+<!-- 01 / EXPERIMENT -->
+<section class="rr-section" id="experiment">
+<div class="rr-section-head">
+<div>
+<span class="rr-eyebrow">01 / EXPERIMENT</span>
+<h2>Relativní a absolutní riziko</h2>
+</div>
+<details class="rr-help rr-help-tip">
+<summary aria-label="Co si vyzkoušet?" title="Doporučený experiment">
+<span aria-hidden="true">💡</span>
+          Co vyzkoušet?
+        </summary>
+<div class="rr-help-content">
+<strong>Doporučený experiment</strong>
+<p>
+            Postupně nastavte RR = 0,50, 1,00 a 1,50.
+            Sledujte přepínání ARR/ARI, RRR/RRI a NNT/NNH.
+          </p>
+<p>
+            Potom ponechte RR = 0,50 a změňte výchozí
+            riziko z 20 % na 2 %. Co se stane s NNT?
+          </p>
+</div>
+</details>
+</div>
+<p class="rr-section-description">
+      Změňte výchozí riziko, hodnotu RR nebo velikost skupin.
+      Výsledky, vzorce a oba grafy se průběžně přepočítají.
+    </p>
+<div class="rr-experiment-grid">
+<!-- VSTUPNÍ PARAMETRY -->
+<div class="rr-panel">
+<h3>Vstupní parametry</h3>
+<div class="rr-field">
+<div class="rr-label-row">
+<label for="baselineRisk">
+              Riziko v kontrolní skupině
+            </label>
+<output for="baselineRisk" id="baselineRiskValue">
+              20 %
+            </output>
+</div>
+<input id="baselineRisk" max="80" min="1" step="1" type="range" value="20"/>
+<div class="rr-range">
+<span>1 %</span>
+<span>80 %</span>
+</div>
+<p class="rr-small">
+            Pravděpodobnost nepříznivé události bez intervence
+            za dané sledované období.
+          </p>
+</div>
+<div class="rr-field">
+<div class="rr-label-row">
+<label for="relativeRisk">
+              Relativní riziko (RR)
+            </label>
+<output for="relativeRisk" id="relativeRiskValue">
+              0,50
+            </output>
+</div>
+<input id="relativeRisk" max="3.00" min="0.10" step="0.05" type="range" value="0.50"/>
+<div class="rr-range">
+<span>0,10</span>
+<span id="rrMaximumLabel">3,00</span>
+</div>
+<p class="rr-small" id="rrLimitNote">
+            Rozsah je omezen tak, aby riziko intervence
+            nepřekročilo 100 %.
+          </p>
+</div>
+<div class="rr-field">
+<label for="cohortSize">
+            Velikost každé skupiny
+          </label>
+<select id="cohortSize">
+<option value="100">100 osob</option>
+<option selected="" value="1000">1 000 osob</option>
+<option value="10000">10 000 osob</option>
+</select>
+<p class="rr-small">
+            Kontrolní i intervenční skupina mají stejnou velikost.
+          </p>
+</div>
+<button class="rr-reset" id="resetRR" type="button">
+          Obnovit výchozí nastavení
+        </button>
+</div>
+<!-- VÝSLEDKY -->
+<div class="rr-panel rr-results">
+<h3>Výsledky experimentu</h3>
+<div class="rr-primary">
+<div class="rr-title-with-help">
+<span>Riziko v intervenční skupině</span>
+<details class="rr-help">
+<summary aria-label="Co znamená riziko intervence?">
+                ?
+              </summary>
+<div class="rr-help-content">
+<strong>Absolutní riziko</strong>
+<p>
+                  Pravděpodobnost události při intervenci:
+                  p₁ = p₀ × RR.
+                </p>
+</div>
+</details>
+</div>
+<output id="interventionRisk">10,00 %</output>
+<p>
+            Pravděpodobnost sledované nepříznivé události
+            při intervenci.
+          </p>
+</div>
+<div class="rr-result-row">
+<div class="rr-title-with-help">
+<span id="absoluteMetricLabel">
+              ARR – absolutní snížení rizika
+            </span>
+<details class="rr-help">
+<summary aria-label="Co je ARR a ARI?">?</summary>
+<div class="rr-help-content">
+<strong>ARR / ARI</strong>
+<p>
+                  Absolutní snížení nebo zvýšení rizika.
+                  Vyjadřuje se v procentních bodech,
+                  nikoli v relativních procentech.
+                </p>
+</div>
+</details>
+</div>
+<output id="absoluteEffect">10,00 p. b.</output>
+</div>
+<div class="rr-result-row">
+<div class="rr-title-with-help">
+<span id="relativeMetricLabel">
+              RRR – relativní snížení rizika
+            </span>
+<details class="rr-help">
+<summary aria-label="Co je RRR a RRI?">?</summary>
+<div class="rr-help-content">
+<strong>RRR / RRI</strong>
+<p>
+                  Relativní snížení nebo zvýšení rizika
+                  vzhledem ke kontrolní skupině.
+                  RRR = 1 − RR; RRI = RR − 1.
+                </p>
+</div>
+</details>
+</div>
+<output id="relativeEffect">50,00 %</output>
+</div>
+<div class="rr-result-row">
+<div class="rr-title-with-help">
+<span id="numberNeededLabel">
+              NNT – počet potřebných k léčbě
+            </span>
+<details class="rr-help">
+<summary aria-label="Co je NNT a NNH?">?</summary>
+<div class="rr-help-content">
+<strong>NNT / NNH</strong>
+<p>
+                  NNT udává, kolik osob je potřeba léčit
+                  namísto kontroly, abychom zabránili
+                  jedné další nepříznivé události.
+                </p>
+<p>
+                  NNH obdobně vyjadřuje jednu dodatečnou
+                  nepříznivou událost.
+                </p>
+<p>
+                  Obě hodnoty závisí na populaci
+                  i časovém horizontu.
+                </p>
+</div>
+</details>
+</div>
+<output id="numberNeeded">10</output>
+<p class="rr-small" id="numberNeededExplanation">
+            K prevenci jedné další události je třeba léčit
+            10 osob.
+          </p>
+</div>
+<div aria-live="polite" class="rr-live" id="rrDynamicInterpretation">
+          RR je menší než 1.
+        </div>
+</div>
+</div>
+</section>
+<!-- 02 / VIZUALIZACE -->
+<section class="rr-section" id="grafy">
+<div class="rr-section-head">
+<div>
+<span class="rr-eyebrow">02 / VIZUALIZACE</span>
+<h2>Jak velký je skutečný rozdíl?</h2>
+</div>
+</div>
+<p class="rr-section-description">
+      První graf porovnává absolutní pravděpodobnosti,
+      druhý očekávané počty událostí při zvolené velikosti skupin.
+    </p>
+<div class="rr-charts-grid">
+<div class="rr-panel rr-chart-panel">
+<h3>Absolutní riziko události</h3>
+<p class="rr-chart-desc">
+          Pravděpodobnost stejné události v kontrolní
+          a intervenční skupině.
+        </p>
+<div class="rr-chart-box">
+<canvas aria-label="Graf absolutních rizik" id="riskChart" role="img">
+</canvas>
+</div>
+</div>
+<div class="rr-panel rr-chart-panel">
+<h3>Očekávané události v kohortě</h3>
+<p class="rr-chart-desc">
+          Očekávaný počet osob s událostí v každé skupině.
+        </p>
+<div class="rr-chart-box">
+<canvas aria-label="Graf očekávaných událostí" id="eventsChart" role="img">
+</canvas>
+</div>
+<p class="rr-small rr-chart-note" id="eventsExplanation">
+          Modelové očekávané hodnoty.
+        </p>
+</div>
+</div>
+</section>
+<!-- 03 + 04 / PRINCIP A INTERPRETACE -->
+<div class="rr-learning-grid">
+<section class="rr-learning-section" id="princip">
+<div class="rr-section-head">
+<div>
+<span class="rr-eyebrow">03 / MATEMATICKÝ PRINCIP</span>
+<h2>Jak se hodnoty vypočítají?</h2>
+</div>
+</div>
+<div class="rr-panel rr-formulas">
+<div class="rr-formulas-grid"><div class="rr-formula-cell"><h3>Relativní riziko (RR)</h3><div class="rr-equation">RR = p₁ / p₀</div><p>
+          p₀ je riziko v kontrolní skupině;
+          p₁ je riziko v intervenční skupině.
+        </p><div class="rr-example" id="rrFormulaExample"></div></div><div class="rr-formula-cell"><h3 id="absoluteFormulaHeading">
+          Absolutní snížení rizika (ARR)
+        </h3><div class="rr-equation" id="absoluteFormula">
+          ARR = p₀ − p₁
+        </div><p id="absoluteFormulaDescription">
+          Absolutní rozdíl rizik.
+        </p><div class="rr-example" id="absoluteFormulaExample"></div></div><div class="rr-formula-cell"><h3 id="relativeFormulaHeading">
+          Relativní snížení rizika (RRR)
+        </h3><div class="rr-equation" id="relativeFormula">
+          RRR = 1 − RR
+        </div><p>
+          Relativní změna oproti kontrolní skupině.
+        </p><div class="rr-example" id="relativeFormulaExample"></div></div><div class="rr-formula-cell"><h3 id="numberNeededFormulaHeading">
+          Number Needed to Treat (NNT)
+        </h3><div class="rr-equation" id="numberNeededFormula">
+          NNT = 1 / ARR
+        </div><p id="numberNeededFormulaDescription">
+          Počet osob potřebných k prevenci jedné další události.
+        </p><div class="rr-example" id="numberNeededFormulaExample"></div><p class="rr-small">
+          Ve vzorci používáme rozdíl pravděpodobností v rozsahu
+          0–1. NNT/NNH se zaokrouhlují nahoru na celé osoby.
+        </p></div></div></div>
+</section>
+<section class="rr-learning-section" id="interpretace">
+<div class="rr-section-head">
+<div>
+<span class="rr-eyebrow">04 / INTERPRETACE</span>
+<h2>Co nám výsledky říkají?</h2>
+</div>
+</div>
+<div class="rr-panel">
+<div class="rr-interpretation-item">
+<h3>Relativní versus absolutní účinek</h3>
+<p>
+            Stejné RR může znamenat odlišný absolutní přínos.
+            Záleží na výchozím riziku. Proto nestačí hodnotit
+            pouze RR bez ARR/ARI a NNT/NNH.
+          </p>
+</div>
+<div class="rr-interpretation-item">
+<h3>Co znamená NNT nebo NNH?</h3>
+<p id="dynamicNumberNeededExplanation">
+            NNT udává počet osob potřebných k prevenci
+            jedné další nepříznivé události.
+          </p>
+</div>
+<div class="rr-interpretation-item">
+<h3>Na jakých předpokladech záleží?</h3>
+<p>
+            Porovnáváme stejnou událost a stejné období
+            ve srovnatelných skupinách.
+            Příklad nezahrnuje statistickou nejistotu
+            ani rozdíly ve složení populací.
+            Časový horizont není v tomto jednoduchém
+            experimentu samostatně nastavován.
+          </p>
+</div>
+<div class="rr-question">
+<h3>Otázka k zamyšlení</h3>
+<p>
+            Pokud mají dvě léčby RR = 0,50, ale výchozí rizika
+            jsou 20 % a 2 %, budou mít stejné NNT?
+          </p>
+<details>
+<summary>Zobrazit vysvětlení</summary>
+<p>
+              Ne. Při výchozím riziku 20 % je ARR = 10 procentních
+              bodů a NNT = 10. Při riziku 2 % je ARR = 1 procentní
+              bod a NNT = 100.
+            </p>
+</details>
+</div>
+</div>
+</section>
+</div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Od počtů pacientů k RR</h2><p>Pro výpočet RR ze studie zapisujeme počet událostí a pacientů bez události ve dvou skupinách. <strong>RR = [a/(a+b)] / [c/(c+d)]</strong>. NNT = 1/ARR, pokud je ARR kladné, a vždy patří ke konkrétnímu časovému horizontu.</p><div class="hta-table-example"><table><thead><tr><th>Skupina</th><th>Událost</th><th>Bez události</th></tr></thead><tbody><tr><td>Intervence</td><td>a = 30</td><td>b = 170</td></tr><tr><td>Kontrola</td><td>c = 50</td><td>d = 150</td></tr></tbody></table><p>RR = (30/200)/(50/200) = <strong>0,60</strong>; ARR = 10 p. b.; NNT = 10.</p></div></section><p class="rr-build">RR · sestavení 2.0</p>
+</main>
+<!-- ZÁPATÍ -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<div aria-hidden="true" class="faculty-mark">
+        ČVUT
+      </div>
+<div class="faculty-information">
+<h2>Fakulta biomedicínského inženýrství ČVUT</h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+          Výukový nástroj pro hodnocení zdravotnických
+          technologií a zdravotně-ekonomické modelování.
+        </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../relative-effects.html">RR, OR a HR</a>
+<a href="../../o-projektu.html#metodika">
+          Metodika a zdroje
+        </a>
+<a href="../../o-projektu.html#upozorneni">
+          Upozornění
+        </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<script src="../../js/rr.js?v=2.3"></script>
+<script src="../../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

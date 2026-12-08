@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pravděpodobnost a šance | HTA Probability Lab</title>
+<link href="../../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/relative-effects.css?v=2.2" rel="stylesheet"/>
+<style>
+        /* ==========================================
+           OR – PRAVDĚPODOBNOST A ŠANCE
+           SESTAVENÍ 1.1
+           Styly pouze pro tuto stránku
+           ========================================== */
+
+        .odds-page {
+            box-sizing: border-box;
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 30px 0 60px;
+            color: #173452;
+        }
+
+        .odds-page *,
+        .odds-page *::before,
+        .odds-page *::after {
+            box-sizing: border-box;
+        }
+
+        .odds-back {
+            color: #307A85;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .odds-back:hover {
+            text-decoration: underline;
+        }
+
+        .odds-kicker {
+            margin: 23px 0 8px;
+            color: #307A85;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .odds-page h1 {
+            margin: 0 0 12px;
+            font-size: clamp(34px, 4.5vw, 52px);
+            letter-spacing: -1px;
+            line-height: 1.15;
+        }
+
+        .odds-lead {
+            max-width: 900px;
+            color: #546575;
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        /* Přepínání dvou částí OR */
+
+        .odds-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 26px 0 30px;
+            padding: 6px;
+            border: 1px solid #DDE5E9;
+            border-radius: 9px;
+            background: #EFF3F5;
+        }
+
+        .odds-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 10px;
+            border-radius: 6px;
+            color: #546575;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .odds-tab.active {
+            background: #307A85;
+            color: white;
+        }
+
+        .odds-tab:not(.active):hover {
+            background: white;
+            color: #173452;
+        }
+
+        /* Sekce a panely */
+
+        .odds-section {
+            margin: 30px 0;
+        }
+
+        .odds-heading-small {
+            color: #307A85;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .odds-section h2 {
+            margin: 7px 0 10px;
+            font-size: 26px;
+        }
+
+        .odds-section-intro {
+            max-width: 850px;
+            margin: 0 0 19px;
+            color: #546575;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .odds-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .odds-panel {
+            min-width: 0;
+            padding: 26px;
+            background: white;
+            border: 1px solid #DDE5E9;
+            border-radius: 9px;
+        }
+
+        .odds-panel h3 {
+            margin: 0 0 20px;
+            font-size: 18px;
+        }
+
+        /* Vstupní parametr */
+
+        .odds-field-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .odds-field-label output {
+            color: #307A85;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        #oddsProbability {
+            display: block;
+            width: 100%;
+            margin: 20px 0 8px;
+            accent-color: #307A85;
+            cursor: pointer;
+        }
+
+        .odds-range-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #70808D;
+            font-size: 12px;
+        }
+
+        .odds-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 23px;
+        }
+
+        .odds-presets button {
+            padding: 8px 13px;
+            background: #EDF4F4;
+            color: #307A85;
+            border: 1px solid #C9DFE0;
+            border-radius: 5px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .odds-presets button:hover,
+        .odds-presets button.selected {
+            background: #307A85;
+            color: white;
+        }
+
+        /* Vizualizace 100 osob */
+
+        .odds-people-title {
+            margin: 26px 0 13px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .odds-people {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .odds-person {
+            aspect-ratio: 1;
+            border-radius: 3px;
+            background: #DCE5E8;
+            transition: background 0.15s ease;
+        }
+
+        .odds-person.event {
+            background: #307A85;
+        }
+
+        .odds-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            color: #546575;
+            font-size: 12px;
+        }
+
+        .odds-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .odds-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 2px;
+            background: #307A85;
+        }
+
+        .odds-dot.no-event {
+            background: #DCE5E8;
+        }
+
+        /* Hlavní výsledek */
+
+        .odds-result-main {
+            padding: 21px;
+            background: #F0F6F6;
+            border-left: 4px solid #307A85;
+            border-radius: 4px;
+        }
+
+        .odds-result-main span {
+            display: block;
+            color: #546575;
+            font-size: 13px;
+        }
+
+        .odds-result-main output {
+            display: block;
+            margin: 8px 0;
+            color: #307A85;
+            font-size: 43px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .odds-result-main p {
+            margin: 0;
+            color: #546575;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .odds-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .odds-stat {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid #E1E9EC;
+            border-radius: 6px;
+        }
+
+        .odds-stat span {
+            display: block;
+            color: #70808D;
+            font-size: 12px;
+        }
+
+        .odds-stat output {
+            display: block;
+            margin-top: 6px;
+            font-size: 22px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Slovní interpretace */
+
+        .odds-interpretation {
+            padding: 18px 20px;
+            background: #F8F3E9;
+            border-left: 4px solid #D0A05B;
+            border-radius: 4px;
+        }
+
+        .odds-interpretation strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .odds-interpretation p {
+            margin: 0;
+            color: #546575;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        /* ==========================================
+           NOVÉ – SROVNÁNÍ JMENOVATELŮ
+           ========================================== */
+
+        .odds-comparison {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid #DDE5E9;
+        }
+
+        .odds-comparison h4 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: #173452;
+        }
+
+        .odds-comparison-intro {
+            margin: 0 0 20px;
+            color: #546575;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .odds-comparison-item {
+            margin-bottom: 22px;
+        }
+
+        .odds-comparison-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 7px 12px;
+            margin-bottom: 9px;
+        }
+
+        .odds-comparison-head strong {
+            font-size: 14px;
+        }
+
+        .odds-comparison-head output {
+            color: #173452;
+            font-size: 14px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .odds-comparison-bar {
+            display: flex;
+            width: 100%;
+            height: 16px;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #DCE5E8;
+        }
+
+        .odds-comparison-event {
+            height: 100%;
+            width: 20%;
+            background: #307A85;
+            transition: width 0.15s ease;
+        }
+
+        .odds-comparison-rest {
+            height: 100%;
+            width: 80%;
+            background: #DCE5E8;
+            transition: width 0.15s ease;
+        }
+
+        .odds-comparison-bar.odds-ratio-bar
+            .odds-comparison-rest {
+            background: #D0A05B;
+        }
+
+        .odds-comparison-item > p {
+            margin: 8px 0 0;
+            color: #70808D;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .odds-comparison-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 16px;
+            background: #EDF4F4;
+            border-radius: 6px;
+        }
+
+        .odds-comparison-icon {
+            flex-shrink: 0;
+            font-size: 19px;
+            line-height: 1.2;
+        }
+
+        .odds-comparison-note strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #173452;
+            font-size: 13px;
+        }
+
+        .odds-comparison-note p {
+            margin: 0;
+            color: #546575;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        /* Matematický princip */
+
+        .odds-formula {
+            margin: 15px 0;
+            padding: 16px;
+            background: #F3F7F8;
+            border-radius: 5px;
+            color: #173452;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(19px, 2.5vw, 25px);
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .odds-formula-example {
+            color: #307A85;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .odds-explanation {
+            color: #546575;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .odds-rule {
+            margin: 23px 0;
+            border: 0;
+            border-top: 1px solid #DDE5E9;
+        }
+
+        .odds-warning {
+            padding: 17px 19px;
+            margin-top: 20px;
+            background: #F8F3E9;
+            border-left: 3px solid #D0A05B;
+            border-radius: 4px;
+            color: #546575;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Kontrolní otázka */
+
+        .odds-quiz {
+            margin-top: 14px;
+        }
+
+        .odds-quiz-question {
+            margin: 0 0 14px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .odds-quiz-options {
+            display: grid;
+            gap: 9px;
+        }
+
+        .odds-quiz-options button {
+            padding: 12px 15px;
+            border: 1px solid #D4E0E5;
+            border-radius: 5px;
+            background: white;
+            color: #173452;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .odds-quiz-options button:hover {
+            background: #EFF6F6;
+        }
+
+        .odds-quiz-feedback {
+            margin-top: 14px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #EDF4F4;
+            color: #173452;
+            line-height: 1.65;
+        }
+
+        /* Pokračování */
+
+        .odds-next {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            margin-top: 35px;
+            padding: 25px;
+            border: 1px solid #DDE5E9;
+            border-radius: 9px;
+            background: white;
+        }
+
+        .odds-next p {
+            margin: 7px 0 0;
+            color: #546575;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .odds-next a {
+            display: inline-flex;
+            justify-content: center;
+            padding: 13px 20px;
+            border-radius: 6px;
+            background: #307A85;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .odds-next a:hover {
+            background: #25636D;
+        }
+
+        .odds-build {
+            margin-top: 20px;
+            color: #84939C;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        /* Responsivita */
+
+        @media (max-width: 760px) {
+            .odds-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .odds-next {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .odds-next a {
+                white-space: normal;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .odds-page {
+                width: calc(100% - 28px);
+            }
+
+            .odds-panel {
+                padding: 19px;
+            }
+
+            .odds-tabs {
+                gap: 5px;
+            }
+
+            .odds-tab {
+                font-size: 12px;
+            }
+
+            .odds-people {
+                gap: 3px;
+            }
+
+            .odds-result-main output {
+                font-size: 36px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .odds-person,
+            .odds-comparison-event,
+            .odds-comparison-rest {
+                transition: none;
+            }
+        }
+    </style>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../../js/theme-manager.js?v=0.5"></script>
+    <script src="../../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="odds-page">
+<!-- ÚVOD -->
+<a class="odds-back" href="../relative-effects.html">
+            ← Zpět na RR, OR a HR
+        </a>
+<div class="odds-kicker">
+            MODUL 02 · OR · ČÁST 1 / 2
+        </div>
+<h1>Pravděpodobnost versus šance</h1>
+<p class="odds-lead">
+            Než začneme pracovat s poměrem šancí (Odds Ratio),
+            musíme porozumět samotnému pojmu
+            <strong>šance (odds)</strong>.
+            Pravděpodobnost a šance popisují stejnou událost,
+            ale každá ji vyjadřuje jiným způsobem.
+        </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#odds-experiment">Experiment</a><a href="#odds-difference">Výpočet šance</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<!-- PŘEPÍNÁNÍ ČÁSTÍ OR -->
+<nav aria-label="Části podmodulu OR" class="odds-tabs hta-submodule-navigation">
+<a aria-current="page" class="odds-tab active" href="or.html">
+                1. Pravděpodobnost a šance
+            </a>
+<a class="odds-tab" href="or-experiment.html">
+                2. Odds Ratio (OR)
+            </a>
+
+</nav>
+<!-- 01 EXPERIMENT -->
+<section class="odds-section" id="odds-experiment">
+<div class="odds-heading-small">
+                01 / EXPERIMENT
+            </div>
+<h2>Jak se pravděpodobnost mění na šanci?</h2>
+<p class="odds-section-intro">
+                Nastavte pravděpodobnost sledované události.
+                Aplikace ukáže její výskyt ve skupině 100 osob,
+                vypočítá odpovídající šanci a vysvětlí,
+                jak ji správně interpretovat.
+            </p>
+<div class="odds-grid">
+<!-- LEVÝ PANEL -->
+<div class="odds-panel">
+<h3>Nastavení pravděpodobnosti</h3>
+<div class="odds-field-label">
+<label for="oddsProbability">
+                            Pravděpodobnost události
+                        </label>
+<output id="oddsProbabilityValue">
+                            20 %
+                        </output>
+</div>
+<input id="oddsProbability" max="95" min="1" step="1" type="range" value="20"/>
+<div class="odds-range-labels">
+<span>1 %</span>
+<span>95 %</span>
+</div>
+<div aria-label="Přednastavené pravděpodobnosti" class="odds-presets">
+<button data-probability="10" type="button">
+                            10 %
+                        </button>
+<button data-probability="20" type="button">
+                            20 %
+                        </button>
+<button data-probability="50" type="button">
+                            50 %
+                        </button>
+<button data-probability="75" type="button">
+                            75 %
+                        </button>
+<button data-probability="90" type="button">
+                            90 %
+                        </button>
+</div>
+<div class="odds-people-title">
+                        Co se stane ve skupině 100 osob?
+                    </div>
+<div aria-label="Znázornění osob s událostí a bez události" class="odds-people" id="oddsPeople" role="img">
+</div>
+<div class="odds-legend">
+<span class="odds-legend-item">
+<i aria-hidden="true" class="odds-dot"></i>
+                            S událostí:
+                            <strong id="oddsEventCount">20</strong>
+</span>
+<span class="odds-legend-item">
+<i aria-hidden="true" class="odds-dot no-event"></i>
+                            Bez události:
+                            <strong id="oddsNoEventCount">80</strong>
+</span>
+</div>
+</div>
+<!-- PRAVÝ PANEL -->
+<div class="odds-panel">
+<h3>Výsledek a interpretace</h3>
+<div class="odds-result-main">
+<span>Šance (odds)</span>
+<output id="oddsResult">
+                            0,250
+                        </output>
+<p>
+                            Poměr osob s událostí k osobám
+                            bez události.
+                        </p>
+</div>
+<div class="odds-stats">
+<div class="odds-stat">
+<span>Pravděpodobnost</span>
+<output id="oddsProbabilityResult">
+                                20 %
+                            </output>
+</div>
+<div class="odds-stat">
+<span>Poměr událost : bez události</span>
+<output id="oddsRatioResult">
+                                1 : 4
+                            </output>
+</div>
+</div>
+<div class="odds-interpretation">
+<strong>Jak šanci interpretovat?</strong>
+<p aria-live="polite" id="oddsVerbalInterpretation">
+                            Na každé 4 osoby bez události
+                            připadá 1 osoba s událostí.
+                        </p>
+</div>
+<!-- NOVÁ ČÁST: POROVNÁNÍ JMENOVATELŮ -->
+<div class="odds-comparison">
+<h4>Co vlastně porovnáváme?</h4>
+<p class="odds-comparison-intro">
+                            Pracujeme se stejnou skupinou 100 osob.
+                            Rozdíl je v tom, s čím počet osob
+                            s událostí porovnáváme.
+                        </p>
+<!-- PRAVDĚPODOBNOST -->
+<div class="odds-comparison-item">
+<div class="odds-comparison-head">
+<strong>Pravděpodobnost</strong>
+<output id="oddsProbabilityComparison">
+                                    20 / 100 = 20 %
+                                </output>
+</div>
+<div aria-hidden="true" class="odds-comparison-bar">
+<div class="odds-comparison-event" id="oddsProbabilityBarEvent" style="width:20%">
+</div>
+<div class="odds-comparison-rest" id="oddsProbabilityBarRest" style="width:80%">
+</div>
+</div>
+<p id="oddsProbabilityComparisonText">
+                                20 osob s událostí ze všech 100 osob.
+                            </p>
+</div>
+<!-- ŠANCE -->
+<div class="odds-comparison-item">
+<div class="odds-comparison-head">
+<strong>Šance (odds)</strong>
+<output id="oddsOddsComparison">
+                                    20 / 80 = 0,250
+                                </output>
+</div>
+<div aria-hidden="true" class="odds-comparison-bar odds-ratio-bar">
+<div class="odds-comparison-event" id="oddsOddsBarEvent" style="width:20%">
+</div>
+<div class="odds-comparison-rest" id="oddsOddsBarRest" style="width:80%">
+</div>
+</div>
+<p id="oddsOddsComparisonText">
+                                20 osob s událostí vůči 80 osobám
+                                bez události.
+                            </p>
+</div>
+<div class="odds-comparison-note">
+<span aria-hidden="true" class="odds-comparison-icon">💡</span>
+<div>
+<strong>Zapamatujte si</strong>
+<p>
+                                    U pravděpodobnosti je ve jmenovateli
+                                    <strong>celá skupina</strong>.
+                                    U šance pouze osoby
+                                    <strong>bez události</strong>.
+                                    Proto mohou stejné údaje vést
+                                    k odlišným číselným hodnotám.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 MATEMATIKA A INTERPRETACE -->
+<section class="odds-section" id="odds-difference">
+<div class="odds-heading-small">
+                02 / MATEMATICKÝ PRINCIP A INTERPRETACE
+            </div>
+<h2>V čem je rozdíl?</h2>
+<div class="odds-grid">
+<!-- MATEMATICKÝ PRINCIP -->
+<div class="odds-panel">
+<h3>Jak se šance vypočítá?</h3>
+<p class="odds-explanation">
+<strong>Pravděpodobnost</strong> porovnává
+                        počet událostí s celkovým počtem osob.
+                    </p>
+<div class="odds-formula">
+                        p = události / všechny osoby
+                    </div>
+<div class="odds-formula-example" id="probabilityFormulaExample">
+                        p = 20 / 100 = 0,20
+                    </div>
+<hr class="odds-rule"/>
+<p class="odds-explanation">
+<strong>Šance</strong> porovnává
+                        počet osob s událostí
+                        s počtem osob bez události.
+                    </p>
+<div class="odds-formula">
+                        odds = p / (1 − p)
+                    </div>
+<div class="odds-formula-example" id="oddsFormulaExample">
+                        odds = 0,20 / 0,80 = 0,25
+                    </div>
+<hr class="odds-rule"/>
+<p class="odds-explanation">
+                        Ze šance můžeme zpětně
+                        vypočítat pravděpodobnost:
+                    </p>
+<div class="odds-formula">
+                        p = odds / (1 + odds)
+                    </div>
+<div class="odds-formula-example" id="reverseFormulaExample">
+                        p = 0,25 / 1,25 = 0,20
+                    </div>
+</div>
+<!-- INTERPRETACE -->
+<div class="odds-panel">
+<h3>Jak správně číst šanci?</h3>
+<p class="odds-explanation">
+                        Pokud je šance menší než 1,
+                        událost je méně častá než její nevýskyt.
+                    </p>
+<p class="odds-explanation">
+<strong>Šance = 1:</strong>
+                        Na každou osobu bez události
+                        připadá jedna osoba s událostí.
+                        Pravděpodobnost činí 50 %.
+                    </p>
+<p class="odds-explanation">
+<strong>Šance větší než 1:</strong>
+                        Osob s událostí je více než osob
+                        bez události. Taková šance je
+                        matematicky zcela přípustná.
+                    </p>
+<div class="odds-warning">
+<strong>Pozor na častou chybu!</strong>
+<div style="margin-top:7px">
+                            Šance 0,25 neznamená pravděpodobnost 25 %.
+                            Odpovídá pravděpodobnosti 20 %.
+                            Podobně šance 2 neznamená
+                            pravděpodobnost 200 %,
+                            ale přibližně 66,7 %.
+                        </div>
+</div>
+<hr class="odds-rule"/>
+<h3>Krátká kontrolní otázka</h3>
+<p class="odds-quiz-question">
+                        Pokud je šance na událost 3 : 1,
+                        jaká je její pravděpodobnost?
+                    </p>
+<div class="odds-quiz">
+<div class="odds-quiz-options">
+<button data-answer="25" type="button">
+                                A) 25 %
+                            </button>
+<button data-answer="50" type="button">
+                                B) 50 %
+                            </button>
+<button data-answer="75" type="button">
+                                C) 75 %
+                            </button>
+</div>
+<div class="odds-quiz-feedback" hidden="" id="oddsQuizFeedback" role="status">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- POKRAČOVÁNÍ -->
+<div class="odds-next">
+<div>
+<strong>
+                    Rozumíte rozdílu mezi pravděpodobností a šancí?
+                </strong>
+<p>
+                    Nyní můžeme porovnat šance ve dvou skupinách
+                    a vysvětlit, co skutečně znamená Odds Ratio.
+                </p>
+</div>
+<a href="or-experiment.html">
+                Pokračovat na Odds Ratio →
+            </a>
+</div>
+<div class="odds-build">
+            OR · Pravděpodobnost a šance · sestavení 1.1
+        </div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Proč používáme OR?</h2><p>Odds ratio se běžně používá v logistické regresi a ve studiích případů a kontrol, v nichž nelze z výběru případů a kontrol bez dalších údajů přímo odhadovat absolutní riziko. Ve stejné tabulce 2×2 platí <strong>OR = a·d/(b·c)</strong>.</p><p>Při <strong>0 &lt; p<sub>0</sub>, p<sub>1</sub> &lt; 1</strong> a RR ≠ 1 je OR vždy dále od 1 než RR: je-li RR &gt; 1, OR &gt; RR; při RR &lt; 1 platí OR &lt; RR. Obě míry se přibližují u vzácných událostí.</p><p>Pro událost a její nevýskyt se odds ratio obrací na převrácenou hodnotu, kdežto relativní riziko takovou obecnou vlastnost nemá.</p></section>
+</main>
+<script src="../../js/or-odds.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../../o-projektu.html">O projektu</a>
+<a href="../../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Odds Ratio (OR) | HTA Probability Lab</title>
+<link href="../../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/relative-effects.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+/* ==========================================
+   OR – EXPERIMENT
+   SESTAVENÍ 1.0
+   Samostatné styly, bez zásahu do RR
+   ========================================== */
+
+.or-page {
+    box-sizing: border-box;
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 60px;
+    color: #173452;
+}
+.or-page *,
+.or-page *::before,
+.or-page *::after {
+    box-sizing: border-box;
+}
+
+.or-back {
+    color: #307A85;
+    font-size: 14px;
+    text-decoration: none;
+}
+.or-back:hover { text-decoration: underline; }
+
+.or-kicker,
+.or-eyebrow {
+    color: #307A85;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.or-kicker { margin: 23px 0 8px; }
+
+.or-page h1 {
+    margin: 0 0 12px;
+    font-size: clamp(34px, 4.5vw, 52px);
+    letter-spacing: -1px;
+    line-height: 1.15;
+}
+.or-lead {
+    max-width: 920px;
+    margin: 0;
+    color: #546575;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Horní přepínání */
+
+.or-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 26px 0 30px;
+    padding: 6px;
+    border: 1px solid #DDE5E9;
+    border-radius: 9px;
+    background: #EFF3F5;
+}
+.or-tab {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px;
+    border-radius: 6px;
+    color: #546575;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+.or-tab.active {
+    color: #fff;
+    background: #307A85;
+}
+.or-tab:not(.active):hover {
+    color: #173452;
+    background: white;
+}
+
+/* Navigace na sekce */
+
+.or-local-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    margin-bottom: 26px;
+    padding: 13px 0;
+    border-top: 1px solid #DDE5E9;
+    border-bottom: 1px solid #DDE5E9;
+}
+.or-local-nav a {
+    color: #546575;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.or-local-nav a:hover { color: #307A85; }
+
+/* Sekce */
+
+.or-section {
+    margin-bottom: 31px;
+    scroll-margin-top: 20px;
+}
+.or-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.or-section h2 {
+    margin: 6px 0 0;
+    color: #173452;
+    font-size: 26px;
+}
+.or-section-description {
+    max-width: 900px;
+    margin: 0 0 19px;
+    color: #546575;
+    font-size: 14px;
+    line-height: 1.75;
+}
+.or-section-divider {
+    margin: 31px 0;
+    border: 0;
+    border-top: 1px solid #DDE5E9;
+}
+
+/* Dvousloupcová rozložení */
+
+.or-experiment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 20px;
+}
+.or-charts-grid,
+.or-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+.or-panel {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid #DDE5E9;
+    border-radius: 9px;
+    background: white;
+}
+.or-panel h3 {
+    margin: 0 0 20px;
+    color: #173452;
+    font-size: 18px;
+}
+
+/* Vstupy */
+
+.or-field { margin-bottom: 26px; }
+.or-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.or-label-row label {
+    font-size: 14px;
+    font-weight: 600;
+}
+.or-label-row output {
+    color: #307A85;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.or-field input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 9px 0;
+    accent-color: #307A85;
+    cursor: pointer;
+}
+.or-range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #70808D;
+    font-size: 12px;
+}
+.or-field select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #CBD7DD;
+    border-radius: 5px;
+    background: white;
+    color: #173452;
+    font: inherit;
+    font-size: 14px;
+}
+.or-small {
+    margin: 10px 0 0;
+    color: #70808D;
+    font-size: 12px;
+    line-height: 1.65;
+}
+.or-reset {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #C5DADB;
+    border-radius: 5px;
+    background: #EDF4F4;
+    color: #307A85;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.or-reset:hover { background: #DDEDED; }
+
+/* Výsledky */
+
+.or-primary {
+    margin-bottom: 16px;
+    padding: 21px;
+    border-left: 4px solid #307A85;
+    border-radius: 4px;
+    background: #F0F6F6;
+}
+.or-primary-label {
+    color: #546575;
+    font-size: 13px;
+}
+.or-primary output {
+    display: block;
+    margin: 8px 0;
+    color: #307A85;
+    font-size: clamp(35px, 4vw, 44px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.or-primary p {
+    margin: 0;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.or-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 17px;
+}
+.or-result {
+    min-width: 0;
+    padding: 13px 0;
+    border-bottom: 1px solid #E1E9EC;
+}
+.or-result-label {
+    color: #637583;
+    font-size: 12px;
+    line-height: 1.55;
+}
+.or-result output {
+    display: block;
+    margin-top: 5px;
+    color: #173452;
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.or-result-note {
+    margin: 5px 0 0;
+    color: #70808D;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.or-live {
+    margin-top: 19px;
+    padding: 17px 19px;
+    border-radius: 5px;
+    background: #EDF3F4;
+    color: #546575;
+    font-size: 14px;
+    line-height: 1.75;
+}
+.or-live strong { color: #173452; }
+
+/* Grafy */
+
+.or-chart-title {
+    margin-bottom: 9px !important;
+}
+.or-chart-description {
+    min-height: 62px;
+    margin: 0 0 12px;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.65;
+}
+.or-chart-box {
+    position: relative;
+    width: 100%;
+    height: 310px;
+}
+.or-chart-note {
+    margin: 13px 0 0;
+    color: #70808D;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Vzorce a interpretace */
+
+.or-formula-item {
+    padding-bottom: 21px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #E1E9EC;
+}
+.or-formula-item:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.or-formula-item h4,
+.or-interpretation-item h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+.or-formula {
+    padding: 15px;
+    border-radius: 5px;
+    background: #F3F7F8;
+    color: #173452;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.or-example {
+    margin-top: 10px;
+    color: #307A85;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+.or-text {
+    margin: 10px 0 0;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+.or-interpretation-item {
+    padding: 4px 0 19px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #E1E9EC;
+}
+.or-warning {
+    padding: 18px;
+    border-left: 4px solid #D0A05B;
+    border-radius: 4px;
+    background: #F8F3E9;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+.or-warning strong { color: #173452; }
+.or-question {
+    margin-top: 20px;
+    padding: 19px;
+    border-radius: 6px;
+    background: #EDF3F4;
+}
+.or-question h4 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+.or-answers {
+    display: grid;
+    gap: 8px;
+}
+.or-answers button {
+    padding: 11px 13px;
+    border: 1px solid #D1DFE3;
+    border-radius: 5px;
+    background: white;
+    color: #173452;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+.or-answers button:hover { background: #F3F8F8; }
+.or-answer-feedback {
+    margin: 12px 0 0;
+    color: #173452;
+    font-size: 13px;
+    line-height: 1.75;
+}
+.or-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #DDE5E9;
+    border-radius: 8px;
+    background: white;
+}
+.or-next p {
+    margin: 6px 0 0;
+    color: #546575;
+    font-size: 13px;
+}
+.or-next a {
+    display: inline-block;
+    padding: 11px 16px;
+    border-radius: 5px;
+    background: #307A85;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.or-build {
+    margin-top: 18px;
+    color: #84939C;
+    font-size: 11px;
+    text-align: right;
+}
+
+@media (max-width: 760px) {
+    .or-experiment-grid,
+    .or-charts-grid,
+    .or-learning-grid {
+        grid-template-columns: 1fr;
+    }
+    .or-chart-description { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+    .or-page { width: calc(100% - 28px); }
+    .or-panel { padding: 19px; }
+    .or-tab { font-size: 12px; }
+    .or-result output { font-size: 18px; }
+    .or-chart-box { height: 260px; }
+}
+</style>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../../js/theme-manager.js?v=0.5"></script>
+    <script src="../../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="or-page">
+<a class="or-back" href="../relative-effects.html">
+        ← Zpět na RR, OR a HR
+    </a>
+<div class="or-kicker">
+        MODUL 02 · OR · ČÁST 2 / 2
+    </div>
+<h1>Poměr šancí (OR)</h1>
+<p class="or-lead">
+<strong>Odds Ratio (OR)</strong> porovnává šance
+        na stejnou událost ve dvou skupinách.
+        Na rozdíl od relativního rizika (RR)
+        neporovnává přímo pravděpodobnosti.
+        Zkuste měnit výchozí riziko a sledujte,
+        co znamená stejná hodnota OR pro absolutní riziko.
+    </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#or-experiment">Experiment</a><a href="#or-charts">Grafy</a><a href="#or-math">Princip výpočtu</a><a href="#or-interpretation">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<nav aria-label="Části podmodulu OR" class="or-tabs hta-submodule-navigation">
+<a class="or-tab" href="or.html">
+            1. Pravděpodobnost a šance
+        </a>
+<a aria-current="page" class="or-tab active" href="or-experiment.html">
+            2. Odds Ratio (OR)
+        </a>
+
+</nav>
+
+<!-- 01 EXPERIMENT -->
+<section class="or-section" id="or-experiment">
+<div class="or-eyebrow">01 / EXPERIMENT</div>
+<h2>Jak OR mění pravděpodobnost události?</h2>
+<p class="or-section-description">
+            Nastavte výchozí riziko v kontrolní skupině
+            a hodnotu OR pro intervenci oproti kontrole.
+            V obou skupinách sledujeme stejnou nepříznivou událost
+            během stejného časového období.
+        </p>
+<div class="or-experiment-grid">
+<!-- VSTUPY -->
+<div class="or-panel">
+<h3>Vstupní parametry</h3>
+<div class="or-field">
+<div class="or-label-row">
+<label for="orBaseline">
+                            Riziko v kontrolní skupině
+                        </label>
+<output id="orBaselineValue">20 %</output>
+</div>
+<input id="orBaseline" max="95" min="1" step="1" type="range" value="20"/>
+<div class="or-range-labels">
+<span>1 %</span>
+<span>95 %</span>
+</div>
+<p class="or-small">
+                        Pravděpodobnost nepříznivé události
+                        bez sledované intervence.
+                    </p>
+</div>
+<div class="or-field">
+<div class="or-label-row">
+<label for="orValue">
+                            Odds Ratio (OR)
+                        </label>
+<output id="orValueLabel">2,00</output>
+</div>
+<input id="orValue" max="5.00" min="0.10" step="0.05" type="range" value="2.00"/>
+<div class="or-range-labels">
+<span>0,10</span>
+<span>1,00 = žádná změna</span>
+<span>5,00</span>
+</div>
+<p class="or-small">
+                        OR pod 1 znamená nižší šanci,
+                        OR nad 1 vyšší šanci na událost.
+                        Měřítko posuvníku je pevné.
+                    </p>
+</div>
+<div class="or-field">
+<div class="or-label-row">
+<label for="orCohort">
+                            Velikost každé skupiny
+                        </label>
+</div>
+<select id="orCohort">
+<option value="100">100 osob</option>
+<option selected="" value="1000">1 000 osob</option>
+<option value="10000">10 000 osob</option>
+</select>
+<p class="or-small">
+                        Velikost skupiny nemění OR ani riziko.
+                        Ovlivňuje pouze očekávaný počet událostí.
+                    </p>
+</div>
+<button class="or-reset" id="orReset" type="button">
+                    Obnovit výchozí hodnoty
+                </button>
+</div>
+<!-- VÝSLEDKY -->
+<div class="or-panel">
+<h3>Výsledky experimentu</h3>
+<div class="or-primary">
+<span class="or-primary-label">
+                        Riziko v intervenční skupině
+                    </span>
+<output id="orInterventionRisk">33,33 %</output>
+<p>
+                        Pravděpodobnost odvozená z výchozího
+                        rizika a zadaného OR.
+                    </p>
+</div>
+<div class="or-result-grid">
+<div class="or-result">
+<div class="or-result-label">
+                            Šance – kontrola
+                        </div>
+<output id="orControlOdds">0,250</output>
+</div>
+<div class="or-result">
+<div class="or-result-label">
+                            Šance – intervence
+                        </div>
+<output id="orInterventionOdds">0,500</output>
+</div>
+<div class="or-result">
+<div class="or-result-label">
+                            Odpovídající RR
+                        </div>
+<output id="orEquivalentRR">1,667</output>
+<p class="or-result-note">
+                            Poměr pravděpodobností, nikoliv šancí.
+                        </p>
+</div>
+<div class="or-result">
+<div class="or-result-label" id="orAbsoluteLabel">
+                            ARI – absolutní zvýšení rizika
+                        </div>
+<output id="orAbsoluteDifference">
+                            13,33 p. b.
+                        </output>
+</div>
+<div class="or-result">
+<div class="or-result-label" id="orRelativeLabel">
+                            Relativní zvýšení rizika
+                        </div>
+<output id="orRelativeChange">66,67 %</output>
+<p class="or-result-note">
+                            Vypočteno z odpovídajícího RR.
+                        </p>
+</div>
+<div class="or-result">
+<div class="or-result-label" id="orNeededLabel">
+                            NNH – počet potřebných k poškození
+                        </div>
+<output id="orNeeded">8</output>
+<p class="or-result-note">
+                            Za stejné sledované období.
+                        </p>
+</div>
+</div>
+<div aria-live="polite" class="or-live" id="orDynamicInterpretation">
+                    OR = 2,00 znamená dvojnásobnou šanci,
+                    nikoliv dvojnásobné riziko.
+                </div>
+</div>
+</div>
+</section>
+<hr class="or-section-divider"/>
+<!-- 02 GRAFY -->
+<section class="or-section" id="or-charts">
+<div class="or-eyebrow">02 / VIZUALIZACE</div>
+<h2>OR a RR nejsou totéž</h2>
+<p class="or-section-description">
+            První graf ukazuje výsledná absolutní rizika.
+            Druhý sleduje, jak se při neměnném OR
+            mění odpovídající RR podle výchozího rizika.
+        </p>
+<div class="or-charts-grid">
+<div class="or-panel">
+<h3 class="or-chart-title">
+                    Absolutní riziko události
+                </h3>
+<p class="or-chart-description">
+                    Pravděpodobnost sledované události
+                    v kontrolní a intervenční skupině.
+                </p>
+<div class="or-chart-box">
+<canvas aria-label="Srovnání absolutních rizik" id="orRiskChart" role="img"></canvas>
+</div>
+<p class="or-chart-note" id="orEventsExplanation">
+                    Očekávané počty událostí v obou skupinách.
+                </p>
+</div>
+<div class="or-panel">
+<h3 class="or-chart-title">
+                    OR versus odpovídající RR
+                </h3>
+<p class="or-chart-description">
+                    Vodorovná čára představuje zadané OR.
+                    Křivka ukazuje odpovídající RR
+                    při různých výchozích rizicích.
+                    Bod označuje aktuální experiment.
+                </p>
+<div class="or-chart-box">
+<canvas aria-label="Vztah OR a RR podle výchozího rizika" id="orComparisonChart" role="img"></canvas>
+</div>
+<p class="or-chart-note">
+                    Osa X: výchozí riziko (%).
+                    Osa Y: hodnota OR nebo RR.
+                    Křivka předpokládá konstantní OR.
+                </p>
+</div>
+</div>
+</section>
+<hr class="or-section-divider"/>
+<!-- 03 A 04 -->
+<div class="or-learning-grid">
+<!-- MATEMATICKÝ PRINCIP -->
+<section class="or-section" id="or-math">
+<div class="or-eyebrow">03 / MATEMATICKÝ PRINCIP</div>
+<h2>Jak OR vypočítáme?</h2>
+<p class="or-section-description">
+                Vzorce se automaticky doplňují
+                hodnotami z experimentu.
+            </p>
+<div class="or-panel">
+<div class="or-formula-item">
+<h4>1. Šance v kontrolní skupině</h4>
+<div class="or-formula">
+                        odds₀ = p₀ / (1 − p₀)
+                    </div>
+<div class="or-example" id="orFormulaControl">
+                        odds₀ = 0,20 / 0,80 = 0,250
+                    </div>
+</div>
+<div class="or-formula-item">
+<h4>2. Poměr šancí</h4>
+<div class="or-formula">
+                        OR = odds₁ / odds₀
+                    </div>
+<div class="or-example" id="orFormulaRatio">
+                        OR = 0,500 / 0,250 = 2,00
+                    </div>
+</div>
+<div class="or-formula-item">
+<h4>3. Převod OR na pravděpodobnost</h4>
+<div class="or-formula">
+                        p₁ = (OR × p₀) / (1 − p₀ + OR × p₀)
+                    </div>
+<div class="or-example" id="orFormulaRisk">
+                        p₁ = (2 × 0,20) / (0,80 + 2 × 0,20)
+                        = 0,3333
+                    </div>
+<p class="or-text">
+                        K převodu OR na absolutní riziko
+                        potřebujeme znát výchozí riziko.
+                        Samotné OR nestačí.
+                    </p>
+</div>
+<div class="or-formula-item">
+<h4>4. Odpovídající relativní riziko</h4>
+<div class="or-formula">
+                        RR = p₁ / p₀
+                    </div>
+<div class="or-example" id="orFormulaRR">
+                        RR = 0,3333 / 0,20 = 1,667
+                    </div>
+</div>
+</div>
+</section>
+<!-- INTERPRETACE -->
+<section class="or-section" id="or-interpretation">
+<div class="or-eyebrow">04 / INTERPRETACE</div>
+<h2>Co skutečně znamená OR?</h2>
+<p class="or-section-description">
+                Správná interpretace musí rozlišovat
+                poměr šancí, poměr pravděpodobností
+                a jejich absolutní rozdíl.
+            </p>
+<div class="or-panel">
+<div class="or-interpretation-item">
+<h4>OR menší než 1</h4>
+<p class="or-text">
+                        Šance na sledovanou nepříznivou událost
+                        je při intervenci nižší než v kontrole.
+                        Například OR = 0,50 znamená
+                        o 50 % nižší šanci, nikoliv automaticky
+                        o 50 % nižší riziko.
+                    </p>
+</div>
+<div class="or-interpretation-item">
+<h4>OR rovno 1</h4>
+<p class="or-text">
+                        Šance i pravděpodobnost události
+                        jsou v obou skupinách stejné.
+                    </p>
+</div>
+<div class="or-interpretation-item">
+<h4>OR větší než 1</h4>
+<p class="or-text">
+                        Šance na sledovanou nepříznivou událost
+                        je při intervenci vyšší než v kontrole.
+                        Například OR = 2 znamená
+                        dvojnásobnou šanci, nikoliv nutně
+                        dvojnásobné riziko.
+                    </p>
+</div>
+<div class="or-warning">
+<strong>Častá interpretační chyba</strong>
+<p class="or-text">
+                        OR nelze bez dalšího interpretovat jako RR.
+                        Při vzácné události jsou si často blízké,
+                        ale s rostoucím rizikem se mohou
+                        výrazně rozcházet.
+                    </p>
+<p class="or-text">
+                        Pozor také na to, kterou událost sledujeme.
+                        OR pod 1 znamená nižší šanci dané události,
+                        nikoliv automaticky klinický přínos.
+                    </p>
+</div>
+<div class="or-question">
+<h4>Ověřte si porozumění</h4>
+<p class="or-text">
+                        V kontrolní skupině je riziko 50 %
+                        a OR intervence oproti kontrole = 2.
+                        Jaké je riziko v intervenční skupině?
+                    </p>
+<div class="or-answers">
+<button data-or-answer="100" type="button">
+                            A) 100 %
+                        </button>
+<button data-or-answer="67" type="button">
+                            B) Přibližně 66,7 %
+                        </button>
+<button data-or-answer="75" type="button">
+                            C) 75 %
+                        </button>
+</div>
+<p class="or-answer-feedback" hidden="" id="orQuizFeedback" role="status"></p>
+</div>
+</div>
+</section>
+</div>
+<div class="or-next">
+<div>
+<strong>Chcete si znovu připomenout, co je šance?</strong>
+<p>
+                V první části OR najdete vizualizaci 100 osob,
+                převody i slovní interpretaci.
+            </p>
+</div>
+<a href="or.html">← Pravděpodobnost a šance</a>
+</div>
+<div class="or-build">
+        OR · Experiment · sestavení 1.0
+    </div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>RR, OR a čtyřpolní tabulka</h2><p>Pro výchozí riziko 40 % a OR = 0,70 vychází riziko intervence přibližně 31,8 %, nikoliv 28 %. Přímé násobení výchozího rizika by totiž odpovídalo RR, nikoli OR. Z počtů pacientů v tabulce 2×2 se OR počítá vztahem <strong>ad/bc</strong>.</p></section>
+</main>
+<script src="../../js/or.js?v=2.3"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../../o-projektu.html">O projektu</a>
+<a href="../../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

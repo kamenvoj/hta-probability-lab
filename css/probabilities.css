@@ -1,0 +1,655 @@
+/* ==========================================
+   HTA PROBABILITY LAB
+   MODUL 01 – PRAVDĚPODOBNOSTI
+   VERZE 1.4
+   Kompaktnější vertikální rozložení
+   ========================================== */
+
+
+/* 1. HLAVNÍ ROZLOŽENÍ */
+
+.probability-module {
+    padding-top: 28px;
+    padding-bottom: 55px;
+}
+
+
+/* 2. ÚVOD MODULU */
+
+.module-heading {
+    padding-bottom: 20px;
+}
+
+.module-kicker,
+.section-eyebrow {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.module-kicker {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.module-heading h1 {
+    margin: 0 0 14px;
+    color: var(--navy);
+
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.module-introduction {
+    max-width: 850px;
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* 3. NAVIGACE UVNITŘ MODULU */
+
+.topic-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+
+    margin-bottom: 24px;
+    padding: 13px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.topic-navigation a {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.topic-navigation a:hover {
+    color: var(--teal);
+}
+
+.topic-navigation a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+}
+
+
+/* 4. HLAVNÍ SEKCE MODULU */
+
+.module-section {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 20px;
+}
+
+.section-heading-module {
+    margin-bottom: 11px;
+}
+
+.section-heading-module h2 {
+    margin: 6px 0 0;
+
+    color: var(--navy);
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.section-description {
+    max-width: 850px;
+    margin: 0 0 18px;
+
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* 5. ZÁKLADNÍ VZHLED PANELŮ */
+
+.lab-panel {
+    min-width: 0;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 27px;
+}
+
+.lab-panel h3 {
+    margin: 0 0 22px;
+
+    color: var(--navy);
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+
+/* 6. EXPERIMENT – DVA SLOUPCE */
+
+.experiment-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.25fr);
+
+    gap: 20px;
+    align-items: stretch;
+}
+
+
+/* 7. VSTUPNÍ PARAMETRY */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.input-heading output {
+    color: var(--teal);
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+input[type="range"] {
+    display: block;
+
+    width: 100%;
+    margin: 8px 0;
+
+    accent-color: var(--teal);
+    cursor: pointer;
+}
+
+.range-limits {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 11px 13px;
+
+    background: var(--white);
+    color: var(--navy);
+
+    border: 1px solid #CAD6DB;
+    border-radius: 5px;
+
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.form-group select:focus-visible,
+input[type="range"]:focus-visible,
+.reset-button:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+}
+
+.reset-button {
+    width: 100%;
+    padding: 11px 14px;
+
+    background: #EDF4F4;
+    color: var(--teal);
+
+    border: 1px solid #C5DADB;
+    border-radius: 5px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #E1EEEE;
+}
+
+
+/* 8. HLAVNÍ VÝSLEDEK */
+
+.main-result {
+    margin-bottom: 20px;
+    padding: 22px;
+
+    background: #F2F7F7;
+    border-left: 4px solid var(--teal);
+    border-radius: 3px;
+}
+
+.result-label {
+    display: block;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#cycleProbability {
+    display: block;
+    margin: 8px 0;
+
+    color: var(--teal);
+    font-size: clamp(36px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.25;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.main-result p {
+    margin: 0;
+
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* 9. DOPLŇKOVÉ VÝSLEDKY */
+
+.result-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.result-item span {
+    color: var(--text-secondary);
+}
+
+.result-item strong {
+    color: var(--navy);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.results-note {
+    margin: 19px 0 0;
+
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* 10. GRAFY – VEDLE SEBE */
+
+.charts-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+    align-items: stretch;
+}
+
+.graph-panel {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.graph-heading {
+    min-height: 100px;
+}
+
+.graph-heading h3 {
+    margin: 0 0 9px;
+    font-size: 18px;
+}
+
+.graph-heading p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 290px;
+    min-width: 0;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+.chart-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 19px;
+
+    margin-top: 18px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-line {
+    width: 22px;
+    height: 3px;
+    background: var(--teal);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+
+    background: var(--amber);
+    border-radius: 50%;
+}
+
+.graph-explanation {
+    margin: 18px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+
+/* 11. MATEMATICKÝ PRINCIP A INTERPRETACE
+       VEDLE SEBE */
+
+.learning-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+    align-items: start;
+}
+
+.learning-grid > .learning-section {
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border-bottom: none;
+}
+
+.learning-grid .section-heading-module {
+    min-height: 86px;
+}
+
+.learning-grid .section-heading-module h2 {
+    font-size: 24px;
+}
+
+
+/* 12. MATEMATICKÝ PRINCIP */
+
+.formula-panel {
+    max-width: none;
+}
+
+.formula-panel h3 {
+    margin: 0 0 13px;
+    font-size: 17px;
+}
+
+.formula-panel p {
+    margin: 13px 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.formula {
+    padding: 16px 18px;
+
+    background: #F3F7F8;
+    border-radius: 5px;
+
+    color: var(--navy);
+    font-size: clamp(18px, 2vw, 24px);
+    font-family: Georgia, "Times New Roman", serif;
+
+    overflow-x: auto;
+}
+
+.formula-example {
+    margin-top: 13px;
+
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.formula-divider {
+    margin: 27px 0;
+    border-top: 1px solid var(--border);
+}
+
+
+/* 13. INTERPRETACE */
+
+.interpretation-panel {
+    padding: 26px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.interpretation-block {
+    padding: 13px 0 20px;
+    margin-bottom: 16px;
+
+    border-top: 2px solid var(--teal);
+}
+
+.interpretation-block h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy);
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.interpretation-block p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* 14. VÝUKOVÁ OTÁZKA */
+
+.learning-question {
+    margin-top: 10px;
+    padding: 22px;
+
+    background: #EDF3F4;
+    border-radius: 7px;
+}
+
+.learning-question h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.learning-question p {
+    margin: 0 0 14px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.learning-question summary {
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.learning-question details p {
+    margin-top: 13px;
+    margin-bottom: 0;
+}
+
+.learning-question summary:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+}
+
+
+/* 15. TABLETY A MENŠÍ MONITORY */
+
+@media (max-width: 950px) {
+
+    .experiment-grid,
+    .charts-grid,
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 320px;
+    }
+
+    .graph-heading {
+        min-height: 0;
+        margin-bottom: 15px;
+    }
+
+    .learning-grid .section-heading-module {
+        min-height: 0;
+    }
+
+    .learning-grid {
+        gap: 32px;
+    }
+
+    .learning-grid > .learning-section:first-child {
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+
+/* 16. MOBILNÍ ZOBRAZENÍ */
+
+@media (max-width: 600px) {
+
+    .probability-module {
+        padding-top: 24px;
+        padding-bottom: 45px;
+    }
+
+    .module-heading {
+        padding-bottom: 20px;
+    }
+
+    .module-kicker {
+        margin-top: 22px;
+    }
+
+    .module-introduction {
+        font-size: 15px;
+    }
+
+    .topic-navigation {
+        gap: 12px 20px;
+        margin-bottom: 24px;
+    }
+
+    .module-section {
+        margin-bottom: 25px;
+        padding-bottom: 25px;
+    }
+
+    .section-heading-module h2 {
+        font-size: 23px;
+    }
+
+    .lab-panel,
+    .interpretation-panel {
+        padding: 20px;
+    }
+
+    .result-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .chart-container {
+        height: 255px;
+    }
+
+    .formula {
+        font-size: 19px;
+    }
+
+    .learning-question {
+        padding: 18px;
+    }
+}

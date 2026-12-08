@@ -1,0 +1,477 @@
+
+/* ==========================================
+   HTA PROBABILITY LAB
+   MODUL 04 – EXTRAPOLACE PŘEŽITÍ
+   SESTAVENÍ 1.0
+   ========================================== */
+
+   .ex-page,
+   .ex-page *,
+   .ex-page *::before,
+   .ex-page *::after {
+     box-sizing: border-box;
+   }
+   
+   .ex-page {
+     width: min(1160px, calc(100% - 36px));
+     margin: 0 auto;
+     padding: 30px 0 65px;
+     color: #173452;
+   }
+   
+   .ex-page h1 {
+     margin: 10px 0 13px;
+     font-size: clamp(33px, 4.5vw, 50px);
+     line-height: 1.15;
+     letter-spacing: -.7px;
+   }
+   
+   .ex-page h2 {
+     margin: 7px 0 13px;
+     font-size: 26px;
+   }
+   
+   .ex-page h3 {
+     margin: 0 0 13px;
+     font-size: 18px;
+   }
+   
+   .ex-page p {
+     line-height: 1.75;
+   }
+   
+   .ex-page a {
+     color: #307A85;
+   }
+   
+   .ex-back {
+     font-size: 13px;
+     font-weight: 600;
+     text-decoration: none;
+   }
+   
+   .ex-kicker,
+   .ex-eyebrow {
+     color: #307A85;
+     font-size: 12px;
+     font-weight: 700;
+     letter-spacing: 1px;
+   }
+   
+   .ex-kicker {
+     margin-top: 24px;
+   }
+   
+   .ex-lead {
+     max-width: 930px;
+     font-size: 16px;
+     color: #546575;
+   }
+   
+   .ex-intro {
+     max-width: 940px;
+     margin: 0 0 20px;
+     color: #546575;
+     font-size: 14px;
+   }
+   
+   .ex-tabs {
+     display: flex;
+     gap: 9px;
+     flex-wrap: wrap;
+     margin: 26px 0;
+     padding-bottom: 15px;
+     border-bottom: 1px solid #DDE5E9;
+   }
+   
+   .ex-tab {
+     padding: 12px 17px;
+     border: 1px solid #DDE5E9;
+     border-radius: 6px;
+     background: white;
+     font-size: 13px;
+     font-weight: 700;
+     text-decoration: none;
+   }
+   
+   .ex-tab.active {
+     background: #307A85;
+     border-color: #307A85;
+     color: white;
+   }
+   
+   .ex-section {
+     margin: 32px 0 40px;
+     scroll-margin-top: 20px;
+   }
+   
+   .ex-section + .ex-section {
+     padding-top: 29px;
+     border-top: 1px solid #DDE5E9;
+   }
+   
+   .ex-grid {
+     display: grid;
+     grid-template-columns: minmax(0, .82fr) minmax(0, 1.48fr);
+     align-items: start;
+     gap: 19px;
+   }
+   
+   .ex-two {
+     display: grid;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+     gap: 19px;
+   }
+   
+   .ex-three {
+     display: grid;
+     grid-template-columns: repeat(3, minmax(0, 1fr));
+     gap: 14px;
+   }
+   
+   .ex-panel,
+   .ex-card {
+     min-width: 0;
+     padding: 23px;
+     border: 1px solid #DDE5E9;
+     border-radius: 8px;
+     background: #FFFFFF;
+   }
+   
+   .ex-card {
+     border-top: 3px solid var(--model-color);
+   }
+   
+   .ex-card.ex-exp { --model-color: #307A85; }
+   .ex-card.ex-wei { --model-color: #D0A05B; }
+   .ex-card.ex-log { --model-color: #7465A3; }
+   
+   .ex-card h3 {
+     color: var(--model-color);
+   }
+   
+   .ex-card p,
+   .ex-desc {
+     color: #546575;
+     font-size: 13px;
+     line-height: 1.75;
+   }
+   
+   .ex-card p {
+     margin: 8px 0;
+   }
+   
+   .ex-field {
+     margin: 0 0 23px;
+   }
+   
+   .ex-field-head {
+     display: flex;
+     align-items: baseline;
+     justify-content: space-between;
+     gap: 12px;
+     font-size: 13px;
+     font-weight: 700;
+   }
+   
+   .ex-field output {
+     color: #307A85;
+     font-size: 20px;
+     font-weight: 700;
+     font-variant-numeric: tabular-nums;
+   }
+   
+   .ex-field input[type="range"] {
+     display: block;
+     width: 100%;
+     margin: 15px 0 8px;
+     accent-color: #307A85;
+   }
+   
+   .ex-small {
+     color: #71808C;
+     font-size: 12px;
+     line-height: 1.7;
+   }
+   
+   .ex-callout {
+     padding: 17px 19px;
+     border-left: 3px solid #D0A05B;
+     border-radius: 5px;
+     background: #F8F3E9;
+     color: #546575;
+     font-size: 13px;
+     line-height: 1.75;
+   }
+   
+   .ex-callout strong {
+     color: #173452;
+   }
+   
+   .ex-callout.teal {
+     border-color: #307A85;
+     background: #EDF4F4;
+   }
+   
+   .ex-chart {
+     position: relative;
+     height: 380px;
+   }
+   
+   .ex-chart.short {
+     height: 300px;
+   }
+   
+   .ex-chart.medium {
+     height: 340px;
+   }
+   
+   .ex-chart canvas {
+     width: 100%;
+   }
+   
+   .ex-legend {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 12px 20px;
+     margin: 14px 0;
+     color: #546575;
+     font-size: 12px;
+   }
+   
+   .ex-key {
+     display: inline-flex;
+     align-items: center;
+     gap: 7px;
+   }
+   
+   .ex-swatch {
+     display: inline-block;
+     width: 12px;
+     height: 4px;
+     border-radius: 2px;
+     background: var(--swatch);
+   }
+   
+   .ex-swatch.dashed {
+     height: 0;
+     border-top: 3px dashed var(--swatch);
+     background: transparent;
+   }
+   
+   .ex-choice {
+     display: grid;
+     gap: 8px;
+   }
+   
+   .ex-choice button {
+     padding: 11px 13px;
+     border: 1px solid #D1DEE2;
+     border-radius: 5px;
+     background: white;
+     color: #173452;
+     font: inherit;
+     font-size: 13px;
+     text-align: left;
+     cursor: pointer;
+   }
+   
+   .ex-choice button:hover {
+     background: #F0F6F6;
+   }
+   
+   .ex-choice button[aria-pressed="true"] {
+     border-color: #307A85;
+     background: #EDF4F4;
+     color: #307A85;
+     font-weight: 700;
+   }
+   
+   .ex-choice-row {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 8px;
+     margin-bottom: 15px;
+   }
+   
+   .ex-choice-row button {
+     padding: 10px 13px;
+     border: 1px solid #D1DEE2;
+     border-radius: 5px;
+     background: white;
+     color: #173452;
+     font: inherit;
+     font-size: 12px;
+     cursor: pointer;
+   }
+   
+   .ex-choice-row button[aria-pressed="true"] {
+     background: #307A85;
+     border-color: #307A85;
+     color: white;
+   }
+   
+   .ex-results {
+     display: grid;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+     gap: 11px;
+   }
+   
+   .ex-result {
+     padding: 15px;
+     border: 1px solid #E1E9EC;
+     border-radius: 6px;
+     background: white;
+   }
+   
+   .ex-result span {
+     display: block;
+     color: #70808D;
+     font-size: 12px;
+     line-height: 1.5;
+   }
+   
+   .ex-result output {
+     display: block;
+     margin-top: 7px;
+     color: #307A85;
+     font-size: 24px;
+     font-weight: 700;
+     font-variant-numeric: tabular-nums;
+   }
+   
+   .ex-table-wrap {
+     overflow-x: auto;
+   }
+   
+   .ex-table {
+     width: 100%;
+     border-collapse: collapse;
+     font-size: 13px;
+   }
+   
+   .ex-table th,
+   .ex-table td {
+     padding: 12px 9px;
+     border-bottom: 1px solid #E1E9EC;
+     text-align: right;
+     font-variant-numeric: tabular-nums;
+   }
+   
+   .ex-table th:first-child,
+   .ex-table td:first-child {
+     text-align: left;
+   }
+   
+   .ex-table th {
+     color: #71808C;
+     font-size: 12px;
+   }
+   
+   .ex-table tr.selected {
+     background: #EDF4F4;
+   }
+   
+   .ex-formula {
+     padding: 15px;
+     border-radius: 5px;
+     background: #F3F7F8;
+     font-family: Georgia, serif;
+     font-size: 18px;
+     text-align: center;
+   }
+   
+   .ex-formula + p {
+     margin-bottom: 0;
+   }
+   
+   .ex-details {
+     margin-top: 17px;
+     padding: 16px;
+     border: 1px solid #DDE5E9;
+     border-radius: 6px;
+     background: white;
+   }
+   
+   .ex-details summary {
+     cursor: pointer;
+     font-size: 14px;
+     font-weight: 700;
+   }
+   
+   .ex-next {
+     padding: 20px;
+     margin-top: 20px;
+     border: 1px solid #DDE5E9;
+     border-radius: 8px;
+     background: #FFFFFF;
+     font-size: 13px;
+     line-height: 1.75;
+   }
+   
+   .ex-next a {
+     font-weight: 700;
+   }
+   
+   .ex-footer {
+     margin-top: 22px;
+     color: #84939C;
+     font-size: 11px;
+     text-align: right;
+   }
+   
+   .ex-muted {
+     color: #70808D;
+   }
+   
+   @media (max-width: 850px) {
+     .ex-grid,
+     .ex-two {
+       grid-template-columns: 1fr;
+     }
+   }
+   
+   @media (max-width: 680px) {
+     .ex-three {
+       grid-template-columns: 1fr;
+     }
+   
+     .ex-panel,
+     .ex-card {
+       padding: 17px;
+     }
+   
+     .ex-chart {
+       height: 300px;
+     }
+   
+     .ex-chart.short,
+     .ex-chart.medium {
+       height: 260px;
+     }
+   }
+   
+   @media (max-width: 450px) {
+     .ex-page {
+       width: calc(100% - 28px);
+     }
+   
+     .ex-results {
+       grid-template-columns: 1fr 1fr;
+     }
+   
+     .ex-result {
+       padding: 11px;
+     }
+   
+     .ex-result output {
+       font-size: 19px;
+     }
+   
+     .ex-table {
+       font-size: 11px;
+     }
+   }
+   
+/* v2.1: šest rozdělení v přehledu modelů a porovnání */
+.ex-table-wrap{overflow-x:auto;max-width:100%}.ex-table{min-width:760px}.ex-three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:800px){.ex-three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.ex-three{grid-template-columns:1fr}}

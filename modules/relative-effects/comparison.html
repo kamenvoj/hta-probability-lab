@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Porovnání RR, OR a HR | HTA Probability Lab</title>
+<link href="../../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/relative-effects.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+/* ===========================================
+   HTA PROBABILITY LAB
+   POROVNÁNÍ RR / OR / HR – 1.0
+   Vlastní styly, ostatní moduly beze změny
+   =========================================== */
+
+.cmp-page {
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 65px;
+    color: #173452;
+}
+.cmp-page, .cmp-page *,
+.cmp-page *::before, .cmp-page *::after {
+    box-sizing: border-box;
+}
+.cmp-back {
+    color: #307A85;
+    font-size: 14px;
+    text-decoration: none;
+}
+.cmp-back:hover { text-decoration: underline; }
+.cmp-kicker, .cmp-eyebrow {
+    color: #307A85;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.cmp-kicker { margin: 23px 0 8px; }
+.cmp-page h1 {
+    margin: 0 0 13px;
+    font-size: clamp(34px, 4.5vw, 52px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+.cmp-lead {
+    max-width: 940px;
+    margin: 0;
+    color: #546575;
+    font-size: 16px;
+    line-height: 1.75;
+}
+.cmp-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    margin: 26px 0;
+    padding: 13px 0;
+    border-top: 1px solid #DDE5E9;
+    border-bottom: 1px solid #DDE5E9;
+}
+.cmp-nav a {
+    color: #546575;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.cmp-nav a:hover { color: #307A85; }
+.cmp-section {
+    margin: 30px 0 35px;
+    scroll-margin-top: 20px;
+}
+.cmp-section h2 {
+    margin: 7px 0 10px;
+    font-size: 26px;
+}
+.cmp-description {
+    max-width: 940px;
+    margin: 0 0 20px;
+    color: #546575;
+    font-size: 14px;
+    line-height: 1.75;
+}
+.cmp-divider {
+    border: 0;
+    border-top: 1px solid #DDE5E9;
+    margin: 32px 0;
+}
+.cmp-panel {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #DDE5E9;
+    border-radius: 9px;
+    background: white;
+}
+.cmp-panel h3 {
+    margin: 0 0 17px;
+    font-size: 18px;
+}
+.cmp-small {
+    margin: 8px 0 0;
+    color: #70808D;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.cmp-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 15px;
+}
+.cmp-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Interpretační kartičky */
+
+.cmp-definition {
+    padding: 20px;
+    border: 1px solid #DDE5E9;
+    border-top: 3px solid var(--metric-color);
+    border-radius: 8px;
+    background: white;
+}
+.cmp-definition-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+.cmp-definition-head strong {
+    color: var(--metric-color);
+    font-size: 25px;
+}
+.cmp-definition-head span {
+    color: #70808D;
+    font-size: 12px;
+}
+.cmp-definition p {
+    margin: 7px 0 0;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.65;
+}
+.cmp-rr { --metric-color: #307A85; }
+.cmp-or { --metric-color: #D0A05B; }
+.cmp-hr { --metric-color: #7465A3; }
+.cmp-definition a,
+.cmp-text-link {
+    color: #307A85;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.cmp-definition a:hover,
+.cmp-text-link:hover { text-decoration: underline; }
+
+/* Hlavní experiment */
+
+.cmp-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.45fr);
+    gap: 20px;
+    align-items: stretch;
+}
+.cmp-field { margin-bottom: 26px; }
+.cmp-field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.cmp-field-head label {
+    font-size: 14px;
+    font-weight: 600;
+}
+.cmp-field-head output {
+    color: #307A85;
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.cmp-field input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 15px 0 8px;
+    accent-color: #307A85;
+    cursor: pointer;
+}
+.cmp-range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #70808D;
+    font-size: 12px;
+}
+.cmp-reset {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #C5DADB;
+    border-radius: 5px;
+    background: #EDF4F4;
+    color: #307A85;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cmp-reset:hover { background: #DDEDED; }
+
+.cmp-highlight {
+    margin-top: 18px;
+    padding: 17px;
+    border-left: 3px solid #D0A05B;
+    border-radius: 4px;
+    background: #F8F3E9;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+.cmp-highlight strong { color: #173452; }
+
+/* Přepínání grafu */
+
+.cmp-view-switch {
+    display: flex;
+    gap: 7px;
+    padding: 4px;
+    border: 1px solid #DDE5E9;
+    border-radius: 7px;
+    background: #F0F3F5;
+}
+.cmp-view-switch button {
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #637583;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cmp-view-switch button.active {
+    background: #307A85;
+    color: white;
+}
+.cmp-chart-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.cmp-chart-title-row h3 { margin: 0; }
+.cmp-chart-wrap {
+    position: relative;
+    height: 315px;
+}
+.cmp-chart-wrap.large { height: 360px; }
+.cmp-chart-message {
+    margin: 12px 0 0;
+    color: #70808D;
+    font-size: 12px;
+    line-height: 1.65;
+}
+.cmp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 12px 0;
+}
+.cmp-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #546575;
+}
+.cmp-color {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--metric-color);
+}
+
+/* Souhrn výsledků */
+
+.cmp-result-table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.cmp-result-table th,
+.cmp-result-table td {
+    padding: 10px 6px;
+    text-align: left;
+    border-bottom: 1px solid #E1E9EC;
+}
+.cmp-result-table th {
+    color: #70808D;
+    font-size: 11px;
+    font-weight: 600;
+}
+.cmp-result-table td:not(:first-child),
+.cmp-result-table th:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.cmp-result-table td:first-child { font-weight: 700; }
+.cmp-result-table .cmp-total { color: #546575; }
+
+/* Grafické vysvětlení v čase */
+
+.cmp-time-settings {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 13px;
+}
+.cmp-time-settings label {
+    font-size: 13px;
+    font-weight: 600;
+}
+.cmp-time-settings select {
+    padding: 10px;
+    border: 1px solid #CBD7DD;
+    border-radius: 5px;
+    background: white;
+    color: #173452;
+    font: inherit;
+}
+.cmp-time-line {
+    display: grid;
+    gap: 6px;
+}
+.cmp-time-line input {
+    width: 100%;
+    accent-color: #307A85;
+}
+.cmp-time-output {
+    min-width: 90px;
+    color: #307A85;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: right;
+}
+.cmp-time-results {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 19px;
+}
+.cmp-time-result {
+    padding: 14px;
+    border: 1px solid #DDE5E9;
+    border-radius: 6px;
+}
+.cmp-time-result span {
+    display: block;
+    color: #70808D;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.cmp-time-result output {
+    display: block;
+    margin-top: 6px;
+    color: #173452;
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Interpretace a otázky */
+
+.cmp-interpretation {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+}
+.cmp-interpretation-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid #DDE5E9;
+    border-left: 4px solid var(--metric-color);
+    border-radius: 7px;
+    background: white;
+}
+.cmp-interpretation-card h3 {
+    margin: 0 0 10px;
+    color: var(--metric-color);
+    font-size: 19px;
+}
+.cmp-interpretation-card p {
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+.cmp-note {
+    padding: 18px 20px;
+    border-left: 4px solid #D0A05B;
+    border-radius: 5px;
+    background: #F8F3E9;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+.cmp-quiz { display: grid; gap: 20px; }
+.cmp-question {
+    padding: 18px;
+    border: 1px solid #DDE5E9;
+    border-radius: 7px;
+}
+.cmp-question h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+.cmp-question p {
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.cmp-options { display: grid; gap: 8px; }
+.cmp-options button {
+    padding: 11px 13px;
+    border: 1px solid #D1DFE3;
+    border-radius: 5px;
+    background: white;
+    color: #173452;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+.cmp-options button:hover { background: #F0F6F6; }
+.cmp-feedback {
+    margin: 12px 0 0;
+    padding: 13px;
+    border-radius: 5px;
+    background: #EDF4F4;
+    color: #173452 !important;
+}
+.cmp-future {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid #DDE5E9;
+    border-radius: 9px;
+    background: white;
+}
+.cmp-future p {
+    margin: 7px 0 0;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.65;
+}
+.cmp-build {
+    margin-top: 19px;
+    color: #84939C;
+    font-size: 11px;
+    text-align: right;
+}
+.cmp-disabled {
+    color: #70808D;
+    font-size: 12px;
+    font-style: italic;
+}
+
+@media (max-width: 850px) {
+    .cmp-main-grid { grid-template-columns: 1fr; }
+    .cmp-grid-2 { grid-template-columns: 1fr; }
+    .cmp-chart-wrap.large { height: 325px; }
+}
+@media (max-width: 680px) {
+    .cmp-grid-3, .cmp-interpretation {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 480px) {
+    .cmp-page { width: calc(100% - 28px); }
+    .cmp-panel { padding: 17px; }
+    .cmp-chart-wrap { height: 260px; }
+    .cmp-chart-wrap.large { height: 280px; }
+    .cmp-time-results { grid-template-columns: 1fr 1fr; }
+    .cmp-view-switch button { padding: 8px; }
+    .cmp-result-table { font-size: 11px; }
+    .cmp-future { flex-direction: column; align-items: flex-start; }
+}
+</style>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../../js/theme-manager.js?v=0.5"></script>
+    <script src="../../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="cmp-page">
+<a class="cmp-back" href="../relative-effects.html">
+        ← Zpět na RR, OR a HR
+    </a>
+
+<div class="cmp-kicker">
+        MODUL 02 · POROVNÁNÍ
+    </div>
+<h1>RR, OR a HR: Jaký je mezi nimi rozdíl?</h1>
+<p class="cmp-lead">
+        Relativní riziko, poměr šancí a poměr hazardů
+        mohou mít stejnou číselnou hodnotu,
+        ale vyjadřují rozdílné veličiny.
+        V tomto experimentu zjistíte, proč je nelze
+        automaticky zaměňovat a jak významnou roli
+        hraje výchozí riziko a čas.
+    </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#cmp-definitions">Základní rozdíly</a><a href="#cmp-experiment">Experiment</a><a href="#cmp-curves">Výchozí riziko</a><a href="#cmp-time">HR a čas</a><a href="#cmp-interpretation">Interpretace</a><a href="#cmp-quiz">Ověření</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+
+<!-- 01 DEFINICE -->
+<section class="cmp-section" id="cmp-definitions">
+<div class="cmp-eyebrow">01 / ZÁKLADNÍ ROZDÍLY</div>
+<h2>Co vlastně jednotlivé ukazatele porovnávají?</h2>
+<p class="cmp-description">
+            U všech tří ukazatelů je směr porovnání
+            stejný: intervenční skupina vůči kontrolní.
+            Sledujeme stejnou nepříznivou událost.
+            Odlišná je veličina, kterou porovnáváme.
+        </p>
+<div class="cmp-grid-3">
+<div class="cmp-definition cmp-rr">
+<div class="cmp-definition-head">
+<strong>RR</strong>
+<span>Risk Ratio</span>
+</div>
+<p><strong>Porovnává pravděpodobnosti.</strong></p>
+<p>RR = p₁ / p₀</p>
+<p>
+                    Hodnota 0,70 znamená o 30 %
+                    nižší riziko ve zvoleném období.
+                </p>
+<p>
+<a href="rr.html">Přejít na experiment RR ↗</a>
+</p>
+</div>
+<div class="cmp-definition cmp-or">
+<div class="cmp-definition-head">
+<strong>OR</strong>
+<span>Odds Ratio</span>
+</div>
+<p><strong>Porovnává šance.</strong></p>
+<p>OR = odds₁ / odds₀</p>
+<p>
+                    Hodnota 0,70 znamená o 30 %
+                    nižší šanci, nikoli automaticky riziko.
+                </p>
+<p>
+<a href="or.html">Přejít na vysvětlení OR ↗</a>
+</p>
+</div>
+<div class="cmp-definition cmp-hr">
+<div class="cmp-definition-head">
+<strong>HR</strong>
+<span>Hazard Ratio</span>
+</div>
+<p><strong>Porovnává hazardy.</strong></p>
+<p>HR = h₁(t) / h₀(t)</p>
+<p>
+                    Hodnota 0,70 znamená o 30 %
+                    nižší hazard při proporcionálních hazardech.
+                </p>
+<p>
+<a href="hr.html">Přejít na experiment HR ↗</a>
+</p>
+</div>
+</div>
+</section>
+<hr class="cmp-divider"/>
+<!-- 02 SPOLEČNÝ EXPERIMENT -->
+<section class="cmp-section" id="cmp-experiment">
+<div class="cmp-eyebrow">02 / SPOLEČNÝ EXPERIMENT</div>
+<h2>Stejná hodnota, jiné výsledné riziko</h2>
+<p class="cmp-description">
+            Představte si tři různé studie, které uvádějí
+            stejnou číselnou hodnotu účinku – jednou RR,
+            podruhé OR a potřetí HR.
+            Při stejném výchozím riziku a společném
+            časovém horizontu může být odvozené riziko
+            intervence v každé studii jiné.
+        </p>
+<div class="cmp-main-grid">
+<!-- VSTUPY -->
+<div class="cmp-panel">
+<h3>Vstupní parametry</h3>
+<div class="cmp-field">
+<div class="cmp-field-head">
+<label for="cmpBaseline">Výchozí riziko</label>
+<output id="cmpBaselineValue">40 %</output>
+</div>
+<input id="cmpBaseline" max="90" min="5" step="1" type="range" value="40"/>
+<div class="cmp-range-labels">
+<span>5 %</span>
+<span>90 %</span>
+</div>
+<p class="cmp-small">
+                        Kumulativní riziko nepříznivé události
+                        v kontrolní skupině na konci
+                        společného sledovaného období.
+                    </p>
+</div>
+<div class="cmp-field">
+<div class="cmp-field-head">
+<label for="cmpEffect">
+                            Stejná číselná hodnota RR / OR / HR
+                        </label>
+<output id="cmpEffectValue">0,70</output>
+</div>
+<input id="cmpEffect" max="2.00" min="0.20" step="0.05" type="range" value="0.70"/>
+<div class="cmp-range-labels">
+<span>0,20</span>
+<span>1,00</span>
+<span id="cmpEffectMaxLabel">2,00</span>
+</div>
+<p class="cmp-small" id="cmpEffectLimitNote">
+                        Při zvýšení rizika je maximální
+                        přípustné RR omezeno výchozím rizikem.
+                    </p>
+</div>
+<button class="cmp-reset" id="cmpReset" type="button">
+                    Obnovit výchozí hodnoty
+                </button>
+<div class="cmp-highlight">
+<strong>Co právě porovnáváme?</strong>
+<p id="cmpMainExplanation">
+                        Tři různé způsoby použití stejné
+                        číselné hodnoty relativního účinku.
+                    </p>
+</div>
+</div>
+<!-- HLAVNÍ GRAF -->
+<div class="cmp-panel">
+<div class="cmp-chart-title-row">
+<h3>Porovnání výsledků</h3>
+<div aria-label="Pohled na výsledky" class="cmp-view-switch">
+<button aria-pressed="true" class="active" data-cmp-view="risk" type="button">
+                            Výsledné riziko
+                        </button>
+<button aria-pressed="false" data-cmp-view="difference" type="button">
+                            Absolutní změna
+                        </button>
+</div>
+</div>
+<p class="cmp-small" id="cmpMainChartDescription">
+                    Kumulativní riziko v kontrole a
+                    při aplikaci RR, OR nebo HR.
+                </p>
+<div class="cmp-chart-wrap large">
+<canvas aria-label="Graf porovnávající absolutní rizika" id="cmpMainChart" role="img">
+</canvas>
+</div>
+<table class="cmp-result-table">
+<thead>
+<tr>
+<th>Ukazatel</th>
+<th>Riziko</th>
+<th>Rozdíl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="cmp-total">Kontrola</td>
+<td id="cmpTableBaseline">40,0 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RR</td>
+<td id="cmpTableRR">28,0 %</td>
+<td id="cmpDiffRR">−12,0 p. b.</td>
+</tr>
+<tr>
+<td>OR</td>
+<td id="cmpTableOR">31,8 %</td>
+<td id="cmpDiffOR">−8,2 p. b.</td>
+</tr>
+<tr>
+<td>HR</td>
+<td id="cmpTableHR">30,1 %</td>
+<td id="cmpDiffHR">−9,9 p. b.</td>
+</tr>
+</tbody>
+</table>
+<p class="cmp-small">
+                    Převod HR využívá proporcionální hazardy.
+                    V této části porovnáváme rizika ve
+                    stejném časovém horizontu.
+                </p>
+</div>
+</div>
+</section>
+<hr class="cmp-divider"/>
+<!-- 03 KŘIVKY PODLE VÝCHOZÍHO RIZIKA -->
+<section class="cmp-section" id="cmp-curves">
+<div class="cmp-eyebrow">03 / VÝCHOZÍ RIZIKO</div>
+<h2>Jak se rozdíly mění s výchozím rizikem?</h2>
+<p class="cmp-description">
+            Ponechte číselnou hodnotu účinku stejnou
+            a sledujte, jak se mění odvozené riziko intervence
+            při různých výchozích rizicích.
+            Svislá čára označuje aktuální nastavení experimentu.
+        </p>
+<div class="cmp-panel">
+<div class="cmp-chart-wrap large">
+<canvas aria-label="Závislost výsledného rizika
+                                    na výchozím riziku pro RR OR a HR" id="cmpBaselineChart" role="img">
+</canvas>
+</div>
+<div class="cmp-legend">
+<span class="cmp-legend-item cmp-rr">
+<i class="cmp-color"></i> RR
+                </span>
+<span class="cmp-legend-item cmp-or">
+<i class="cmp-color"></i> OR
+                </span>
+<span class="cmp-legend-item cmp-hr">
+<i class="cmp-color"></i> HR
+                </span>
+</div>
+<p class="cmp-chart-message" id="cmpCurveExplanation">
+                Rozdíl mezi ukazateli se mění
+                podle výchozího rizika.
+            </p>
+<p class="cmp-small">
+                Kliknutím do grafu můžete nastavit výchozí
+                riziko. Pokud by při zadaném RR vycházela
+                pravděpodobnost nad 100 %, příslušná část
+                RR křivky není vykreslena.
+            </p>
+</div>
+</section>
+<hr class="cmp-divider"/>
+<!-- 04 HR A ČAS -->
+<section class="cmp-section" id="cmp-time">
+<div class="cmp-eyebrow">04 / ČAS A HAZARD RATIO</div>
+<h2>HR může zůstávat konstantní, ale RR se mění</h2>
+<p class="cmp-description">
+            Zde se soustředíme pouze na HR.
+            Výchozí riziko platí na konci sledování.
+            Z exponenciálního modelu odvodíme riziko
+            v jednotlivých časech a odpovídající RR(t).
+        </p>
+<div class="cmp-grid-2">
+<div class="cmp-panel">
+<h3>Vývoj HR a RR(t)</h3>
+<div class="cmp-time-settings">
+<div>
+<label for="cmpHorizon">
+                            Celkový horizont
+                        </label>
+<p class="cmp-small">
+                            Výchozí riziko je vztaženo
+                            k tomuto horizontu.
+                        </p>
+</div>
+<select id="cmpHorizon">
+<option value="1">1 rok</option>
+<option value="3">3 roky</option>
+<option selected="" value="5">5 let</option>
+<option value="10">10 let</option>
+</select>
+</div>
+<div class="cmp-time-line">
+<div class="cmp-field-head">
+<label for="cmpTime">
+                            Hodnocený čas
+                        </label>
+<output class="cmp-time-output" id="cmpTimeValue">
+                            3,0 roku
+                        </output>
+</div>
+<input id="cmpTime" max="5" min="0.1" step="0.1" type="range" value="3"/>
+</div>
+<div class="cmp-chart-wrap">
+<canvas aria-label="Konstantní HR a proměnlivé
+                                        relativní riziko v čase" id="cmpTimeChart" role="img">
+</canvas>
+</div>
+<p class="cmp-small">
+                    Časová křivka RR(t) je definována
+                    pro t &gt; 0. V limitě pro t → 0
+                    se RR(t) blíží HR.
+                </p>
+</div>
+<div class="cmp-panel">
+<h3>Výsledky ve vybraném čase</h3>
+<div class="cmp-time-results">
+<div class="cmp-time-result">
+<span>HR</span>
+<output id="cmpTimeHR">0,700</output>
+</div>
+<div class="cmp-time-result">
+<span>RR(t)</span>
+<output id="cmpTimeRR">0,73</output>
+</div>
+<div class="cmp-time-result">
+<span>Rozdíl rizik</span>
+<output id="cmpTimeDifference">
+                            7,1 p. b.
+                        </output>
+</div>
+</div>
+<div class="cmp-highlight">
+<strong>Proč nejsou HR a RR stejné?</strong>
+<p id="cmpTimeExplanation">
+                        HR porovnává hazardy.
+                        RR(t) porovnává kumulativní rizika
+                        do zvoleného času.
+                    </p>
+</div>
+<h3 style="margin-top:22px">
+                    Matematický vztah
+                </h3>
+<div class="cmp-highlight" style="background:#F3F7F8;border-color:#307A85">
+<strong>S₁(t) = S₀(t)^HR</strong>
+<p>
+                        Při proporcionálních hazardech lze
+                        odvodit přežití intervence z výchozí
+                        funkce přežití.
+                    </p>
+<p>
+                        RR(t) = [1 − S₁(t)] / [1 − S₀(t)]
+                    </p>
+</div>
+<p class="cmp-small">
+                    V této ukázce předpokládáme konstantní
+                    výchozí hazard a žádné konkurenční
+                    události. Pro podrobnější vysvětlení:
+                    <a class="cmp-text-link" href="hr.html#hr-math">
+                        matematický princip HR ↗
+                    </a>
+</p>
+</div>
+</div>
+</section>
+<hr class="cmp-divider"/>
+<!-- 05 INTERPRETACE -->
+<section class="cmp-section" id="cmp-interpretation">
+<div class="cmp-eyebrow">05 / INTERPRETACE</div>
+<h2>Stejné číslo, ale jiná věta</h2>
+<p class="cmp-description">
+            Sledujte, jak se mění správná slovní interpretace,
+            když upravujete hodnotu účinku v experimentu.
+        </p>
+<div class="cmp-interpretation">
+<div class="cmp-interpretation-card cmp-rr">
+<h3 id="cmpInterpretRRTitle">RR = 0,70</h3>
+<p id="cmpInterpretRR">
+                    Riziko události je o 30 % nižší.
+                </p>
+</div>
+<div class="cmp-interpretation-card cmp-or">
+<h3 id="cmpInterpretORTitle">OR = 0,70</h3>
+<p id="cmpInterpretOR">
+                    Šance na událost je o 30 % nižší.
+                </p>
+</div>
+<div class="cmp-interpretation-card cmp-hr">
+<h3 id="cmpInterpretHRTitle">HR = 0,70</h3>
+<p id="cmpInterpretHR">
+                    Hazard události je o 30 % nižší.
+                </p>
+</div>
+</div>
+<div class="cmp-note" style="margin-top:20px">
+<strong>Zapamatujte si:</strong>
+            RR, OR a HR mohou být blízké, ale
+            představují různé míry účinku.
+            Samotná podobnost číselných hodnot
+            neopravňuje k jejich zaměňování.
+            Vždy musí být jasné, která událost,
+            skupina a časové období jsou hodnoceny.
+        </div>
+</section>
+<!-- 06 OTÁZKY -->
+<section class="cmp-section" id="cmp-quiz">
+<div class="cmp-eyebrow">06 / OVĚŘENÍ POROZUMĚNÍ</div>
+<h2>Rozumíte rozdílům mezi RR, OR a HR?</h2>
+<div class="cmp-quiz">
+<div class="cmp-question">
+<h3>Otázka 1 – správná interpretace</h3>
+<p>
+                    Studie uvádí OR = 0,60 pro vznik
+                    nepříznivé události. Co můžeme říci?
+                </p>
+<div class="cmp-options">
+<button data-cmp-answer="a" data-cmp-question="q1" type="button">
+                        A) Riziko je vždy o 40 % nižší.
+                    </button>
+<button data-cmp-answer="b" data-cmp-question="q1" type="button">
+                        B) Šance je o 40 % nižší.
+                    </button>
+<button data-cmp-answer="c" data-cmp-question="q1" type="button">
+                        C) Hazard je o 40 % nižší.
+                    </button>
+</div>
+<p class="cmp-feedback" hidden="" id="cmpFeedbackQ1" role="status"></p>
+</div>
+<div class="cmp-question">
+<h3>Otázka 2 – vliv času</h3>
+<p>
+                    Při proporcionálních hazardech je
+                    HR konstantní. Musí být konstantní
+                    také RR kumulativních rizik?
+                </p>
+<div class="cmp-options">
+<button data-cmp-answer="a" data-cmp-question="q2" type="button">
+                        A) Ano, HR a RR jsou stejné.
+                    </button>
+<button data-cmp-answer="b" data-cmp-question="q2" type="button">
+                        B) Ne, odpovídající RR se může
+                        měnit podle času.
+                    </button>
+<button data-cmp-answer="c" data-cmp-question="q2" type="button">
+                        C) Záleží pouze na velikosti kohorty.
+                    </button>
+</div>
+<p class="cmp-feedback" hidden="" id="cmpFeedbackQ2" role="status"></p>
+</div>
+</div>
+</section>
+<!-- NÁVAZNOST -->
+<div class="cmp-future">
+<div>
+<strong>Další krok: Relativní účinky v HTA modelování</strong>
+<p>
+                V navazujícím výukovém nástroji
+                se zaměříme na aplikaci RR, OR a HR
+                na absolutní rizika a na převody mezi
+                různými časovými horizonty a cykly modelu.
+            </p>
+</div>
+<span class="cmp-disabled">
+            Navazující nástroj je ve vývoji.
+        </span>
+</div>
+<div class="cmp-build">
+        Porovnání RR / OR / HR · sestavení 1.0
+    </div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Podmínky správného porovnání</h2><p>RR porovnává rizika, OR šance a HR hazardy. Při 0 &lt; p<sub>0</sub>, p<sub>1</sub> &lt; 1 a RR ≠ 1 je OR vždy dále od jedné než RR. V praxi není správné automaticky dosadit OR či HR jako RR bez odpovídajícího převodu.</p></section>
+</main>
+<script src="../../js/comparison.js?v=2.3.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../../o-projektu.html">O projektu</a>
+<a href="../../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* HTA Probability Lab v2.3.3 – jednotná orientační lišta modulů.
+   Pouze navigační prezentace; bez zásahů do interaktivních výpočtů. */
+.hta-section-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 29px;
+  width: 100%;
+  max-width: 100%;
+  margin: 25px 0 26px;
+  padding: 15px 0;
+  border-top: 1px solid #d8e3e7;
+  border-bottom: 1px solid #d8e3e7;
+  background: transparent;
+}
+.hta-section-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #506674;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+  white-space: normal;
+}
+.hta-section-navigation a:hover {color:#307A85;text-decoration:underline;text-underline-offset:4px;}
+.hta-section-navigation a:focus-visible {outline:2px solid #307A85;outline-offset:3px;border-radius:2px;}
+/* Přepínače podstránek zůstávají funkční, vizuálně však tvoří oddělený druhý řádek. */
+.hta-section-navigation + .hta-submodule-navigation {
+  margin-top: 0;
+}
+/* Bezpečný odstup cílové sekce od hlavičky a navigace. */
+[id="prakticka-interpretace"], main section[id] {scroll-margin-top: 24px;}
+@media(max-width:600px) {
+  .hta-section-navigation {gap:4px 18px;padding:10px 0;margin:19px 0 22px;}
+  .hta-section-navigation a {font-size:13px;min-height:40px;padding:7px 0;}
+}

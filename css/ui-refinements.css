@@ -1,0 +1,81 @@
+/* HTA Probability Lab – společné jemné úpravy přístupnosti v1.1.
+   Nevytváří nový design, pouze zlepšuje ovládání a čitelnost. */
+:root { --hta-amber-text: #89601f; }
+/* Textové popisky, nikoli grafické prvky, dostávají kontrastnější jantar. */
+.sc-page .sc-visual svg text[fill="#D0A05B"],
+.md-page .md-state-small[fill="#D0A05B"] { fill: var(--hta-amber-text); }
+/* Pomocné navigace na dotykových obrazovkách. */
+.topic-navigation a, .rr-local-nav a, .or-local-nav a,
+.md-tabs a, .md-tabs button, .md-tab, .sc-related,
+.main-navigation a, .ex-local-nav a, .sv-local-nav a,
+.survival-local-nav a {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+/* Ovladače a malé volby ponechávají původní barevnost. */
+.md-page button, .md-page select, .sc-page button,
+.probability-module button, .rr-page button,
+.survival-page button, .extrapolation-page button {
+  min-height: 38px;
+}
+/* Vysoká čitelnost interaktivních grafů na menších obrazovkách. */
+@media (max-width: 420px) {
+  .md-tabs, .topic-navigation, .rr-local-nav { gap: 5px; }
+  .md-tabs a, .topic-navigation a, .rr-local-nav a { padding: 9px 10px; }
+}
+
+/* ==========================================================
+   v2.2 – čitelnější a úspornější rozložení experimentů.
+   Beze změn barev a typografie.
+   ========================================================== */
+.hta-linear-legend { display:inline-block; width:25px; height:0;
+  border-top:2px dashed #9A6B25; background:none !important; }
+/* Doplnění je vždy plnošířkové a následuje v přirozeném toku. */
+.hta-didactic { width:100%; max-width:none; margin:24px 0;
+  grid-column:1/-1; clear:both; }
+/* Kompaktní volby modelů v extrapolaci. */
+@media(min-width:850px) {
+  .ex-grid { grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
+  .ex-grid > .ex-panel { min-width:0; }
+  .ex-grid > .ex-panel:has(.ex-model-selector),
+  .ex-grid > .ex-panel:has([data-model]) { align-content:start; }
+  .ex-grid .ex-chart { min-height:390px; }
+  .ex-grid .ex-chart.medium { min-height:360px; }
+  .md-grid > .md-panel:has(.md-chart) { display:flex; flex-direction:column; }
+  .md-grid > .md-panel .md-chart { min-height:360px; flex:1; }
+  .sv-grid > .sv-panel:has(canvas) { display:flex;flex-direction:column; }
+}
+@media(min-width:750px) {
+  /* Více místa pro čitelný graf než pro krátké formuláře. */
+  .md-grid { grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
+}
+/* Šestimodelové tabulky: jasná nápověda k vodorovnému posuvu. */
+.ex-fit-table-wrap, .ex-table-wrap, .ex-parameter-table-wrap {
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+.hta-scroll-hint {font-size:12px;color:#566d7b;margin:8px 0;}
+@media(min-width:850px){.hta-scroll-hint{display:none}}
+
+/* v2.2 – modelový výběr do dvou/ tří sloupců a významové řazení graf → výklad */
+#exModelButtons, #htaModelButtons, #htaAreaButtons {display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;}
+#exModelButtons button, #htaModelButtons button, #htaAreaButtons button {
+  min-width:0;width:100%;white-space:normal;min-height:42px;
+  padding:9px 10px;line-height:1.35;text-align:center;}
+@media(min-width:1250px){
+  #exModelButtons, #htaModelButtons, #htaAreaButtons {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:420px){
+  #exModelButtons, #htaModelButtons, #htaAreaButtons {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.ex-grid .ex-panel:has(.ex-chart) {display:flex;flex-direction:column;}
+.ex-grid .ex-panel:has(.ex-chart) .ex-chart {flex:1;min-height:340px;max-height:500px;}
+/* RR: zmenšíme nevýrazné mezery ve vzorcích, obsah ponecháme. */
+.rr-formulas hr { margin:14px 0; }
+.rr-formulas .rr-equation { margin-top:7px; margin-bottom:7px; }
+/* Jasný odstup rozšiřujícího bloku od závěrečné navigace */
+.hta-didactic + .ex-next, .hta-didactic + .rr-build {margin-top:22px;}

@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Výukové scénáře | HTA Probability Lab</title>
+<meta content="Interaktivní odborné otázky, grafické úlohy a praktické scénáře k pravděpodobnostem, RR, OR, HR, přežití a HTA modelování." name="description"/>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/scenarios.css?v=2.2" rel="stylesheet"/>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="sc-page">
+<a class="sc-back" href="../index.html">
+        ← Zpět na přehled modulů
+    </a>
+<div class="sc-eyebrow">
+        MODUL 06 · VÝUKOVÉ SCÉNÁŘE
+    </div>
+<h1>Výukové scénáře</h1>
+<p class="sc-lead">
+        Ověřte si porozumění pravděpodobnostem,
+        relativním účinkům, analýze přežití
+        a jejich využití ve zdravotně-ekonomických modelech.
+        Každá odpověď se okamžitě vyhodnotí
+        a doplní vysvětlením.
+    </p>
+<div class="sc-info" id="sc-how">
+<strong>Jak procvičování funguje?</strong>
+        Vyberte téma nebo smíšené opakování.
+        Odpovídejte kliknutím na jednu z možností.
+        Po první odpovědi se zobrazí správné řešení
+        a vysvětlení. Nejde o klasifikovaný test,
+        ale o nástroj pro samostatné učení.
+    </div><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#sc-how">Jak to funguje</a><a href="#sc-start-section">Procvičování</a></nav>
+<!-- ===================================
+         01 / VÝBĚR REŽIMU
+         =================================== -->
+<section class="sc-section" id="sc-start-section">
+<div class="sc-section-label">
+            01 / NASTAVENÍ PROCVIČOVÁNÍ
+        </div>
+<h2>Co si chcete procvičit?</h2>
+<div class="sc-mode-grid">
+<button aria-pressed="true" class="sc-mode active" id="scModeTopic" type="button">
+<span class="sc-mode-icon">01–06</span>
+<strong>Procvičování podle tématu</strong>
+<span>
+                    Vyberete oblast a projdete všechny
+                    dostupné otázky daného tématu.
+                </span>
+</button>
+<button aria-pressed="false" class="sc-mode" id="scModeMixed" type="button">
+<span class="sc-mode-icon">↗</span>
+<strong>Smíšené opakování</strong>
+<span>
+                    Deset náhodně vybraných otázek
+                    napříč jednotlivými oblastmi.
+                </span>
+</button>
+</div>
+<div class="sc-setup">
+<div id="scTopicChooser">
+<label for="scTopic">
+                    Tematická oblast
+                </label>
+<select id="scTopic"></select>
+</div>
+<div class="sc-setup-actions">
+<button class="sc-primary" id="scStart" type="button">
+                    Spustit procvičování
+                </button>
+<span class="sc-small" id="scBankCount">
+                    —
+                </span>
+</div>
+</div>
+</section>
+<!-- ===================================
+         02 / OTÁZKA
+         =================================== -->
+<section aria-label="Aktuální otázka" class="sc-section sc-hidden" id="sc-quiz-section">
+<div class="sc-quiz-top">
+<div>
+<div class="sc-section-label">
+                    02 / PROCVIČOVÁNÍ
+                </div>
+<h2 id="scQuizHeading">
+                    Aktuální otázka
+                </h2>
+</div>
+<button class="sc-secondary" id="scExit" type="button">
+                Změnit výběr
+            </button>
+</div>
+<div class="sc-progress-top">
+<span id="scQuestionCounter">
+                Otázka 1 / 10
+            </span>
+<span id="scScore">
+                Správně: 0
+            </span>
+</div>
+<div aria-label="Postup procvičování" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="sc-progress-bar" id="scProgress" role="progressbar">
+<div id="scProgressFill"></div>
+</div>
+<article class="sc-question-card">
+<div class="sc-question-meta">
+<span id="scQuestionCategory">
+                    Pravděpodobnosti
+                </span>
+<span id="scQuestionDifficulty">
+                    Základní
+                </span>
+</div>
+<h3 id="scQuestionTitle">
+                Zadání otázky
+            </h3>
+<div class="sc-context" id="scQuestionContext">
+</div>
+<div class="sc-visual sc-hidden" id="scQuestionVisual">
+</div>
+<div aria-label="Možnosti odpovědi" class="sc-options" id="scOptions" role="group">
+</div>
+<!-- Okamžitá zpětná vazba -->
+<div aria-live="polite" class="sc-feedback sc-hidden" id="scFeedback" role="status">
+<div class="sc-feedback-heading" id="scFeedbackHeading">
+</div>
+<p id="scFeedbackExplanation"></p>
+<div class="sc-feedback-detail" id="scFeedbackDetail">
+</div>
+<a class="sc-related sc-hidden" href="#" id="scRelatedLink">
+                    Otevřít související modul
+                </a>
+</div>
+<div class="sc-question-footer">
+<span class="sc-small">
+                    Vyberte jednu odpověď.
+                    Po kliknutí se ihned vyhodnotí.
+                </span>
+<button class="sc-primary sc-hidden" id="scNext" type="button">
+                    Další otázka →
+                </button>
+</div>
+</article>
+</section>
+<!-- ===================================
+         03 / VÝSLEDKY
+         =================================== -->
+<section class="sc-section sc-hidden" id="sc-results-section">
+<div class="sc-section-label">
+            03 / VÝSLEDKY PROCVIČOVÁNÍ
+        </div>
+<h2>Jak se vám dařilo?</h2>
+<div class="sc-results-panel">
+<div class="sc-results-number" id="scFinalScore">
+                —
+            </div>
+<p class="sc-results-text" id="scFinalMessage">
+</p>
+<div class="sc-results-breakdown" id="scResultsBreakdown">
+</div>
+<div class="sc-results-actions">
+<button class="sc-primary" id="scRetry" type="button">
+                    Zkusit další sadu
+                </button>
+<button class="sc-secondary" id="scBackToTopics" type="button">
+                    Vybrat jiné téma
+                </button>
+</div>
+</div>
+</section>
+<footer class="sc-footer">
+        HTA Probability Lab · Modul 06 ·
+        Výukové scénáře · verze 1.0
+    </footer>
+</main>
+<!-- Pořadí načítání je důležité -->
+<script src="../js/scenarios-data.js?v=2.2"></script>
+<script src="../js/scenarios-charts.js?v=2.2"></script>
+<script src="../js/scenarios-extra.js?v=2.2"></script>
+<script src="../js/scenarios.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

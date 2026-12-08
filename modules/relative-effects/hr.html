@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hazard Ratio (HR) | HTA Probability Lab</title>
+<link href="../../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/relative-effects.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+/* ==========================================
+   HTA PROBABILITY LAB
+   HAZARD RATIO – SESTAVENÍ 1.0
+   Styly omezené na stránku HR
+   ========================================== */
+
+.hr-page {
+    box-sizing: border-box;
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 60px;
+    color: #173452;
+}
+
+.hr-page *,
+.hr-page *::before,
+.hr-page *::after {
+    box-sizing: border-box;
+}
+
+.hr-back {
+    color: #307A85;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.hr-back:hover { text-decoration: underline; }
+
+.hr-kicker,
+.hr-eyebrow {
+    color: #307A85;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hr-kicker { margin: 23px 0 8px; }
+
+.hr-page h1 {
+    margin: 0 0 12px;
+    font-size: clamp(34px, 4.5vw, 52px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.hr-lead {
+    max-width: 920px;
+    margin: 0;
+    color: #546575;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.hr-local-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 27px;
+    margin: 25px 0;
+    padding: 13px 0;
+    border-top: 1px solid #DDE5E9;
+    border-bottom: 1px solid #DDE5E9;
+}
+
+.hr-local-nav a {
+    color: #546575;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hr-local-nav a:hover { color: #307A85; }
+
+/* Vysvětlení hazardu */
+
+.hr-primer {
+    margin: 0 0 30px;
+    padding: 18px 22px;
+    background: #FFFFFF;
+    border: 1px solid #DDE5E9;
+    border-radius: 8px;
+}
+
+.hr-primer-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #173452;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hr-primer-toggle span:last-child {
+    color: #307A85;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hr-primer-intro,
+.hr-primer-content p {
+    color: #546575;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.hr-primer-intro {
+    margin: 9px 0 0;
+}
+
+.hr-primer-content {
+    margin-top: 17px;
+    padding-top: 17px;
+    border-top: 1px solid #DDE5E9;
+}
+
+.hr-primer-content[hidden] { display: none; }
+
+.hr-primer-content p { margin: 0 0 11px; }
+
+.hr-primer-highlight {
+    margin: 12px 0;
+    padding: 14px 17px;
+    border-left: 3px solid #D0A05B;
+    background: #F8F3E9;
+    border-radius: 4px;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hr-knowledge-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: #307A85;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hr-knowledge-link:hover { text-decoration: underline; }
+
+/* Sekce */
+
+.hr-section {
+    margin-bottom: 30px;
+    scroll-margin-top: 18px;
+}
+
+.hr-section h2 {
+    margin: 6px 0 10px;
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+.hr-section-description {
+    max-width: 900px;
+    margin: 0 0 19px;
+    color: #546575;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.hr-divider {
+    border: 0;
+    border-top: 1px solid #DDE5E9;
+    margin: 31px 0;
+}
+
+.hr-experiment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 20px;
+}
+
+.hr-charts-grid,
+.hr-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.hr-panel {
+    min-width: 0;
+    padding: 26px;
+    background: #FFFFFF;
+    border: 1px solid #DDE5E9;
+    border-radius: 9px;
+}
+
+.hr-panel h3 {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #173452;
+}
+
+/* Vstupy */
+
+.hr-field { margin-bottom: 23px; }
+
+.hr-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+.hr-label-row label {
+    color: #173452;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hr-label-row output {
+    color: #307A85;
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.hr-field input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 9px 0;
+    accent-color: #307A85;
+    cursor: pointer;
+}
+
+.hr-range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #70808D;
+    font-size: 12px;
+}
+
+.hr-field select {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #CBD7DD;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #173452;
+    font: inherit;
+    font-size: 14px;
+}
+
+.hr-small {
+    margin: 9px 0 0;
+    color: #70808D;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.hr-reset {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #C5DADB;
+    border-radius: 5px;
+    background: #EDF4F4;
+    color: #307A85;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hr-reset:hover { background: #DDEDED; }
+
+/* Výsledky */
+
+.hr-primary {
+    padding: 21px;
+    margin-bottom: 17px;
+    background: #F0F6F6;
+    border-left: 4px solid #307A85;
+    border-radius: 4px;
+}
+
+.hr-primary-label {
+    color: #546575;
+    font-size: 13px;
+}
+
+.hr-primary output {
+    display: block;
+    margin: 8px 0;
+    color: #307A85;
+    font-size: clamp(34px, 4vw, 44px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.hr-primary p {
+    margin: 0;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.hr-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 17px;
+}
+
+.hr-result {
+    min-width: 0;
+    padding: 13px 0;
+    border-bottom: 1px solid #E1E9EC;
+}
+
+.hr-result-label {
+    color: #637583;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.hr-result output {
+    display: block;
+    margin-top: 5px;
+    color: #173452;
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.hr-result-note {
+    margin: 5px 0 0;
+    color: #70808D;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.hr-events {
+    margin: 17px 0 0;
+    color: #637583;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.hr-live {
+    margin-top: 18px;
+    padding: 17px 19px;
+    border-radius: 5px;
+    background: #EDF3F4;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* Grafy */
+
+.hr-chart-title { margin-bottom: 9px !important; }
+
+.hr-chart-description {
+    min-height: 66px;
+    margin: 0 0 14px;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.hr-chart-box {
+    position: relative;
+    width: 100%;
+    height: 310px;
+}
+
+.hr-chart-note {
+    margin: 13px 0 0;
+    color: #70808D;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.hr-chart-link {
+    margin-top: 13px;
+}
+
+/* Vzorce a interpretace */
+
+.hr-formula-item {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #E1E9EC;
+}
+
+.hr-formula-item:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.hr-formula-item h4,
+.hr-interpretation-item h4 {
+    margin: 0 0 9px;
+    color: #173452;
+    font-size: 16px;
+}
+
+.hr-formula {
+    padding: 15px;
+    border-radius: 5px;
+    background: #F3F7F8;
+    color: #173452;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.hr-formula-example {
+    margin: 11px 0 0;
+    color: #307A85;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.hr-text {
+    margin: 10px 0 0;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hr-interpretation-item {
+    padding: 3px 0 19px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #E1E9EC;
+}
+
+.hr-warning {
+    padding: 18px;
+    border-left: 4px solid #D0A05B;
+    border-radius: 4px;
+    background: #F8F3E9;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.hr-warning strong { color: #173452; }
+
+.hr-question {
+    padding: 19px;
+    margin-top: 22px;
+    border-radius: 6px;
+    background: #EDF3F4;
+}
+
+.hr-question h4 {
+    margin: 0 0 13px;
+    font-size: 16px;
+}
+
+.hr-answers {
+    display: grid;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.hr-answers button {
+    padding: 11px 13px;
+    border: 1px solid #D1DFE3;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #173452;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hr-answers button:hover { background: #F3F8F8; }
+
+.hr-answer-feedback {
+    margin: 13px 0 0;
+    padding: 12px;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #173452;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.hr-footer-note {
+    margin-top: 28px;
+    padding: 18px 21px;
+    border: 1px solid #DDE5E9;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #546575;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hr-build {
+    margin-top: 18px;
+    color: #84939C;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* Responsivita */
+
+@media (max-width: 760px) {
+    .hr-experiment-grid,
+    .hr-charts-grid,
+    .hr-learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hr-chart-description { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+    .hr-page { width: calc(100% - 28px); }
+    .hr-panel { padding: 19px; }
+    .hr-chart-box { height: 260px; }
+    .hr-result output { font-size: 18px; }
+    .hr-primer { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-page * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../../js/theme-manager.js?v=0.5"></script>
+    <script src="../../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="hr-page">
+<!-- ÚVOD -->
+<a class="hr-back" href="../relative-effects.html">
+        ← Zpět na RR, OR a HR
+    </a>
+
+<div class="hr-kicker">
+        MODUL 02 · PODMODUL HR
+    </div>
+<h1>Poměr hazardů (HR)</h1>
+<p class="hr-lead">
+<strong>Hazard Ratio (HR)</strong> porovnává hazard
+        sledované události ve dvou skupinách.
+        Na rozdíl od RR a OR je hazard veličina
+        popisující okamžitou intenzitu události v čase.
+        Stejné HR proto nemusí znamenat stejnou
+        relativní změnu kumulativního rizika.
+    </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#hr-experiment">Experiment</a><a href="#hr-charts">Grafy</a><a href="#hr-math">Princip výpočtu</a><a href="#hr-interpretation">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+
+<!-- VYSVĚTLENÍ HAZARDU -->
+<div class="hr-primer">
+<button aria-controls="hrPrimerContent" aria-expanded="false" class="hr-primer-toggle" id="hrPrimerToggle" type="button">
+<span>Co je hazard?</span>
+<span id="hrPrimerToggleText">Vysvětlit +</span>
+</button>
+<p class="hr-primer-intro">
+            Hazard je okamžitá intenzita výskytu události
+            mezi osobami, u kterých sledovaná událost
+            dosud nenastala.
+        </p>
+<div class="hr-primer-content" hidden="" id="hrPrimerContent">
+<p>
+                Představte si skupinu pacientů sledovaných
+                od zahájení léčby. Události postupně nastávají
+                a počet osob, které ji mohou poprvé prodělat,
+                se mění.
+            </p>
+<p>
+<strong>Hazard</strong> popisuje okamžitou
+                intenzitu události v daném čase mezi
+                osobami stále v riziku.
+                <strong>Kumulativní riziko</strong> naproti
+                tomu vyjadřuje pravděpodobnost, že událost
+                nastane do určitého času.
+            </p>
+<div class="hr-primer-highlight">
+                Hazard není pravděpodobnost.
+                Má jednotku převráceného času,
+                například rok⁻¹. Pravděpodobnost je
+                bezrozměrná a nabývá hodnot od 0 do 1.
+            </div>
+<p>
+                V tomto experimentu budeme používat
+                konstantní hazard v kontrolní skupině
+                a konstantní poměr hazardů mezi skupinami.
+                Jde o jednoduchý exponenciální model.
+            </p>
+</div>
+<a class="hr-knowledge-link" data-hr-survival-link="" href="../survival-hazard.html">
+            ↗ Podrobněji: Hazard a křivky přežití
+        </a>
+</div>
+<!-- 01 EXPERIMENT -->
+<section class="hr-section" id="hr-experiment">
+<div class="hr-eyebrow">01 / EXPERIMENT</div>
+<h2>Jak HR ovlivňuje riziko v čase?</h2>
+<p class="hr-section-description">
+            Nastavte kumulativní riziko události v kontrolní
+            skupině na konci sledování, hodnotu HR a čas,
+            ve kterém chcete porovnat obě skupiny.
+            Sledujeme první výskyt stejné nepříznivé události
+            bez konkurenčních událostí.
+        </p>
+<div class="hr-experiment-grid">
+<!-- VSTUPY -->
+<div class="hr-panel">
+<h3>Vstupní parametry</h3>
+<div class="hr-field">
+<div class="hr-label-row">
+<label for="hrBaseline">
+                            Riziko v kontrole za celé sledování
+                        </label>
+<output id="hrBaselineValue">40 %</output>
+</div>
+<input id="hrBaseline" max="90" min="5" step="1" type="range" value="40"/>
+<div class="hr-range-labels">
+<span>5 %</span>
+<span>90 %</span>
+</div>
+<p class="hr-small" id="hrBaselineNote">
+                        Kumulativní riziko do konce 5. roku,
+                        nikoli roční pravděpodobnost.
+                    </p>
+</div>
+<div class="hr-field">
+<div class="hr-label-row">
+<label for="hrValue">
+                            Hazard Ratio (HR)
+                        </label>
+<output id="hrValueLabel">0,70</output>
+</div>
+<input id="hrValue" max="2.00" min="0.20" step="0.05" type="range" value="0.70"/>
+<div class="hr-range-labels">
+<span>0,20</span>
+<span>1,00 = stejný hazard</span>
+<span>2,00</span>
+</div>
+<p class="hr-small">
+                        HR pod 1 znamená nižší hazard,
+                        HR nad 1 vyšší hazard intervence
+                        oproti kontrole.
+                    </p>
+</div>
+<div class="hr-field">
+<div class="hr-label-row">
+<label for="hrHorizon">
+                            Celková délka sledování
+                        </label>
+</div>
+<select id="hrHorizon">
+<option value="1">1 rok</option>
+<option value="3">3 roky</option>
+<option selected="" value="5">5 let</option>
+<option value="10">10 let</option>
+</select>
+<p class="hr-small">
+                        Riziko nastavené výše se vždy
+                        vztahuje k celému tomuto období.
+                    </p>
+</div>
+<div class="hr-field">
+<div class="hr-label-row">
+<label for="hrTime">
+                            Hodnocený časový bod
+                        </label>
+<output id="hrTimeLabel">3,0 roku</output>
+</div>
+<input id="hrTime" max="5" min="0" step="0.1" type="range" value="3"/>
+<div class="hr-range-labels">
+<span>Začátek</span>
+<span id="hrTimeMaxLabel">5 let</span>
+</div>
+<p class="hr-small">
+                        Čas můžete měnit posuvníkem
+                        nebo kliknutím do některého grafu.
+                    </p>
+</div>
+<div class="hr-field">
+<div class="hr-label-row">
+<label for="hrCohort">
+                            Velikost každé skupiny
+                        </label>
+</div>
+<select id="hrCohort">
+<option value="100">100 osob</option>
+<option selected="" value="1000">1 000 osob</option>
+<option value="10000">10 000 osob</option>
+</select>
+<p class="hr-small">
+                        Velikost skupiny ovlivňuje
+                        očekávané počty událostí,
+                        nikoliv HR nebo pravděpodobnosti.
+                    </p>
+</div>
+<button class="hr-reset" id="hrReset" type="button">
+                    Obnovit výchozí hodnoty
+                </button>
+</div>
+<!-- VÝSLEDKY -->
+<div class="hr-panel">
+<h3>Výsledky experimentu</h3>
+<div class="hr-primary">
+<span class="hr-primary-label" id="hrPrimaryLabel">
+                        Riziko intervence do 3. roku
+                    </span>
+<output id="hrInterventionRisk">
+                        19,3 %
+                    </output>
+<p id="hrControlRiskNote">
+                        Kumulativní riziko v kontrolní skupině
+                        do stejného času: 26,4 %.
+                    </p>
+</div>
+<div class="hr-result-grid">
+<div class="hr-result">
+<div class="hr-result-label">
+                            Přežití bez události – kontrola
+                        </div>
+<output id="hrControlSurvival">73,6 %</output>
+</div>
+<div class="hr-result">
+<div class="hr-result-label">
+                            Přežití bez události – intervence
+                        </div>
+<output id="hrInterventionSurvival">80,7 %</output>
+</div>
+<div class="hr-result">
+<div class="hr-result-label">
+                            Odpovídající RR v daném čase
+                        </div>
+<output id="hrEquivalentRR">0,73</output>
+<p class="hr-result-note">
+                            Poměr kumulativních rizik,
+                            nikoliv hazardů.
+                        </p>
+</div>
+<div class="hr-result">
+<div class="hr-result-label" id="hrAbsoluteLabel">
+                            ARR – absolutní snížení rizika
+                        </div>
+<output id="hrAbsoluteDifference">
+                            7,1 p. b.
+                        </output>
+</div>
+<div class="hr-result">
+<div class="hr-result-label" id="hrNeededLabel">
+                            NNT – počet potřebných k léčbě
+                        </div>
+<output id="hrNeeded">15</output>
+<p class="hr-result-note">
+                            Modelová hodnota pro vybraný čas.
+                        </p>
+</div>
+<div class="hr-result">
+<div class="hr-result-label">
+                            Hazard – kontrola / intervence
+                        </div>
+<output id="hrHazards">0,102 / 0,072</output>
+<p class="hr-result-note">
+                            Intenzita za rok (rok⁻¹).
+                        </p>
+</div>
+</div>
+<p class="hr-events" id="hrEvents">
+                    Očekávané počty událostí v obou skupinách.
+                </p>
+<div aria-live="polite" class="hr-live" id="hrInterpretationLive">
+                    Dynamická interpretace výsledku.
+                </div>
+</div>
+</div>
+</section>
+<hr class="hr-divider"/>
+<!-- 02 VIZUALIZACE -->
+<section class="hr-section" id="hr-charts">
+<div class="hr-eyebrow">02 / VIZUALIZACE</div>
+<h2>Jak se přežití a riziko mění v čase?</h2>
+<p class="hr-section-description">
+            Oba grafy zobrazují stejný modelový průběh
+            dvěma různými způsoby. Svislá čára ukazuje
+            právě zvolený čas. Kliknutím do oblasti grafu
+            můžete tento čas změnit.
+        </p>
+<div class="hr-charts-grid">
+<div class="hr-panel">
+<h3 class="hr-chart-title">
+                    Přežití bez události – S(t)
+                </h3>
+<p class="hr-chart-description">
+                    Pravděpodobnost, že sledovaná událost
+                    do daného času ještě nenastala.
+                    Zobrazujeme teoretické modelové křivky,
+                    nikoliv empirický Kaplanův–Meierův odhad.
+                </p>
+<div class="hr-chart-box">
+<canvas aria-label="Modelové křivky přežití
+                                    kontrolní a intervenční skupiny" id="hrSurvivalChart" role="img">
+</canvas>
+</div>
+<p class="hr-chart-note" id="hrSurvivalChartNote">
+                    Přežití v obou skupinách pro zvolený čas.
+                </p>
+</div>
+<div class="hr-panel">
+<h3 class="hr-chart-title">
+                    Kumulativní riziko – F(t)
+                </h3>
+<p class="hr-chart-description">
+                    Pravděpodobnost, že událost nastala
+                    nejpozději do daného času.
+                    Platí F(t) = 1 − S(t).
+                </p>
+<div class="hr-chart-box">
+<canvas aria-label="Kumulativní riziko
+                                    kontrolní a intervenční skupiny" id="hrRiskChart" role="img">
+</canvas>
+</div>
+<p class="hr-chart-note" id="hrRiskChartNote">
+                    Kumulativní riziko v obou skupinách
+                    pro zvolený čas.
+                </p>
+</div>
+</div>
+<p class="hr-chart-note">
+            Při konstantním HR se absolutní rozdíl rizik
+            může v čase měnit. HR samotné přitom zůstává stejné.
+            Grafy předpokládají konstantní výchozí hazard
+            a proporcionální hazardy.
+        </p>
+<div class="hr-chart-link">
+<a class="hr-knowledge-link" data-hr-survival-link="" href="../survival.html?from=hr#krivky-preziti">
+                ↗ Jak číst křivky přežití?
+                Přejít na podrobnější vysvětlení
+            </a>
+</div>
+</section>
+<hr class="hr-divider"/>
+<!-- 03 MATEMATIKA + 04 INTERPRETACE -->
+<div class="hr-learning-grid">
+<section class="hr-section" id="hr-math">
+<div class="hr-eyebrow">03 / MATEMATICKÝ PRINCIP</div>
+<h2>Jak funguje HR?</h2>
+<p class="hr-section-description">
+                Dynamické dosazování ukazuje,
+                jak z výchozího rizika odvodíme
+                přežití a riziko při intervenci.
+            </p>
+<div class="hr-panel">
+<div class="hr-formula-item">
+<h4>1. Výchozí konstantní hazard</h4>
+<div class="hr-formula">
+                        h₀ = −ln[S₀(T)] / T
+                    </div>
+<p class="hr-formula-example" id="hrFormulaBaseline">
+                        Dynamické dosazení.
+                    </p>
+<p class="hr-text">
+                        Tento převod předpokládá
+                        exponenciální rozdělení,
+                        tedy konstantní hazard v kontrole.
+                    </p>
+</div>
+<div class="hr-formula-item">
+<h4>2. Hazard Ratio</h4>
+<div class="hr-formula">
+                        HR = h₁(t) / h₀(t)
+                    </div>
+<p class="hr-formula-example" id="hrFormulaRatio">
+                        Dynamické dosazení.
+                    </p>
+<p class="hr-text">
+                        Při proporcionálních hazardech
+                        je poměr h₁(t)/h₀(t) konstantní.
+                    </p>
+</div>
+<div class="hr-formula-item">
+<h4>3. Přežití při intervenci</h4>
+<div class="hr-formula">
+                        S₁(t) = S₀(t)^HR
+                    </div>
+<p class="hr-formula-example" id="hrFormulaSurvival">
+                        Dynamické dosazení.
+                    </p>
+<p class="hr-text">
+                        Tento vztah platí pro proporcionální
+                        hazardy. V našem experimentu jsou navíc
+                        oba hazardy konstantní.
+                    </p>
+</div>
+<div class="hr-formula-item">
+<h4>4. Kumulativní riziko</h4>
+<div class="hr-formula">
+                        p₁(t) = 1 − S₁(t)
+                    </div>
+<p class="hr-formula-example" id="hrFormulaRisk">
+                        Dynamické dosazení.
+                    </p>
+<p class="hr-text">
+                        Odvozené kumulativní riziko
+                        závisí na hodnotě HR, výchozím
+                        přežití a hodnoceném čase.
+                    </p>
+</div>
+</div>
+</section>
+<section class="hr-section" id="hr-interpretation">
+<div class="hr-eyebrow">04 / INTERPRETACE</div>
+<h2>Co HR skutečně znamená?</h2>
+<p class="hr-section-description">
+                HR popisuje relativní intenzitu
+                sledované události, nikoliv přímou
+                relativní změnu kumulativního rizika.
+            </p>
+<div class="hr-panel">
+<div class="hr-interpretation-item">
+<h4>HR menší než 1</h4>
+<p class="hr-text">
+                        Hazard sledované události
+                        je v intervenční skupině nižší.
+                        HR = 0,70 odpovídá o 30 % nižšímu
+                        hazardu při proporcionálních hazardech.
+                    </p>
+</div>
+<div class="hr-interpretation-item">
+<h4>HR rovno 1</h4>
+<p class="hr-text">
+                        Hazard je v obou skupinách stejný.
+                        Při našem modelovém nastavení
+                        jsou stejné také křivky přežití
+                        a kumulativní rizika.
+                    </p>
+</div>
+<div class="hr-interpretation-item">
+<h4>HR větší než 1</h4>
+<p class="hr-text">
+                        Hazard sledované události
+                        je v intervenční skupině vyšší.
+                        HR = 1,50 odpovídá o 50 %
+                        vyššímu hazardu.
+                    </p>
+</div>
+<div class="hr-warning">
+<strong>Pozor na častou chybu</strong>
+<p class="hr-text">
+                        HR = 0,70 neznamená automaticky
+                        o 30 % nižší kumulativní riziko,
+                        o 30 % méně událostí nebo
+                        o 30 % delší přežití.
+                    </p>
+<p class="hr-text">
+                        Pro odhad absolutního rizika
+                        potřebujeme také výchozí průběh
+                        přežití a časový horizont.
+                    </p>
+</div>
+<p class="hr-text">
+<strong>Omezení interpretace:</strong>
+                    předpoklad proporcionálních hazardů
+                    nemusí být ve skutečných studiích splněn.
+                    Při konkurenčních událostech je
+                    vztah hazardu a kumulativního rizika
+                    složitější než v tomto experimentu.
+                </p>
+<div class="hr-question">
+<h4>Ověřte si porozumění</h4>
+<p class="hr-text">
+                        Ve studii bylo zjištěno HR = 0,60
+                        pro úmrtí. Jaká je správná interpretace?
+                    </p>
+<div class="hr-answers">
+<button data-hr-answer="A" type="button">
+                            A) Riziko úmrtí je na konci studie
+                            vždy o 40 % nižší.
+                        </button>
+<button data-hr-answer="B" type="button">
+                            B) Při proporcionálních hazardech
+                            je hazard úmrtí o 40 % nižší.
+                        </button>
+<button data-hr-answer="C" type="button">
+                            C) Počet úmrtí musí být
+                            o 40 % nižší.
+                        </button>
+<button data-hr-answer="D" type="button">
+                            D) Přežití je o 40 % delší.
+                        </button>
+</div>
+<p class="hr-answer-feedback" hidden="" id="hrQuizFeedback" role="status">
+</p>
+</div>
+</div>
+</section>
+</div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>HR při převodu na modelový cyklus</h2><p>Hazard ratio se typicky odhaduje například Coxovým regresním modelem. Předpoklad proporcionálních hazardů znamená, že jejich poměr je v čase konstantní. Pokud tento předpoklad neplatí, je třeba interpretaci souhrnného HR věnovat zvláštní pozornost.</p><p>Při proporcionálních hazardech a základním riziku p<sub>0</sub> za stejný interval platí <strong>p<sub>1</sub> = 1 − (1 − p<sub>0</sub>)<sup>HR</sup></strong>. To je také častý způsob aplikace účinku na pravděpodobnost v modelovém cyklu, pokud nejsou konkurenční události.</p></section>
+<div class="hr-footer-note">
+<strong>Jak model interpretovat?</strong>
+        Jde o zjednodušený výukový model
+        pro první výskyt události bez konkurenčních rizik.
+        Modelové křivky nejsou odhadem z klinické studie.
+        Zvolený exponenciální průběh usnadňuje
+        pochopení vztahu mezi hazardem, HR a přežitím.
+    </div>
+<div class="hr-build">
+        HR · Experiment · sestavení 1.0
+    </div>
+</main>
+<script src="../../js/hr.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../../o-projektu.html">O projektu</a>
+<a href="../../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

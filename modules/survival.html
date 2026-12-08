@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kaplan–Meier | HTA Probability Lab</title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/survival.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+    /* Doplňkové styly pouze pro sestavení KM 1.2 */
+    .sv-patient.sv-current {
+      padding: 7px 6px;
+      margin: -7px -6px;
+      border-radius: 5px;
+      background: #FFF4DD;
+      outline: 1px solid #D0A05B;
+    }
+
+    .sv-patient.sv-current label {
+      color: #9A6A28;
+    }
+
+    .sv-patient.sv-current .sv-track {
+      box-shadow: 0 0 0 2px rgba(208,160,91,.25);
+    }
+
+    .sv-step-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-radius: 4px;
+      background: #EDF4F4;
+      color: #307A85;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sv-step-indicator.censor {
+      background: #FFF3DD;
+      color: #98692B;
+    }
+
+    .sv-step-heading {
+      margin: 12px 0 5px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sv-step-detail {
+      min-height: 44px;
+      color: #546575;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .sv-table tr.sv-censor-row {
+      color: #946B35;
+    }
+
+    .sv-table tr.sv-current-row {
+      background: #FFF3DD;
+      box-shadow: inset 3px 0 #D0A05B;
+    }
+
+    .sv-step-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      color: #546575;
+      font-size: 12px;
+      margin: 12px 0;
+    }
+
+    .sv-step-key span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sv-step-key .event-mark { color: #307A85; }
+    .sv-step-key .censor-mark { color: #D0A05B; }
+
+    .sv-table-wrap {
+      overflow-x: auto;
+    }
+
+    .sv-table {
+      min-width: 440px;
+    }
+
+    .sv-km-next {
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 7px;
+      font-weight: 700;
+      color: #307A85;
+    }
+  </style>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/layout-v2-3.css?v=2.3" rel="stylesheet"/><link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="sv-page">
+<a class="sv-back" href="../index.html">
+    ← Zpět na přehled modulů
+  </a>
+<div class="sv-kicker">
+    MODUL 03 · ANALÝZA PŘEŽITÍ
+  </div>
+<h1>Kaplan–Meier a křivky přežití</h1>
+<p class="sv-lead">
+    Jak z jednotlivých pacientských pozorování vzniká
+    Kaplanova–Meierova křivka? Co znamená cenzorování?
+    A jak z hotové křivky odečteme pravděpodobnost
+    přežití, kumulativní riziko nebo medián?
+  </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#pacienti">Pacientská data</a><a href="#kaplan-meier">Kaplan–Meier</a><a href="#krivky-preziti">Výsledky</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<div class="sv-return" hidden="" id="svReturn">
+    Přišli jste z experimentu HR.
+    <a href="relative-effects/hr.html#hr-charts" id="svReturnLink">
+      ← Vrátit se ke grafům HR
+    </a>
+</div>
+<nav aria-label="Části modulu přežití" class="sv-tabs hta-submodule-navigation">
+<a aria-current="page" class="sv-tab active" href="survival.html">
+      1 · Kaplan–Meier a čtení křivky
+    </a>
+<a class="sv-tab" href="survival-hazard.html" id="svHazardLink">
+      2 · Hazard a funkce přežití
+    </a>
+
+</nav>
+<!-- ======================================
+       01 / ČAS DO UDÁLOSTI
+       ====================================== -->
+<section class="sv-section" id="pacienti">
+<div class="sv-eyebrow">
+      01 / ČAS DO UDÁLOSTI
+    </div>
+<h2>Odkud se data o přežití berou?</h2>
+<p class="sv-intro">
+      Sledujeme první výskyt nepříznivé události
+      u osmi modelových pacientů po dobu nejvýše
+      24 měsíců.
+
+      U každého pacienta můžete změnit čas
+      posledního pozorování a určit, zda
+      nastala událost, nebo došlo k cenzorování.
+    </p>
+<div class="sv-grid">
+<div class="sv-panel">
+<h3>Upravte pacientská data</h3>
+<div class="sv-patients" id="svPatients"></div>
+<div class="sv-axis">
+<span>0</span>
+<span>12</span>
+<span>24 měs.</span>
+</div>
+<div class="sv-legend">
+<span>
+<strong>●</strong> Událost
+          </span>
+<span>
+<strong class="censored">×</strong> Cenzorování
+          </span>
+</div>
+<div class="sv-actions">
+<button class="sv-btn secondary" id="svResetPatients" type="button">
+            Výchozí data
+          </button>
+<button class="sv-btn secondary" id="svNoMedian" type="button">
+            Scénář bez dosaženého mediánu
+          </button>
+</div>
+<p class="sv-note">
+          Při shodném čase událostí a cenzorování
+          zpracováváme nejdříve události.
+          Cenzorování nemění hodnotu přežití,
+          ale snižuje počet osob v riziku pro
+          následující časy.
+        </p>
+</div>
+<div class="sv-panel">
+<h3>Událost versus cenzorování</h3>
+<p class="sv-desc">
+<strong>Událost:</strong>
+          Známe čas, kdy pacient poprvé prodělal
+          sledovanou událost.
+        </p>
+<p class="sv-desc">
+<strong>Pravostranné cenzorování:</strong>
+          Víme, že do posledního známého času
+          událost nenastala. Co se stalo následně,
+          už nevíme.
+        </p>
+<div class="sv-alert">
+<strong>Častá chyba:</strong>
+          Cenzorovaný pacient není automaticky
+          pacientem, u kterého událost nikdy nenastane.
+        </div>
+<p class="sv-desc">
+          Zkuste změnit pacienta s událostí
+          v 5. měsíci na cenzorovaného.
+
+          Potom sestavte křivku krok po kroku.
+          Všimněte si, že v 5. měsíci již
+          nedojde k poklesu přežití, ale pacient
+          nebude zahrnut v počtu osob v riziku
+          při pozdějších událostech.
+        </p>
+<p class="sv-note">
+          Běžný KM odhad předpokládá neinformativní cenzorování.
+          Podrobnější vysvětlení tohoto předpokladu
+          najdete v části Praktická interpretace níže.
+        </p>
+<h4>Počet pacientů v riziku</h4><div aria-label="Počet pacientů v riziku v čase" class="hta-table-example" id="hta-km-at-risk"></div><p class="sv-note">Aktualizuje se při změně pacientských dat. Na konci sledování může odhad přežití vycházet jen z několika pacientů.</p></div>
+</div>
+</section>
+<!-- ======================================
+       02 / KAPLAN–MEIER
+       ====================================== -->
+<section class="sv-section" id="kaplan-meier">
+<div class="sv-eyebrow">
+      02 / KAPLAN–MEIER
+    </div>
+<h2>Sestavte si křivku přežití</h2>
+<p class="sv-intro">
+      Postupujte chronologicky všemi pozorováními.
+      Při sledované události Kaplanova–Meierova
+      křivka klesá. Při cenzorování neklesá,
+      ale pacient přestává být v riziku
+      pro následující časy.
+
+      Sledujte současně křivku, tabulku
+      i zvýrazněného pacienta v první sekci.
+    </p>
+<div class="sv-grid">
+<div class="sv-panel">
+<h3>Křivka vzniká postupně</h3>
+<div class="sv-actions">
+<button class="sv-btn secondary" id="svPrev" type="button">
+            ← Předchozí
+          </button>
+<button class="sv-btn" id="svNext" type="button">
+            Další krok →
+          </button>
+<button class="sv-btn secondary" id="svAll" type="button">
+            Celá křivka
+          </button>
+</div>
+<div class="sv-step-indicator" id="svStepIndicator">
+          Začátek sledování
+        </div>
+<div class="sv-step-heading" id="svStepHeading">
+          Sestavování křivky
+        </div>
+<p aria-live="polite" class="sv-step-detail" id="svStepText">
+          Všech osm pacientů je v riziku.
+        </p>
+<div class="sv-chart">
+<canvas aria-label="Postupné sestavování
+                  Kaplanovy–Meierovy křivky
+                  s událostmi a cenzorováním" id="svBuildChart" role="img">
+</canvas>
+</div>
+<div class="sv-step-key">
+<span>
+<b class="event-mark">●</b>
+            Událost – pokles křivky
+          </span>
+<span>
+<b class="censor-mark">×</b>
+            Cenzorování – bez poklesu
+          </span>
+</div>
+<p class="sv-note">
+          Křivka je schodovitým odhadem
+          z pozorovaných údajů.
+          Značky cenzorování ukazují poslední
+          známé časy sledování.
+        </p>
+</div>
+<div class="sv-panel">
+<h3>Výpočet jednotlivých kroků</h3>
+<div class="sv-formula">
+          Ŝ(t) = ∏ (1 − dᵢ / nᵢ)
+        </div>
+<p class="sv-desc">
+<strong>nᵢ</strong> je počet osob v riziku
+          těsně před událostí.
+
+          <strong>dᵢ</strong> je počet událostí
+          ve stejném čase.
+        </p>
+<div class="sv-table-wrap">
+<table class="sv-table">
+<thead>
+<tr>
+<th>Čas</th>
+<th>Typ</th>
+<th>V riziku</th>
+<th>Události dᵢ</th><th>Cenzorováno</th>
+<th>Ŝ(t)</th>
+</tr>
+</thead>
+<tbody id="svKMRows"></tbody>
+</table>
+</div>
+<div class="sv-info" id="svStepFormula">
+          Vyberte první krok.
+        </div>
+<p class="sv-note">
+          Sloupec „V riziku“ udává počet
+          osob těsně před příslušným krokem.
+          Pokud je v jednom čase událost
+          i cenzorování, jde o dva po sobě
+          jdoucí kroky.
+        </p>
+</div>
+</div>
+</section>
+<!-- ======================================
+       03 / ČTENÍ KŘIVKY
+       ====================================== -->
+<section class="sv-section" id="krivky-preziti">
+<div class="sv-eyebrow">
+      03 / ČTENÍ KŘIVKY
+    </div>
+<h2>Co lze z křivky přežití vyčíst?</h2>
+<p class="sv-intro">
+      Zde už pracujeme s celou vypočtenou
+      Kaplanovou–Meierovou křivkou.
+
+      Posuňte hodnocený čas a sledujte
+      odhad přežití, kumulativní riziko,
+      počet pacientů v riziku a medián.
+    </p>
+<div class="sv-grid">
+<div class="sv-panel">
+<h3>Odečtěte hodnotu v čase</h3>
+<div class="sv-field">
+<div class="sv-field-head">
+<label for="svReadTime">
+              Hodnocený čas
+            </label>
+<output id="svReadTimeLabel">
+              12 měsíců
+            </output>
+</div>
+<input id="svReadTime" max="24" min="0" step="1" type="range" value="12"/>
+</div>
+<div class="sv-chart large">
+<canvas aria-label="Kompletní KM křivka
+                  s cenzorováním a vybraným časem" id="svReadChart" role="img">
+</canvas>
+</div>
+<p class="sv-note">
+          Svislá čára označuje vybraný čas.
+          Krátké křížky na křivce označují
+          cenzorované pacienty.
+          Kliknutím do grafu lze změnit
+          hodnocený čas.
+        </p>
+</div>
+<div class="sv-panel">
+<h3>Výsledky ve zvoleném čase</h3>
+<div class="sv-results">
+<div class="sv-result">
+<span>Přežití bez události Ŝ(t)</span>
+<output id="svSurvival">—</output>
+</div>
+<div class="sv-result">
+<span>Kumulativní riziko 1 − Ŝ(t)</span>
+<output id="svRisk">—</output>
+</div>
+<div class="sv-result">
+<span>Medián přežití</span>
+<output id="svMedian">—</output>
+</div>
+<div class="sv-result">
+<span>Počet osob v riziku těsně po t</span>
+<output id="svAtRisk">—</output>
+</div>
+<div class="sv-result">
+<span>Události / cenzorování celkem</span>
+<output id="svCounts">—</output>
+</div>
+<div class="sv-result">
+<span>RMST do zvoleného času</span>
+<output id="svRMST">—</output>
+</div>
+</div>
+<p class="sv-desc" id="svReadingText">
+</p>
+<div class="sv-alert">
+<strong>Pozor:</strong>
+          Kaplanův–Meierův odhad přežití
+          není automaticky totožný
+          s prostým podílem osob bez události
+          z původní kohorty.
+        </div>
+</div>
+</div>
+<details class="sv-details">
+<summary>
+        Volitelné rozšíření: Co je RMST?
+      </summary>
+<p class="sv-desc">
+        RMST (Restricted Mean Survival Time)
+        představuje plochu pod funkcí přežití
+        do zvoleného časového horizontu.
+        Má jednotku času.
+      </p>
+<div class="sv-formula">
+        RMST(τ) = ∫₀^τ S(t) dt
+      </div>
+<p class="sv-desc">
+        U schodovité Kaplanovy–Meierovy
+        křivky ji počítáme jako součet
+        ploch obdélníků.
+
+        V tomto experimentu neextrapolujeme
+        za konec pozorovaného období.
+      </p>
+</details>
+<div class="sv-info">
+<strong>Kam dál?</strong>
+
+      Jaký je vztah mezi okamžitou
+      intenzitou události a funkcí přežití?
+
+      <a class="sv-km-next" href="survival-hazard.html" id="svHazardNext">
+        Pokračovat na Hazard a funkce přežití →
+      </a>
+</div>
+</section>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Počet osob v riziku a konec pozorování</h2><p><strong>Number at risk:</strong> na začátku je v riziku 8 pacientů; jak přibývají události a cenzorování, jejich počet klesá. Pozdní pokles KM křivky proto může vycházet z velmi malého počtu pacientů a být velmi nejistý.</p><p><strong>Neinformativní cenzorování:</strong> při srovnatelném známém prognostickém profilu mají cenzorovaní pacienti srovnatelnou další prognózu jako ti, kdo zůstávají ve sledování. Pokud ze studie předčasně odcházejí například především nejtěžší nemocní, může vzniknout zkreslení.</p><p>Interpretaci hodnot KM po posledním pozorovaném čase nelze zaměňovat za doloženou extrapolaci. U konkurenčních rizik je třeba rozlišovat 1−KM od kumulativní incidence příslušné příčiny.</p></section>
+<div class="sv-footer">
+    Modul 03 · Kaplan–Meier · sestavení 1.2
+  </div>
+</main>
+<script src="../js/survival.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

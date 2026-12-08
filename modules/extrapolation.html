@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Extrapolace přežití | HTA Probability Lab</title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/extrapolation.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<style>
+    /* Doplňkové styly pro sekci výběru modelu – 1.1 */
+
+    .ex-fit-table-wrap {
+      overflow-x: auto;
+      margin-top: 13px;
+    }
+
+    .ex-fit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ex-fit-table th,
+    .ex-fit-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #E1E9EC;
+      text-align: left;
+    }
+
+    .ex-fit-table th:not(:first-child),
+    .ex-fit-table td:not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-fit-table th {
+      font-size: 12px;
+      color: #70808D;
+    }
+
+    .ex-fit-table tr.ex-best-fit {
+      background: #EDF4F4;
+    }
+
+    .ex-fit-table tr.ex-best-fit td {
+      font-weight: 700;
+    }
+
+    .ex-fit-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .ex-fit-step {
+      padding: 19px;
+      border: 1px solid #DDE5E9;
+      border-left: 4px solid #307A85;
+      border-radius: 7px;
+      background: white;
+    }
+
+    .ex-fit-step:nth-child(2) {
+      border-left-color: #D0A05B;
+    }
+
+    .ex-fit-step:nth-child(3) {
+      border-left-color: #7465A3;
+    }
+
+    .ex-fit-step h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .ex-fit-step p {
+      margin: 0;
+      color: #546575;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .ex-fit-label {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: #307A85;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .7px;
+    }
+
+    .ex-parameter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ex-parameter-table td,
+    .ex-parameter-table th {
+      padding: 12px 8px;
+      border-bottom: 1px solid #E1E9EC;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ex-parameter-table th {
+      color: #70808D;
+      font-size: 12px;
+    }
+
+    .ex-parameter-table td:first-child {
+      font-weight: 700;
+    }
+
+    .ex-method-note {
+      margin-top: 16px;
+      padding: 17px 19px;
+      background: #F3F7F8;
+      border-left: 3px solid #307A85;
+      border-radius: 5px;
+      color: #546575;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .ex-method-note strong {
+      color: #173452;
+    }
+
+    @media (max-width: 750px) {
+      .ex-fit-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/layout-v2-3.css?v=2.3" rel="stylesheet"/><link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="ex-page">
+<a class="ex-back" href="../index.html">
+    ← Zpět na přehled modulů
+  </a>
+<div class="ex-kicker">
+    MODUL 04 · EXTRAPOLACE PŘEŽITÍ
+  </div>
+<h1>Co se stane po skončení klinické studie?</h1>
+<p class="ex-lead">
+    Kaplanova–Meierova křivka popisuje pozorované přežití.
+    Zdravotně-ekonomický model však často potřebuje
+    mnohem delší časový horizont.
+
+    Podívejme se, jak mohou různé modely pokračovat
+    za hranicí studie, proč se liší a podle čeho
+    vybíráme vhodnou extrapolaci.
+  </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#ex-princip">Princip</a><a href="#ex-modely">Modely</a><a href="#ex-fit">Výběr modelu</a><a href="#ex-interpretace">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<nav aria-label="Části modulu extrapolace" class="ex-tabs hta-submodule-navigation">
+<a aria-current="page" class="ex-tab active" href="extrapolation.html">
+      1 · Princip a parametrické modely
+    </a>
+<a class="ex-tab" href="extrapolation-hta.html">
+      2 · Extrapolace v HTA
+    </a>
+
+</nav>
+<!-- ======================================
+       01 / POZOROVÁNÍ A EXTRAPOLACE
+       ====================================== -->
+<section class="ex-section" id="ex-princip">
+<div class="ex-eyebrow">
+      01 / PRINCIP EXTRAPOLACE
+    </div>
+<h2>Kde končí pozorování a začíná odhad?</h2>
+<p class="ex-intro">
+      Tmavá schodovitá křivka představuje syntetická
+      pozorovaná data po dobu tří let.
+
+      Hladké křivky ukazují šest možných parametrických modelů.
+      Modely mají stejnou hodnotu přežití na konci studie,
+      ale v průběhu pozorování se mohou od KM lišit.
+
+      Všechny mají stejný koncový bod ve třetím roce,
+      ale jejich dlouhodobé projekce se postupně rozcházejí.
+    </p>
+<div class="ex-grid">
+<div class="ex-panel">
+<h3>Nastavení experimentu</h3>
+<div class="ex-field">
+<div class="ex-field-head">
+<label for="exHorizon">
+              Horizont modelu
+            </label>
+<output id="exHorizonValue">
+              20 let
+            </output>
+</div>
+<input id="exHorizon" max="30" min="5" step="1" type="range" value="20"/>
+<p class="ex-small">
+            Pozorovaná data končí ve 3. roce.
+            Za touto hranicí jde o modelovou extrapolaci.
+          </p>
+</div>
+<div class="ex-field">
+<div class="ex-field-head">
+<label for="exReadTime">
+              Odečíst přežití v čase
+            </label>
+<output id="exReadTimeValue">
+              10 let
+            </output>
+</div>
+<input id="exReadTime" max="20" min="0" step="0.5" type="range" value="10"/>
+</div>
+<h3>Zvýraznit model</h3>
+<div class="ex-choice" id="exModelButtons">
+<button aria-pressed="true" data-model="all" type="button">
+            Všech šest modelů
+          </button>
+<button aria-pressed="false" data-model="exponential" type="button">
+            Exponenciální model
+          </button>
+<button aria-pressed="false" data-model="weibull" type="button">
+            Weibullův model
+          </button>
+<button aria-pressed="false" data-model="lognormal" type="button">
+            Log-normální model
+          </button>
+<button aria-pressed="false" data-model="gompertz" type="button">Gompertzův</button>
+<button aria-pressed="false" data-model="loglogistic" type="button">Log-logistický</button>
+<button aria-pressed="false" data-model="gengamma" type="button">Zobecněné gama</button>
+</div>
+</div>
+<div class="ex-panel">
+<h3>Pozorovaná data a modelové křivky</h3>
+<div class="ex-chart">
+<canvas aria-label="Kaplanova–Meierova křivka
+                  a šest parametrických modelů přežití" id="exMainChart" role="img">
+</canvas>
+</div>
+<div class="ex-legend">
+<span class="ex-key">
+<i class="ex-swatch" style="--swatch:#173452"></i>
+            Pozorovaná KM
+          </span>
+<span class="ex-key">
+<i class="ex-swatch" style="--swatch:#307A85"></i>
+            Exponenciální
+          </span>
+<span class="ex-key">
+<i class="ex-swatch" style="--swatch:#D0A05B"></i>
+            Weibullův
+          </span>
+<span class="ex-key">
+<i class="ex-swatch" style="--swatch:#7465A3"></i>
+            Log-normální
+          </span>
+<span class="ex-key"><i class="ex-swatch" style="--swatch:#B05B65"></i>Gompertzův</span>
+<span class="ex-key"><i class="ex-swatch" style="--swatch:#4469A1"></i>Log-logistický</span>
+<span class="ex-key"><i class="ex-swatch" style="--swatch:#587F61"></i>Zobecněné gama</span>
+</div>
+<p class="ex-small">
+          Svislá čára ve 3. roce označuje konec studie.
+
+          Hladké modely jsou zobrazené i během pozorování,
+          aby šlo porovnat jejich průběh s KM schody.
+
+          Kliknutím do grafu lze změnit hodnocený čas.
+        </p>
+<div class="ex-callout" id="exPrincipExplanation" style="margin-top:18px">
+          Hladká parametrická křivka
+          není totožná se schodovitou
+          KM křivkou.
+        </div></div>
+</div>
+</section>
+<!-- ======================================
+       02 / PARAMETRICKÉ MODELY
+       ====================================== -->
+<section class="ex-section" id="ex-modely">
+<div class="ex-eyebrow">
+      02 / PARAMETRICKÉ MODELY
+    </div>
+<h2>Proč se modely po skončení studie liší?</h2>
+<p class="ex-intro">
+      Jednotlivé modely využívají odlišné matematické
+      předpoklady. Důležité není pouze to,
+      jak se přibližují pozorovanému přežití,
+      ale také jaký průběh hazardu předpokládají
+      v budoucnosti.
+    </p>
+<div class="ex-three">
+<div class="ex-card ex-exp">
+<h3>Exponenciální</h3>
+<p>
+<strong>Konstantní hazard</strong>
+</p>
+<p>
+          Předpokládá, že okamžitá intenzita
+          události zůstává v čase stejná.
+        </p>
+<p>
+          Jednoduchý model, který nemusí
+          zachytit změny hazardu během sledování.
+        </p>
+</div>
+<div class="ex-card ex-wei">
+<h3>Weibullův</h3>
+<p>
+<strong>Proměnlivý hazard</strong>
+</p>
+<p>
+          Podle parametru tvaru může hazard
+          růst, klesat nebo být konstantní.
+        </p>
+<p>
+          V našem příkladu používáme
+          přednastavený rostoucí hazard.
+        </p>
+</div>
+<div class="ex-card ex-log">
+<h3>Log-normální</h3>
+<p>
+<strong>Nemonotónní hazard</strong>
+</p>
+<p>
+          Hazard nejprve roste
+          a později klesá.
+        </p>
+<p>
+          Model může vytvářet odlišný
+          dlouhodobý průběh přežití.
+        </p>
+</div>
+<div class="ex-card"><h3>Gompertzův</h3><p><strong>Exponenciálně se měnící hazard</strong></p><p>Umožňuje monotónně rostoucí či klesající hazard podle parametrů.</p></div><div class="ex-card"><h3>Log-logistický</h3><p><strong>Flexibilní dlouhý konec</strong></p><p>Může zachytit nemonotónní hazard i výraznější dlouhodobý konec přežití.</p></div><div class="ex-card"><h3>Zobecněné gama</h3><p><strong>Flexibilní rodina rozdělení</strong></p><p>Ukázka jednoho parametrického průběhu z širší rodiny, nikoliv statistický fit.</p></div></div>
+<div class="ex-two" style="margin-top:20px">
+<div class="ex-panel">
+<h3>Funkce přežití vybraného modelu</h3>
+<div class="ex-choice-row" id="exShapeButtons">
+<button aria-pressed="true" data-shape-model="exponential" type="button">
+            Exponenciální
+          </button>
+<button aria-pressed="false" data-shape-model="weibull" type="button">
+            Weibull
+          </button>
+<button aria-pressed="false" data-shape-model="lognormal" type="button">
+            Log-normální
+          </button>
+<button aria-pressed="false" data-shape-model="gompertz" type="button">Gompertzův</button>
+<button aria-pressed="false" data-shape-model="loglogistic" type="button">Log-logistický</button>
+<button aria-pressed="false" data-shape-model="gengamma" type="button">Zobecněné gama</button>
+</div>
+<div class="ex-chart short">
+<canvas aria-label="Funkce přežití vybraného modelu" id="exSurvivalChart" role="img">
+</canvas>
+</div>
+</div>
+<div class="ex-panel">
+<h3>Hazard vybraného modelu</h3>
+<div class="ex-chart short">
+<canvas aria-label="Hazard vybraného modelu" id="exHazardChart" role="img">
+</canvas>
+</div>
+<p class="ex-small" id="exHazardExplanation">
+          Exponenciální model předpokládá
+          konstantní hazard.
+        </p>
+</div>
+</div>
+</section>
+<!-- ======================================
+       03 / JAK SE MODELY PŘIZPŮSOBUJÍ DATŮM?
+       ====================================== -->
+<section class="ex-section" id="ex-fit">
+<div class="ex-eyebrow">
+      03 / PŘIZPŮSOBENÍ A VÝBĚR MODELU
+    </div>
+<h2>Jak poznáme, který model je nejvhodnější?</h2>
+<p class="ex-intro">
+      Nestačí vybrat křivku, která se nám graficky
+      nejvíce líbí.
+
+      Ve skutečné analýze se parametry jednotlivých
+      modelů odhadují z pozorovaných časů událostí
+      a cenzorování. Následně se hodnotí,
+      jak dobře model odpovídá datům
+      a zda jeho dlouhodobá extrapolace dává
+      klinický smysl.
+    </p>
+<!-- 03A PARAMETRY -->
+<div class="ex-two">
+<div class="ex-panel">
+<span class="ex-fit-label">
+          03A / PARAMETRY MODELU
+        </span>
+<h3>Co vlastně při proložení odhadujeme?</h3>
+<p class="ex-desc">
+          Každé parametrické rozdělení má určité
+          parametry, které ovlivňují tvar
+          a polohu křivky přežití.
+        </p>
+<div class="ex-fit-table-wrap">
+<table class="ex-parameter-table">
+<thead>
+<tr>
+<th>Model</th>
+<th>Parametry</th>
+<th>Co ovlivňují?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exponenciální</td>
+<td>λ</td>
+<td>
+                  Konstantní hodnotu hazardu
+                </td>
+</tr>
+<tr>
+<td>Weibullův</td>
+<td>k, λ</td>
+<td>
+                  Tvar hazardu a časové měřítko
+                </td>
+</tr>
+<tr>
+<td>Log-normální</td>
+<td>μ, σ</td>
+<td>
+                  Polohu a rozptýlení
+                  logaritmu času do události
+                </td>
+</tr>
+<tr><td>Gompertzův</td><td>a, b</td><td>Exponenciální změnu hazardu v čase</td></tr>
+<tr><td>Log-logistický</td><td>α, β</td><td>Časovou škálu a tvar funkce přežití, včetně nemonotónního hazardu</td></tr>
+<tr><td>Zobecněné gama</td><td>parametry tvaru a škály</td><td>Flexibilnější tvar průběhu času do události</td></tr>
+</tbody>
+</table>
+</div>
+<p class="ex-small">
+          Označení λ může mít u různých rozdělení
+          odlišnou parametrizaci. U Weibullova modelu
+          zde představuje parametr měřítka.
+        </p>
+</div>
+<div class="ex-panel">
+<span class="ex-fit-label">
+          PRINCIP ODHADU
+        </span>
+<h3>Jak parametry získáme z dat?</h3>
+<p class="ex-desc">
+          Máme údaje o časech sledování jednotlivých
+          pacientů a informaci, zda u nich nastala
+          sledovaná událost, nebo byli cenzorováni.
+        </p>
+<p class="ex-desc">
+          Parametry se běžně odhadují například
+          <strong>metodou maximální věrohodnosti
+          (Maximum Likelihood Estimation, MLE)</strong>.
+        </p>
+<div class="ex-callout teal">
+<strong>Zjednodušený princip:</strong>
+          Hledáme takové hodnoty parametrů,
+          při kterých je pozorovaný soubor časů
+          událostí a cenzorování podle modelu
+          nejvěrohodnější.
+        </div>
+<p class="ex-small">
+          Nemusíme zde provádět samotnou
+          optimalizaci. Důležité je pochopit,
+          že parametry se odhadují z dat,
+          nikoliv pouze podle vzhledu křivky.
+        </p>
+<div class="ex-callout teal ex-quick-example">Příklad následného výběru: AIC 178,6 (Weibull) a 180,1 (log-normální) se liší jen o 1,5. Statistický rozdíl je malý, a proto je důležité posoudit i klinickou věrohodnost extrapolace. Přehled AIC/BIC je níže.</div></div>
+</div>
+<!-- 03B AIC / BIC -->
+<div class="ex-two" style="margin-top:20px">
+<div class="ex-panel">
+<span class="ex-fit-label">
+          03B / STATISTICKÉ PŘIZPŮSOBENÍ
+        </span>
+<h3>Co nám říkají AIC a BIC?</h3>
+<p class="ex-desc">
+          AIC (Akaike Information Criterion)
+          a BIC (Bayesian Information Criterion)
+          slouží k porovnání modelů přizpůsobených
+          stejným datům.
+        </p>
+<p class="ex-desc">
+          Obě kritéria zohledňují kvalitu přizpůsobení
+          i složitost modelu, tedy počet odhadovaných
+          parametrů.
+        </p>
+<div class="ex-formula">
+          AIC = 2k − 2 ln(L)
+        </div>
+<div class="ex-formula">
+          BIC = k ln(n) − 2 ln(L)
+        </div>
+<p class="ex-small">
+          k = počet odhadovaných parametrů,
+          L = maximalizovaná věrohodnost,
+          n = počet nezávislých pozorování
+          v běžné formulaci BIC.
+        </p>
+<div class="ex-callout teal" style="margin-top:15px">
+<strong>Jak číst výsledky?</strong>
+          Při porovnávání modelů na stejných
+          datech je nižší AIC nebo BIC výhodnější.
+          Absolutní hodnota bez srovnání
+          s jinými modely obvykle nemá
+          samostatný interpretační význam.
+        </div>
+</div>
+<div class="ex-panel">
+<span class="ex-fit-label">
+          ILUSTRAČNÍ PŘÍKLAD
+        </span>
+<h3>Porovnání tří kandidátních modelů (ilustrační AIC/BIC)</h3>
+<p class="ex-desc">
+          Představme si, že jsme na stejném souboru
+          pacientských dat odhadli tři modely
+          a získali následující výsledky.
+        </p>
+<div class="ex-fit-table-wrap">
+<table class="ex-fit-table">
+<thead>
+<tr>
+<th>Model</th>
+<th>AIC</th>
+<th>BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exponenciální</td>
+<td>184,2</td>
+<td>186,8</td>
+</tr>
+<tr class="ex-best-fit">
+<td>Weibullův</td>
+<td>178,6</td>
+<td>183,8</td>
+</tr>
+<tr>
+<td>Log-normální</td>
+<td>180,1</td>
+<td>185,3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="ex-small">
+          Hodnoty jsou pouze ilustrační.
+          Nejsou vypočítány z KM křivky
+          zobrazené v našem experimentu
+          ani z parametrů současných modelů.
+        </p>
+<div class="ex-callout" style="margin-top:16px">
+<strong>Jaký model vychází nejlépe?</strong>
+
+          V tomto příkladu má Weibullův model
+          nejnižší AIC i BIC.
+
+          To znamená, že je podle těchto
+          kritérií nejlépe hodnoceným modelem
+          pro pozorovaná data.
+
+          <strong>Neznamená to však automaticky,
+          že poskytuje nejvěrohodnější
+          dlouhodobou extrapolaci.</strong>
+</div>
+</div>
+</div>
+<!-- 03C KOMPLEXNÍ VÝBĚR -->
+<div style="margin-top:25px">
+<span class="ex-fit-label">
+        03C / KOMPLEXNÍ POSOUZENÍ
+      </span>
+<h3>Co vše zohledňujeme při výběru modelu?</h3>
+<p class="ex-intro">
+        Volba modelu pro HTA není založena
+        pouze na jediném statistickém kritériu.
+        Je třeba kombinovat několik hledisek.
+      </p>
+<div class="ex-fit-steps">
+<div class="ex-fit-step">
+<h3>1. Statistické přizpůsobení</h3>
+<p>
+            Jak dobře model odpovídá
+            pozorovaným datům?
+
+            Sledujeme grafické přizpůsobení,
+            hodnoty AIC/BIC a případně
+            další diagnostické ukazatele.
+          </p>
+</div>
+<div class="ex-fit-step">
+<h3>2. Klinická věrohodnost</h3>
+<p>
+            Je předpokládaný dlouhodobý
+            průběh přežití a hazardu
+            realistický vzhledem k onemocnění,
+            léčbě a očekávané prognóze pacientů?
+          </p>
+</div>
+<div class="ex-fit-step">
+<h3>3. Externí validita</h3>
+<p>
+            Odpovídá extrapolace dalším dostupným
+            důkazům, například údajům
+            z registrů, delšího sledování
+            nebo jiných relevantních studií?
+          </p>
+</div>
+</div>
+</div>
+<div class="ex-method-note">
+<strong>Jak postupujeme v našem výukovém experimentu?</strong>
+
+      Naše tři hladké křivky mají předem definované
+      parametry a všechny jsou ukotvené na stejnou
+      hodnotu přežití ve 3. roce.
+
+      Neprovádíme odhad parametrů metodou MLE.
+      Proto pro ně také nemáme skutečné hodnoty AIC/BIC.
+
+      V reálné analýze bychom nejprve
+      odhadli parametry modelů z pacientských
+      pozorování a poté posoudili jejich
+      přizpůsobení i dlouhodobou věrohodnost.
+    </div>
+<details class="ex-details">
+<summary>
+        Proč nestačí vybrat model s nejnižším AIC?
+      </summary>
+<p class="ex-desc">
+        AIC hodnotí relativní statistické
+        přizpůsobení kandidátních modelů
+        na základě dostupných pozorování.
+
+        Klinická studie však může trvat například
+        jen tři roky, zatímco HTA model extrapoluje
+        výsledky na dvacet nebo třicet let.
+      </p>
+<p class="ex-desc">
+        Statisticky nejlépe hodnocený model
+        proto může vytvářet dlouhodobý průběh,
+        který není klinicky věrohodný.
+
+        Rozhodnutí o modelu by mělo být
+        odůvodněné a při významné nejistotě
+        je vhodné prověřit více alternativních
+        extrapolací.
+      </p>
+</details>
+</section>
+<!-- ======================================
+       04 / INTERPRETACE
+       ====================================== -->
+<section class="ex-section" id="ex-interpretace">
+<div class="ex-eyebrow">
+      04 / INTERPRETACE
+    </div>
+<h2>Co z tohoto experimentu vyplývá?</h2>
+<div class="ex-two">
+<div class="ex-panel">
+<h3>Dobré přizpůsobení není jistá prognóza</h3>
+<p class="ex-desc">
+          Model může dobře popisovat pozorovanou
+          Kaplanovu–Meierovu křivku, ale to samo
+          nezaručuje správnost dlouhodobé extrapolace.
+        </p>
+<p class="ex-desc">
+          Za koncem studie už nemáme přímé
+          pozorování a spoléháme na předpoklady
+          zvoleného modelu.
+        </p>
+</div>
+<div class="ex-panel">
+<h3>Význam pro HTA</h3>
+<p class="ex-desc">
+          Různé extrapolace mohou znamenat
+          rozdílný očekávaný čas bez události
+          a následně odlišné výsledky
+          zdravotně-ekonomického hodnocení.
+        </p>
+<p class="ex-desc">
+          Proto je vhodné zkoumat také
+          alternativní klinicky věrohodné
+          scénáře extrapolace.
+        </p>
+</div>
+</div>
+<div class="ex-callout teal" style="margin-top:19px">
+<strong>Klíčové sdělení:</strong>
+
+      Výběr extrapolačního modelu musí zohlednit
+      nejen statistické přizpůsobení
+      pozorovaným datům, ale také klinickou
+      věrohodnost a dostupné externí důkazy.
+
+      Nejnižší AIC nebo BIC není
+      automatickou zárukou nejlepší
+      dlouhodobé projekce.
+
+    </div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Věrohodnost a validace extrapolace</h2><p>Modely v tomto výukovém experimentu jsou <strong>ukotvené ve společné hodnotě na konci studie</strong>, nikoliv skutečně statisticky fitované na individuální pacientská data. Během pozorovaného období se proto od KM různě odchylují.</p><p>AIC a BIC porovnávají relativní kvalitu přizpůsobení a složitost modelu. Rozdíl AIC okolo 1,5 obvykle sám nepředstavuje silný důkaz ve prospěch jediného modelu. Pro rozhodnutí je nezbytná také klinická věrohodnost, externí validace a analýza alternativních modelů.</p><p>Vedle exponenciálního, Weibullova a log-normálního rozdělení se v HTA používá také Gompertzovo, log-logistické či zobecněné gama. Pokročilé možnosti zahrnují splajnové a cure modely.</p></section><div class="ex-next">
+<strong>Pokračování: Extrapolace v HTA</strong>
+<p class="ex-desc">
+        Jaký dopad mají různé modelové
+        předpoklady na dlouhodobé přežití
+        a očekávaný čas bez události?
+      </p>
+<a href="extrapolation-hta.html">
+        Pokračovat na druhou stránku →
+      </a>
+</div>
+</section>
+<div class="ex-footer">
+    Modul 04 · Princip extrapolace · sestavení 1.1
+  </div>
+</main>
+<script src="../js/extrapolation.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

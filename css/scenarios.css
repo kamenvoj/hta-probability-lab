@@ -1,0 +1,608 @@
+
+/* ============================================
+   HTA PROBABILITY LAB
+   MODUL 06 – VÝUKOVÉ SCÉNÁŘE
+   scenarios.css – verze 1.0
+   ============================================ */
+
+   .sc-page,
+   .sc-page * {
+       box-sizing: border-box;
+   }
+   
+   .sc-page {
+       width: min(1060px, calc(100% - 36px));
+       margin: 0 auto;
+       padding: 30px 0 75px;
+       color: #173452;
+   }
+   
+   .sc-page h1 {
+       margin: 12px 0 16px;
+       font-size: clamp(32px, 4.5vw, 48px);
+       line-height: 1.15;
+   }
+   
+   .sc-page h2 {
+       margin: 8px 0 17px;
+       font-size: 25px;
+   }
+   
+   .sc-page h3 {
+       margin: 0;
+       line-height: 1.45;
+   }
+   
+   .sc-page p {
+       line-height: 1.75;
+   }
+   
+   .sc-back {
+       display: inline-block;
+       color: #307A85;
+       text-decoration: none;
+       font-size: 13px;
+       font-weight: 700;
+       margin-bottom: 26px;
+   }
+   
+   .sc-back:hover {
+       text-decoration: underline;
+   }
+   
+   .sc-eyebrow,
+   .sc-section-label {
+       color: #307A85;
+       font-size: 11px;
+       letter-spacing: 1px;
+       font-weight: 750;
+   }
+   
+   .sc-lead {
+       max-width: 880px;
+       font-size: 15px;
+       color: #546575;
+   }
+   
+   .sc-info {
+       margin-top: 22px;
+       padding: 17px 20px;
+       background: #EDF4F4;
+       border-left: 3px solid #307A85;
+       border-radius: 5px;
+       color: #546575;
+       font-size: 13px;
+       line-height: 1.8;
+   }
+   
+   .sc-info strong {
+       color: #173452;
+   }
+   
+   .sc-section {
+       margin-top: 34px;
+   }
+   
+   .sc-section + .sc-section {
+       padding-top: 25px;
+       border-top: 1px solid #DFE7EA;
+   }
+   
+   .sc-hidden {
+       display: none !important;
+   }
+   
+   /* ============================================
+      VÝBĚR REŽIMU
+      ============================================ */
+   
+   .sc-mode-grid {
+       display: grid;
+       grid-template-columns: repeat(2, minmax(0, 1fr));
+       gap: 15px;
+   }
+   
+   .sc-mode {
+       display: flex;
+       flex-direction: column;
+       align-items: flex-start;
+       gap: 10px;
+   
+       min-height: 160px;
+       padding: 22px;
+   
+       border: 1px solid #DDE5E9;
+       border-radius: 8px;
+       background: #fff;
+       color: #173452;
+       text-align: left;
+       font: inherit;
+       cursor: pointer;
+   
+       transition:
+           border-color .15s,
+           background-color .15s;
+   }
+   
+   .sc-mode:hover {
+       border-color: #307A85;
+   }
+   
+   .sc-mode.active {
+       border: 2px solid #307A85;
+       background: #F0F7F7;
+       padding: 21px;
+   }
+   
+   .sc-mode-icon {
+       font-size: 13px;
+       font-weight: 800;
+       color: #307A85;
+       letter-spacing: .8px;
+   }
+   
+   .sc-mode strong {
+       font-size: 17px;
+   }
+   
+   .sc-mode > span:last-child {
+       color: #60717D;
+       font-size: 13px;
+       line-height: 1.65;
+   }
+   
+   .sc-setup {
+       display: flex;
+       align-items: flex-end;
+       justify-content: space-between;
+       flex-wrap: wrap;
+       gap: 22px;
+       margin-top: 20px;
+       padding: 22px;
+       border: 1px solid #DFE7EA;
+       border-radius: 8px;
+       background: white;
+   }
+   
+   .sc-setup label {
+       display: block;
+       margin-bottom: 9px;
+       font-size: 13px;
+       font-weight: 700;
+   }
+   
+   .sc-setup select {
+       min-width: 260px;
+       max-width: 100%;
+       padding: 11px 13px;
+       border: 1px solid #CBD9DE;
+       border-radius: 5px;
+       background: white;
+       color: #173452;
+       font: inherit;
+       font-size: 13px;
+   }
+   
+   .sc-setup-actions {
+       display: flex;
+       flex-direction: column;
+       align-items: flex-end;
+       gap: 9px;
+   }
+   
+   .sc-primary,
+   .sc-secondary {
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       gap: 8px;
+   
+       padding: 11px 17px;
+       border-radius: 5px;
+       font-family: inherit;
+       font-size: 13px;
+       font-weight: 700;
+       cursor: pointer;
+   }
+   
+   .sc-primary {
+       border: 1px solid #307A85;
+       background: #307A85;
+       color: white;
+   }
+   
+   .sc-primary:hover {
+       background: #256773;
+   }
+   
+   .sc-secondary {
+       border: 1px solid #C2D5D8;
+       background: #F0F6F6;
+       color: #307A85;
+   }
+   
+   .sc-secondary:hover {
+       background: #E2EEEE;
+   }
+   
+   .sc-primary:focus-visible,
+   .sc-secondary:focus-visible,
+   .sc-mode:focus-visible,
+   .sc-option:focus-visible {
+       outline: 3px solid #D0A05B;
+       outline-offset: 3px;
+   }
+   
+   .sc-small {
+       color: #788792;
+       font-size: 12px;
+       line-height: 1.6;
+   }
+   
+   /* ============================================
+      OTÁZKY
+      ============================================ */
+   
+   .sc-quiz-top {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       flex-wrap: wrap;
+       gap: 12px;
+   }
+   
+   .sc-progress-top {
+       display: flex;
+       justify-content: space-between;
+       gap: 12px;
+       margin: 16px 0 9px;
+       color: #546575;
+       font-size: 13px;
+       font-weight: 700;
+   }
+   
+   .sc-progress-bar {
+       height: 7px;
+       border-radius: 10px;
+       overflow: hidden;
+       background: #E6EFF1;
+       margin-bottom: 19px;
+   }
+   
+   #scProgressFill {
+       width: 0%;
+       height: 100%;
+       background: #307A85;
+       transition: width .2s;
+   }
+   
+   .sc-question-card {
+       padding: clamp(18px, 3vw, 30px);
+       border: 1px solid #DDE5E9;
+       border-radius: 9px;
+       background: white;
+   }
+   
+   .sc-question-meta {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 9px;
+       margin-bottom: 17px;
+   }
+   
+   .sc-question-meta span {
+       padding: 6px 10px;
+       border-radius: 4px;
+       background: #EDF4F4;
+       color: #307A85;
+       font-size: 11px;
+       font-weight: 700;
+   }
+   
+   .sc-question-meta span:last-child {
+       background: #F4F0FA;
+       color: #7465A3;
+   }
+   
+   #scQuestionTitle {
+       margin-bottom: 14px;
+       font-size: clamp(18px, 2.5vw, 22px);
+   }
+   
+   .sc-context {
+       color: #546575;
+       font-size: 14px;
+       line-height: 1.8;
+       white-space: pre-line;
+   }
+   
+   .sc-context:empty {
+       display: none;
+   }
+   
+   /* ============================================
+      GRAFICKÁ ZADÁNÍ
+      ============================================ */
+   
+   .sc-visual {
+       margin: 22px 0;
+       padding: 16px;
+       border: 1px solid #E0E8EB;
+       border-radius: 7px;
+       background: #FBFCFD;
+   }
+   
+   .sc-visual svg {
+       display: block;
+       width: 100%;
+       max-width: 670px;
+       height: auto;
+       margin: 0 auto;
+   }
+   
+   .sc-visual-caption {
+       margin-top: 8px;
+       color: #70808D;
+       font-size: 12px;
+       text-align: center;
+       line-height: 1.6;
+   }
+   
+   /* ============================================
+      MOŽNOSTI ODPOVĚDÍ
+      ============================================ */
+   
+   .sc-options {
+       display: grid;
+       gap: 11px;
+       margin-top: 24px;
+   }
+   
+   .sc-option {
+       display: flex;
+       align-items: flex-start;
+       gap: 13px;
+   
+       width: 100%;
+       padding: 15px 16px;
+   
+       border: 1px solid #DCE5E8;
+       border-radius: 6px;
+       background: #fff;
+       color: #173452;
+   
+       text-align: left;
+       font: inherit;
+       font-size: 14px;
+       line-height: 1.6;
+       cursor: pointer;
+   }
+   
+   .sc-option:hover:not(:disabled) {
+       border-color: #307A85;
+       background: #F5F9FA;
+   }
+   
+   .sc-option:disabled {
+       cursor: default;
+       opacity: 1;
+   }
+   
+   .sc-option-letter {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       flex: 0 0 29px;
+   
+       height: 29px;
+       border-radius: 5px;
+       background: #F0F4F5;
+       color: #526674;
+       font-size: 12px;
+       font-weight: 800;
+   }
+   
+   .sc-option-content {
+       flex: 1;
+   }
+   
+   .sc-option-state {
+       flex: 0 0 auto;
+       font-size: 12px;
+       font-weight: 800;
+   }
+   
+   .sc-option.correct {
+       background: #F0F8F4;
+       border-color: #458967;
+   }
+   
+   .sc-option.correct .sc-option-letter {
+       background: #DDEEE3;
+       color: #266747;
+   }
+   
+   .sc-option.incorrect {
+       background: #FFF4F1;
+       border-color: #C97666;
+   }
+   
+   .sc-option.incorrect .sc-option-letter {
+       background: #FAE2DC;
+       color: #A74F41;
+   }
+   
+   .sc-option.dimmed {
+       color: #7A8790;
+       background: #FAFBFB;
+   }
+   
+   /* ============================================
+      ZPĚTNÁ VAZBA
+      ============================================ */
+   
+   .sc-feedback {
+       margin-top: 24px;
+       padding: 19px 21px;
+       border-radius: 6px;
+       border-left: 4px solid #307A85;
+       background: #F2F7F8;
+       color: #546575;
+       font-size: 13px;
+   }
+   
+   .sc-feedback.is-correct {
+       border-left-color: #458967;
+       background: #F0F8F4;
+   }
+   
+   .sc-feedback.is-incorrect {
+       border-left-color: #C97666;
+       background: #FFF6F2;
+   }
+   
+   .sc-feedback-heading {
+       color: #173452;
+       font-size: 16px;
+       font-weight: 800;
+   }
+   
+   .sc-feedback p {
+       margin: 9px 0;
+   }
+   
+   .sc-feedback-detail {
+       border-top: 1px solid #DCE6E7;
+       padding-top: 12px;
+       margin-top: 13px;
+       line-height: 1.75;
+   }
+   
+   .sc-related {
+       display: inline-block;
+       margin-top: 14px;
+       font-size: 13px;
+       color: #307A85;
+       font-weight: 700;
+   }
+   
+   .sc-question-footer {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       flex-wrap: wrap;
+       gap: 14px;
+       margin-top: 23px;
+   }
+   
+   /* ============================================
+      VÝSLEDKY
+      ============================================ */
+   
+   .sc-results-panel {
+       padding: 28px;
+       border: 1px solid #DDE5E9;
+       border-radius: 9px;
+       background: white;
+   }
+   
+   .sc-results-number {
+       color: #307A85;
+       font-size: clamp(40px, 7vw, 66px);
+       font-weight: 800;
+       line-height: 1.2;
+       font-variant-numeric: tabular-nums;
+   }
+   
+   .sc-results-text {
+       color: #546575;
+       font-size: 14px;
+   }
+   
+   .sc-results-breakdown {
+       display: grid;
+       gap: 9px;
+       margin-top: 22px;
+   }
+   
+   .sc-result-row {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       gap: 15px;
+       padding: 12px 14px;
+       border: 1px solid #E0E8EA;
+       border-radius: 5px;
+       font-size: 13px;
+   }
+   
+   .sc-result-row span:last-child {
+       font-weight: 750;
+       font-variant-numeric: tabular-nums;
+   }
+   
+   .sc-results-actions {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 12px;
+       margin-top: 25px;
+   }
+   
+   .sc-footer {
+       margin-top: 40px;
+       padding-top: 18px;
+       border-top: 1px solid #DDE5E9;
+       color: #82929B;
+       text-align: right;
+       font-size: 11px;
+   }
+   
+   @media (max-width: 750px) {
+   
+       .sc-mode-grid {
+           grid-template-columns: 1fr;
+       }
+   
+       .sc-setup {
+           align-items: stretch;
+       }
+   
+       .sc-setup-actions {
+           align-items: stretch;
+       }
+   
+   }
+   
+   @media (max-width: 480px) {
+   
+       .sc-page {
+           width: calc(100% - 28px);
+       }
+   
+       .sc-question-card,
+       .sc-results-panel {
+           padding: 17px;
+       }
+   
+       .sc-option {
+           padding: 12px;
+           font-size: 13px;
+       }
+   
+       .sc-question-footer .sc-primary {
+           width: 100%;
+       }
+   
+   }
+   
+/* Nové typy odpovědí v modulu 06 */
+.sc-multi-label,.sc-numeric-label,.sc-match-row,.sc-sort-row {display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dde5e9;border-radius:6px;margin:7px 0;font-size:14px;line-height:1.5;}
+.sc-multi-label input {width:19px;height:19px;accent-color:#307a85;flex-shrink:0;}
+.sc-numeric-label,.sc-match-row{flex-wrap:wrap;justify-content:space-between;}
+.sc-number,.sc-match-row select {min-height:40px;border:1px solid #aebfc7;border-radius:5px;padding:8px 12px;max-width:100%;font:inherit;}
+.sc-sort-row span {flex:1;}
+.sc-sort-button {min-width:40px;min-height:40px;background:#edf4f4;border:1px solid #c0d1d5;border-radius:5px;cursor:pointer;font:inherit;}
+.sc-check-answer {margin-top:15px;min-height:42px;}
+.sc-click-slider {width:100%;margin:13px 0;accent-color:#307a85;}
+.sc-image-option {display:block;text-align:left;width:100%;padding:12px;border:1px solid #dce5e8;border-radius:6px;background:white;color:#173452;cursor:pointer;}
+.sc-image-option:hover {background:#f2f7f8;}

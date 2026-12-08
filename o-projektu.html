@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>O projektu | HTA Probability Lab</title>
+
+    <meta name="description"
+          content="Informace o účelu, metodice a omezeních výukového prostředí HTA Probability Lab.">
+
+    <link rel="stylesheet" href="css/home.css?v=2.2">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/ui-refinements.css?v=2.2">
+    <script src="js/theme-manager.js?v=0.5"></script>
+    <script src="js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="css/theme-switcher.css?v=0.1">
+</head>
+
+<body>
+
+    <!-- HORNÍ NAVIGACE -->
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+            <a href="index.html" class="site-brand">
+
+                <svg class="brand-symbol"
+                     viewBox="0 0 50 38"
+                     aria-hidden="true">
+
+                    <path d="M3 5h11v7h10v8h10v8h12"
+                          fill="none"
+                          stroke="#83D6CD"
+                          stroke-width="2.8"></path>
+
+                    <circle cx="34" cy="28" r="3.2"
+                            fill="#D0A05B"></circle>
+
+                </svg>
+
+                <span>Interaktivní výuková laboratoř</span>
+
+            </a>
+
+            <nav class="main-navigation"
+                 aria-label="Hlavní navigace">
+                <a href="index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+                <a href="o-projektu.html" aria-current="page">
+                    O projektu
+                </a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="about-page container">
+
+        <!-- Návrat -->
+        <a class="back-link" href="index.html">
+            ← Zpět na úvodní stránku
+        </a>
+
+        <!-- Úvod stránky -->
+        <header class="about-intro">
+
+            <h1>O projektu</h1>
+
+            <p class="lead">
+                HTA Probability Lab je interaktivní výukové
+                prostředí zaměřené na pochopení matematických
+                a statistických principů využívaných při
+                hodnocení zdravotnických technologií
+                a zdravotně-ekonomickém modelování.
+            </p>
+
+        </header>
+
+        <!-- Účel aplikace -->
+        <section class="about-section" id="ucel">
+
+            <h2>Účel aplikace</h2>
+
+            <p>
+                Aplikace je určena především studentům
+                Fakulty biomedicínského inženýrství ČVUT.
+                Jejím cílem je podpořit pochopení
+                pravděpodobností, relativních účinků,
+                hazardu, analýzy přežití a jejich využití
+                ve zdravotně-ekonomických modelech.
+            </p>
+
+            <p>
+                Jednotlivé moduly propojují matematické
+                vztahy s interaktivními vizualizacemi
+                a modelovými příklady. Studenti mohou
+                měnit vstupní parametry, sledovat změny
+                výstupů a porovnávat různé předpoklady.
+            </p>
+
+            <p>
+                Aplikace se soustředí především na klinické
+                pravděpodobnosti, relativní účinky léčby
+                a čas do události. Jejím cílem není
+                komplexní výuka konstrukce
+                zdravotně-ekonomických modelů ani všech
+                jejich vstupních parametrů, například
+                nákladů a užitků zdravotních stavů.
+            </p>
+
+            <p>
+                Aplikace je koncipována především jako
+                nástroj pro výuku a samostatné experimentování.
+                Získané principy mohou studenti následně
+                využívat při práci v R, tabulkových procesorech
+                nebo specializovaném modelovacím softwaru.
+            </p>
+
+        </section>
+
+        <!-- Obsah -->
+        <section class="about-section" id="obsah">
+
+            <h2>Výukový obsah</h2>
+
+            <p>
+                HTA Probability Lab je rozdělen
+                do tematických modulů:
+            </p>
+
+            <div class="about-module-list">
+
+                <div>
+                    <span>01</span>
+                    <strong>Pravděpodobnosti</strong>
+                    <p>
+                        Převod pravděpodobností mezi časovými
+                        intervaly, hazard a modelové cykly.
+                    </p>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <strong>RR, OR a HR</strong>
+                    <p>
+                        Riziko, šance a hazard;
+                        relativní a absolutní účinek.
+                    </p>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <strong>Analýza přežití</strong>
+                    <p>
+                        Kaplanovy–Meierovy křivky, cenzorování,
+                        hazard a funkce přežití.
+                    </p>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <strong>Extrapolace přežití</strong>
+                    <p>
+                        Parametrická rozdělení, dlouhodobé odhady
+                        a jejich vliv na výsledky HTA.
+                    </p>
+                </div>
+
+                <div>
+                    <span>05</span>
+                    <strong>
+                        Markovovy modely a DES
+                    </strong>
+                    <p>
+                        Využití klinických pravděpodobností
+                        a času do události v Markovových modelech
+                        a DES; porovnání obou přístupů.
+                    </p>
+                </div>
+
+                <div>
+                    <span>06</span>
+                    <strong>Výukové scénáře</strong>
+                    <p>
+                        Úlohy k procvičení napříč všemi moduly.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Metodika -->
+        <section class="about-section" id="metodika">
+
+            <h2>Metodika a zdroje</h2>
+
+            <p>
+                Výpočty vycházejí z matematických
+                a statistických vztahů používaných
+                v analýze přežití a zdravotně-ekonomickém
+                modelování.
+            </p>
+
+            <p>
+                U jednotlivých nástrojů budou uváděny
+                použité vzorce, význam parametrů,
+                důležité předpoklady a omezení.
+                Tam, kde je to relevantní, budou
+                doplněny také odkazy na odbornou
+                literaturu a metodické dokumenty.
+            </p>
+
+            <p>
+                Správnost výpočtů bude v průběhu vývoje
+                kontrolována nezávislými referenčními
+                výpočty v prostředí R.
+            </p>
+
+            <p class="muted-note">
+                Konkrétní bibliografické zdroje budou
+                doplňovány při dokončování jednotlivých
+                výukových modulů.
+            </p>
+
+        </section>
+
+        <!-- Využití AI při vývoji -->
+        <section class="about-section" id="vyuziti-ai">
+
+            <h2>Využití umělé inteligence při vývoji</h2>
+
+            <p>
+                Aplikace HTA Probability Lab byla vyvíjena
+                s podporou nástrojů generativní umělé inteligence,
+                konkrétně <strong>ChatGPT (OpenAI)</strong>
+                a <strong>Claude (Anthropic)</strong>. Tyto nástroje
+                byly využívány při návrhu a implementaci
+                interaktivních funkcí, tvorbě a úpravách
+                programového kódu, přípravě výukových textů
+                a příkladů i při hledání možností, jak odborné
+                principy názorně vysvětlit.
+            </p>
+
+            <p>
+                Odborná koncepce aplikace, metodická rozhodnutí,
+                výběr výukových témat a kontrola výpočtů probíhaly
+                pod lidským vedením. Výstupy vytvořené s podporou
+                AI byly průběžně revidovány a testovány.
+            </p>
+
+            <p>
+                <strong>Umělá inteligence zde sloužila jako
+                podpůrný nástroj při vývoji, nikoliv jako náhrada
+                odborného posouzení nebo nezávislý zdroj
+                ověřených informací.</strong>
+            </p>
+
+        </section>
+
+        <!-- Omezení -->
+        <section class="about-section" id="upozorneni">
+
+            <h2>Upozornění a omezení</h2>
+
+            <p>
+                HTA Probability Lab slouží především
+                ke vzdělávacím účelům. Nenahrazuje odbornou
+                literaturu, metodické pokyny ani ověření
+                správnosti vlastních výpočtů a modelů.
+            </p>
+
+            <p>
+                Některé příklady vycházejí ze zjednodušujících
+                předpokladů, například z konstantní intenzity
+                rizika v čase. Platnost těchto předpokladů
+                je nutné vždy posuzovat vzhledem
+                ke konkrétnímu problému a dostupným datům.
+            </p>
+
+            <p>
+                Interaktivní výstupy mají především
+                ilustrovat principy a jejich důsledky.
+                Neměly by být bez dalšího ověření
+                přebírány jako vstupy do odborných analýz.
+            </p>
+
+        </section>
+
+        <!-- Instituce -->
+        <section class="about-section" id="instituce">
+
+            <h2>Institucionální zázemí</h2>
+
+            <p>
+                Aplikace je připravována jako výukový nástroj
+                pro oblast hodnocení zdravotnických technologií
+                a zdravotně-ekonomického modelování
+                na Fakultě biomedicínského inženýrství
+                ČVUT v Praze.
+            </p>
+
+            <p>
+                Další informace o fakultě:
+                <a href="https://www.fbmi.cvut.cz/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    www.fbmi.cvut.cz
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FAKULTNÍ ZÁPATÍ -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="faculty-mark" aria-hidden="true">
+                    ČVUT
+                </div>
+
+                <div class="faculty-information">
+
+                    <h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+
+                    <p>České vysoké učení technické v Praze</p>
+
+                    <p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>HTA Probability Lab · FBMI ČVUT</span>
+
+                <nav aria-label="Odkazy v zápatí">
+                    <a href="index.html">Úvodní stránka</a>
+                    <a href="#metodika">Metodika a zdroje</a>
+                    <a href="#vyuziti-ai">Využití AI</a>
+                    <a href="#upozorneni">Upozornění</a>
+                </nav>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

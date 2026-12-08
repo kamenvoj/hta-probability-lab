@@ -1,0 +1,26 @@
+/* HTA Probability Lab v2.3 – cílené doladění rozložení, bez redesignu */
+@media (min-width: 840px) {
+  .rr-formulas-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr));gap:14px; }
+  .rr-formula-cell {min-width:0;border:1px solid #e1e9ec;border-radius:6px;padding:15px;background:#fff;}
+  .rr-formula-cell h3 {font-size:15px;margin-bottom:9px;}
+  .rr-formula-cell .rr-equation {font-size:18px;padding:12px;}
+  .rr-formula-cell p {font-size:12px;line-height:1.6;margin:8px 0;}
+  .rr-formula-cell .rr-example {font-size:12px;margin-top:8px;}
+  .des-input-fields-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;}
+  #kohorta > .md-grid {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
+}
+@media (max-width:839px) {
+  .rr-formulas-grid {display:grid;grid-template-columns:1fr;gap:18px;}
+  .rr-formula-cell {padding:0 0 17px;border-bottom:1px solid #e1e9ec;min-width:0;}
+}
+.md-inline-table {margin-top:19px;padding:14px 0 0;border:0;border-top:1px solid #dce6e9;border-radius:0;}
+.md-inline-table .md-table-wrap {overflow-x:auto;}
+.md-inline-table .md-table {font-size:11px;}
+.md-inline-table .md-table th,.md-inline-table .md-table td {padding:8px 5px;}
+#hta-km-at-risk {margin-top:12px;max-width:100%;overflow-x:auto;}
+.sv-panel #hta-km-at-risk table {width:100%;}
+.ex-quick-example {margin-top:18px;}
+@media (min-width:840px){.md-input-grid > .md-panel:first-child .md-field:has(#mdHorizon){margin-top:2px;}}
+@media (max-width:600px){.des-input-fields-grid{display:block;} .md-inline-table{padding:10px 0 0;}}
+
+@media(min-width:840px){.md-cycle-horizon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:center}.md-cycle-horizon-grid .md-choice{margin:0;display:grid;gap:5px}.md-cycle-horizon-grid .md-field{margin:0}.md-cycle-horizon-grid #mdCycle{width:100%;min-height:39px}}

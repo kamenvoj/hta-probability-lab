@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+        Pravděpodobnosti v Markovově modelu | HTA Probability Lab
+    </title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/modeling.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/layout-v2-3.css?v=2.3" rel="stylesheet"/><link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="md-page">
+<a class="md-back" href="../index.html">
+        ← Zpět na přehled modulů
+    </a>
+<p class="md-eyebrow" style="margin-top:25px">
+        MODUL 05 · MARKOVOVY MODELY A DES
+    </p>
+<h1>Pravděpodobnosti v Markovově modelu</h1>
+<p class="md-lead">
+        Jak se klinické riziko, hazard a relativní účinek léčby
+        promítnou do přechodových pravděpodobností
+        a následného vývoje kohorty pacientů?
+    </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#vstupy">Vstupy</a><a href="#stavy">Stavy</a><a href="#kohorta">Krokování</a><a href="#vysledky">Výsledky</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<div class="md-note">
+<strong>Co je cílem modulu?</strong>
+        Nejde o podrobný kurz konstrukce zdravotně-ekonomických
+        modelů. Na jednoduchém příkladu ukazujeme,
+        jak se pravděpodobnosti, relativní účinky, hazard
+        a přežití promítají do vstupů a výsledků modelu.
+        Náklady, utility ani QALY zde nepočítáme.
+    </div>
+<!-- NAVIGACE MODULU 05 -->
+<nav aria-label="Části modulu 05" class="md-tabs hta-submodule-navigation">
+<a aria-current="page" class="md-tab active" href="markov.html">
+            1 · Pravděpodobnosti v Markovově modelu
+        </a>
+<a class="md-tab" href="des.html">
+            2 · Čas do události v DES
+        </a>
+<a class="md-tab" href="modeling-comparison.html">
+            3 · Stejná data, různé přístupy
+        </a>
+
+</nav>
+<!-- ======================================
+         01 / OD KLINICKÝCH DAT K PŘECHODŮM
+         ====================================== -->
+<section class="md-section" id="vstupy">
+<div class="md-eyebrow">
+            01 / OD KLINICKÝCH DAT K PŘECHODŮM
+        </div>
+<h2>Jak se klinická data stanou vstupem modelu?</h2>
+<p class="md-intro">
+            Zadáváme syntetická roční rizika jednotlivých
+            událostí, která by platila, pokud by daná příčina
+            působila samostatně. Model je převádí na intenzity
+            přechodu (hazardy). Ve stabilním stavu pak mezi
+            sebou soutěží progrese a úmrtí; jejich
+            pravděpodobnosti nelze jednoduše sečíst.
+        </p>
+<div class="md-grid md-input-grid">
+<!-- VSTUPNÍ PARAMETRY -->
+<div class="md-panel">
+<h3>Vstupní klinické údaje</h3>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mdProgress">
+                            Roční riziko progrese (samostatně)
+                        </label>
+<output id="mdProgressOut">20 %</output>
+</div>
+<input id="mdProgress" max="60" min="1" step="1" type="range" value="20"/>
+</div>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mdDeathStable">
+                            Roční riziko úmrtí ve stabilním stavu
+                            (samostatně)
+                        </label>
+<output id="mdDeathStableOut">5 %</output>
+</div>
+<input id="mdDeathStable" max="40" min="1" step="1" type="range" value="5"/>
+</div>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mdDeathProgress">
+                            Roční riziko úmrtí po progresi
+                        </label>
+<output id="mdDeathProgressOut">12 %</output>
+</div>
+<input id="mdDeathProgress" max="60" min="1" step="1" type="range" value="12"/>
+</div>
+<div class="md-field">
+<div class="md-field-head">
+<label for="mdHR">
+                            HR progrese při léčbě
+                        </label>
+<output id="mdHROut">0,70</output>
+</div>
+<input id="mdHR" max="1.50" min="0.30" step="0.05" type="range" value="0.70"/>
+</div>
+<label class="md-check">
+<input id="mdTreated" type="checkbox"/>
+
+                    Použít léčbu (HR na hazard progrese)
+
+                </label>
+<div class="md-cycle-horizon-grid"><div class="md-choice" style="margin-top:20px">
+<label for="mdCycle" style="font-size:13px;font-weight:700">
+                        Délka cyklu:
+                    </label>
+<select id="mdCycle">
+<option value="1">
+                            1 rok
+                        </option>
+<option selected="" value="12">
+                            1 měsíc
+                        </option>
+<option value="4">
+                            3 měsíce
+                        </option>
+</select>
+</div><div class="md-field">
+<div class="md-field-head">
+<label for="mdHorizon">
+                            Horizont modelu
+                        </label>
+<output id="mdHorizonOut">
+                            10 let
+                        </output>
+</div>
+<input id="mdHorizon" max="30" min="1" step="1" type="range" value="10"/>
+</div></div>
+<p class="md-muted">
+                    Velikost výchozí kohorty: 1 000 pacientů.
+                    Všichni na začátku ve stabilním stavu.
+                </p>
+<div class="md-actions">
+<button class="md-btn alt" id="mdReset" type="button">
+                        Obnovit výchozí údaje
+                    </button>
+</div>
+</div>
+<!-- PŘEVODY -->
+<div class="md-panel">
+<h3>
+                    Převod rizika na hazard a pravděpodobnost
+                </h3>
+<div class="md-values">
+<div class="md-value">
+<span>
+                            Hazard progrese (rok⁻¹)
+                        </span>
+<output id="mdRateProgress">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Hazard úmrtí ve stabilním stavu
+                            (rok⁻¹)
+                        </span>
+<output id="mdRateDeath">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Pravděpodobnost progrese
+                            během cyklu*
+                        </span>
+<output id="mdPProgress">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>
+                            Pravděpodobnost úmrtí během cyklu
+                            ze stabilního stavu*
+                        </span>
+<output id="mdPDeath">
+                            —
+                        </output>
+</div>
+</div>
+<div class="md-note warn" style="margin-top:18px">
+<strong>
+                        * Co přesně znamenají cyklické
+                        pravděpodobnosti?
+                    </strong>
+
+                    Jde o pravděpodobnost, že pacient
+                    zahajující cyklus ve stabilním stavu
+                    bude na konci cyklu v progresi
+                    nebo zemřelý.
+
+                    Přechod stabilní → úmrtí zahrnuje
+                    i možnost progrese a následného úmrtí
+                    v témže cyklu.
+
+                    Nejde proto vždy jen
+                    o pravděpodobnost první události.
+
+                </div>
+<details class="md-sectiondetails">
+<summary>
+                        Jak souvisí roční riziko a hazard?
+                    </summary>
+<p class="md-micro">
+                        Při konstantním hazardu platí
+                        λ = −ln(1 − p<sub>1 rok</sub>).
+                    </p>
+<p class="md-micro">
+                        Pravděpodobnost jedné izolované
+                        události během délky Δt je
+                        p(Δt) = 1 − exp(−λΔt).
+                    </p>
+<p class="md-micro">
+                        Při více konkurenčních událostech
+                        musíme zohlednit jejich společné
+                        působení, nikoliv použít tyto
+                        izolované pravděpodobnosti
+                        bez další úpravy.
+                    </p>
+</details>
+</div>
+</div>
+</section>
+<!-- ======================================
+         02 / ZDRAVOTNÍ STAVY
+         ====================================== -->
+<section class="md-section" id="stavy">
+<div class="md-eyebrow">
+            02 / ZDRAVOTNÍ STAVY
+        </div>
+<h2>Jak se pacienti pohybují mezi stavy?</h2>
+<p class="md-intro">
+            Základní model má tři stavy.
+            Pacient se může ze stabilního stavu
+            dostat do progrese nebo zemřít.
+            Z progrese může zemřít, ale nevrací
+            se do stabilního stavu.
+            Úmrtí je absorbující stav.
+        </p>
+<div class="md-grid">
+<!-- DIAGRAM -->
+<div class="md-panel">
+<h3>Stavový diagram</h3>
+<svg aria-label="Diagram přechodů stabilní onemocnění, progrese, úmrtí" class="md-state-diagram" role="img" viewbox="0 0 440 245">
+<defs>
+<marker id="md-arrow" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#72869A" stroke-width="1.5">
+</path>
+</marker>
+</defs>
+<!-- Stabilní stav -->
+<rect fill="#E7F2F2" height="65" rx="7" stroke="#307A85" stroke-width="1.7" width="166" x="10" y="32">
+</rect>
+<text class="md-state-label" text-anchor="middle" x="93" y="58">
+                        Stabilní
+                    </text>
+<text class="md-state-small" text-anchor="middle" x="93" y="76">
+                        onemocnění
+                    </text>
+<!-- Progrese -->
+<rect fill="#FAF1DE" height="65" rx="7" stroke="#D0A05B" stroke-width="1.7" width="167" x="262" y="32">
+</rect>
+<text class="md-state-label" text-anchor="middle" x="345" y="71">
+                        Progrese
+                    </text>
+<!-- Úmrtí -->
+<rect fill="#EEF0F4" height="54" rx="7" stroke="#8A95A3" stroke-width="1.7" width="128" x="159" y="177">
+</rect>
+<text class="md-state-label" text-anchor="middle" x="223" y="209">
+                        Úmrtí
+                    </text>
+<!-- Stabilní -> Progrese -->
+<path d="M176 63H258" fill="none" marker-end="url(#md-arrow)" stroke="#72869A" stroke-width="1.7">
+</path>
+<text class="md-state-small" id="mdArrowProgress" text-anchor="middle" x="220" y="54">
+                        —
+                    </text>
+<!-- Stabilní -> Úmrtí -->
+<path d="M93 97Q92 147 191 176" fill="none" marker-end="url(#md-arrow)" stroke="#72869A" stroke-width="1.7">
+</path>
+<text class="md-state-small" id="mdArrowDeathStable" x="98" y="149">
+                        —
+                    </text>
+<!-- Progrese -> Úmrtí -->
+<path d="M345 97Q351 151 257 176" fill="none" marker-end="url(#md-arrow)" stroke="#72869A" stroke-width="1.7">
+</path>
+<text class="md-state-small" id="mdArrowDeathProgress" x="331" y="149">
+                        —
+                    </text>
+<!-- Setrvání ve stavech -->
+<path d="M48 32C13 -5 155 -5 122 32" fill="none" marker-end="url(#md-arrow)" stroke="#307A85" stroke-width="1.5">
+</path>
+<path d="M302 32C271 -5 410 -5 376 32" fill="none" marker-end="url(#md-arrow)" stroke="#D0A05B" stroke-width="1.5">
+</path>
+</svg>
+<p class="md-muted">
+                    Popisky u šipek ukazují koncové
+                    pravděpodobnosti v rámci jednoho cyklu.
+
+                    Přímý popisek stabilní → úmrtí
+                    v diagramu označuje souhrnný stavový
+                    přechod během cyklu, nikoliv výhradně
+                    přímé úmrtí bez předchozí progrese.
+                </p>
+</div>
+<!-- MATICE -->
+<div class="md-panel">
+<h3>
+                    Přechodová matice pro jeden cyklus
+                </h3>
+<p class="md-micro">
+                    Řádky označují počáteční stav,
+                    sloupce stav na konci cyklu.
+                    Každý řádek musí dát dohromady 100 %.
+                </p>
+<div aria-label="Přechodová matice" class="md-matrix" id="mdMatrix">
+</div>
+<div class="md-note" id="mdMatrixNote" style="margin-top:18px">
+                    —
+                </div>
+<p class="md-muted">
+                    Výpočet odpovídá spojitému
+                    tří-stavovému procesu s konstantními
+                    intenzitami.
+
+                    Obsahuje i možné dva přechody
+                    během jednoho cyklu.
+
+                    Výsledky proto zůstávají konzistentní
+                    při změně délky cyklu.
+                </p>
+</div>
+</div>
+</section>
+<!-- ======================================
+         03 / SIMULACE KOHORTY
+         ====================================== -->
+<section class="md-section" id="kohorta">
+<div class="md-eyebrow">
+            03 / SIMULACE KOHORTY
+        </div>
+<h2>Co se stane po každém cyklu?</h2>
+<p class="md-intro">
+            Kohortový výpočet je deterministický:
+            počítáme očekávané počty pacientů ve stavech.
+
+            Desetinné hodnoty jsou správně,
+            protože nesimulujeme jednotlivé osoby
+            náhodným výběrem.
+        </p>
+<div class="md-grid">
+<!-- KROKOVÁNÍ -->
+<div class="md-panel">
+<h3>Krokování vývoje kohorty</h3>
+<div class="md-actions">
+<button class="md-btn alt" id="mdPrev" type="button">
+                        ← Předchozí cyklus
+                    </button>
+<button class="md-btn" id="mdNext" type="button">
+                        Další cyklus →
+                    </button>
+<button class="md-btn alt" id="mdEnd" type="button">
+                        Konec horizontu
+                    </button>
+</div>
+<div class="md-value">
+<span>Právě zobrazený cyklus</span>
+<output id="mdCycleNow">
+                        0
+                    </output>
+</div>
+<p aria-live="polite" class="md-micro" id="mdCycleDescription">
+</p>
+<div class="md-values">
+<div class="md-value">
+<span>Stabilní</span>
+<output id="mdCurrentStable">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>Progrese</span>
+<output id="mdCurrentProgress">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>Úmrtí</span>
+<output id="mdCurrentDeath">
+                            —
+                        </output>
+</div>
+<div class="md-value">
+<span>Celkem</span>
+<output id="mdCurrentTotal">
+                            —
+                        </output>
+</div>
+</div>
+<div class="md-note warn" style="margin-top:18px">
+<strong>Interpretace:</strong>
+
+                    Obsazenost stavu „progrese“
+                    není totéž jako kumulativní počet
+                    pacientů, kteří někdy progredovali.
+
+                    Část pacientů mohla po progresi zemřít.
+
+                </div>
+</div>
+<!-- GRAF -->
+<div class="md-panel">
+<h3>
+                    Vývoj zastoupení zdravotních stavů
+                </h3>
+<div class="md-chart">
+<canvas aria-label="Skládaný plošný graf zastoupení zdravotních stavů v čase" id="mdCohortChart" role="img">
+</canvas>
+</div>
+<p class="md-muted">
+                    Každý svislý řez grafu představuje
+                    100 % výchozí kohorty.
+
+                    Bod v grafu lze použít
+                    k výběru příslušného cyklu.
+                </p>
+<div class="md-panel md-inline-table">
+<h3>
+                Vybrané cykly – přehled kohorty
+            </h3>
+<div class="md-table-wrap">
+<table class="md-table">
+<thead>
+<tr>
+<th>Čas</th>
+<th>Cyklus</th>
+<th>Stabilní</th>
+<th>Progrese</th>
+<th>Úmrtí</th>
+</tr>
+</thead>
+<tbody id="mdCohortRows">
+</tbody>
+</table>
+</div>
+</div></div>
+</div>
+<!-- TABULKA -->
+</section>
+<!-- ======================================
+         04 / VÝSLEDKY MODELU
+         ====================================== -->
+<section class="md-section" id="vysledky">
+<div class="md-eyebrow">
+            04 / VÝSLEDKY MODELU
+        </div>
+<h2>
+            Jak změna vstupů ovlivňuje výsledky?
+        </h2>
+<p class="md-intro">
+            Přežití získáme jako součet pacientů
+            ve stabilním stavu a progresi.
+
+            Čas strávený v jednotlivých stavech
+            získáme z plochy pod příslušnými
+            křivkami obsazenosti.
+
+            Jsou to očekávané pacientoroky,
+            nikoliv QALY.
+        </p>
+<div class="md-values">
+<div class="md-value">
+<span>
+                    Přežití na konci horizontu
+                </span>
+<output id="mdOutSurvival">
+                    —
+                </output>
+</div>
+<div class="md-value">
+<span>
+                    Stabilní stav – pacientoroky
+                </span>
+<output id="mdOutStableYears">
+                    —
+                </output>
+</div>
+<div class="md-value">
+<span>
+                    Progrese – pacientoroky
+                </span>
+<output id="mdOutProgressYears">
+                    —
+                </output>
+</div>
+<div class="md-value">
+<span>
+                    Průměrný čas naživu na pacienta
+                </span>
+<output id="mdOutAliveYears">
+                    —
+                </output>
+</div>
+</div>
+<div class="md-note" id="mdOutcomeText" style="margin-top:18px">
+            —
+        </div>
+<details class="md-sectiondetails">
+<summary>
+                Proč může měsíční cyklus a roční cyklus
+                dát téměř stejné výsledky?
+            </summary>
+<p class="md-micro">
+                Používáme stejný spojitý proces
+                konstantních intenzit a z něj odvozujeme
+                přesnou přechodovou matici pro každý cyklus.
+
+                Pro integrované časy ve stavech využíváme
+                numerickou aproximaci integrálu.
+            </p>
+<p class="md-micro">
+                V reálných modelech může volba cyklu
+                ovlivnit výsledky, zejména pokud
+                se používají zjednodušené přechody,
+                proměnlivé intenzity nebo jiné postupy
+                pro korekci cyklu.
+            </p>
+</details>
+</section>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Zjednodušená matice a half-cycle correction</h2><p>V Excelu se často používá samostatný převod pravděpodobnosti progrese a úmrtí. Taková naivní matice ale nemusí správně reprezentovat konkurenční události ani přechod progrese → úmrtí uvnitř jednoho cyklu. Následující porovnání používá stejné klinické hazardy jako interaktivní model.</p><div class="hta-calc" data-calc="markov"><label>Délka cyklu <select id="hta-m-cycle"><option value="1">1 rok</option><option value="4">3 měsíce</option><option selected="" value="12">1 měsíc</option></select></label><output aria-live="polite" class="hta-result" id="hta-m-output"></output></div><p><strong>Half-cycle correction:</strong> pokud se čas ve stavech odhaduje součtem koncových obsazeností, vzniká diskretizační chyba. Lichoběžníkové pravidlo (poloviční váhy na prvním a posledním bodě) je přibližuje lépe. Náš hlavní model používá integraci během cyklu a tuto korekci proto nepotřebuje.</p></section>
+<div class="md-foot">
+        Modul 05 · Markovův kohortový model · sestavení 1.1 ·
+        syntetická data
+    </div>
+</main>
+<script src="../js/modeling-core.js?v=2.2"></script>
+<script src="../js/markov.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

@@ -1,0 +1,962 @@
+
+/* ==========================================
+   HTA PROBABILITY LAB
+   MODUL 02 – RR, OR A HR
+   SESTAVENÍ 1.8
+
+   Společný vzhled rozcestníku a podmodulu RR.
+   Sjednoceno s modulem Pravděpodobnosti.
+   ========================================== */
+
+
+/* ==========================================
+   1. ROZCESTNÍK RR / OR / HR
+   ========================================== */
+
+   .relative-effects-page {
+    padding-top: 28px;
+    padding-bottom: 60px;
+}
+
+.relative-effects-intro {
+    padding-bottom: 28px;
+}
+
+.relative-effects-intro .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+
+    color: var(--teal, #307A85);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.relative-effects-intro .back-link:hover {
+    text-decoration: underline;
+}
+
+.module-kicker,
+.section-eyebrow {
+    color: var(--teal, #307A85);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.module-kicker {
+    margin-bottom: 10px;
+}
+
+.relative-effects-intro h1 {
+    margin: 0 0 19px;
+
+    color: var(--navy, #173452);
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.module-lead {
+    max-width: 930px;
+    margin: 0 0 14px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.module-description {
+    max-width: 930px;
+    margin: 0;
+
+    color: var(--text-secondary, #546575);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.relative-effects-modules {
+    padding-top: 23px;
+    border-top: 1px solid var(--border, #DDE5E9);
+}
+
+.relative-effects-modules .section-heading {
+    margin-bottom: 23px;
+}
+
+.relative-effects-modules .section-heading h2 {
+    font-size: 29px;
+}
+
+.effects-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.effects-card {
+    min-height: 210px;
+    padding: 25px 27px 18px;
+}
+
+.effects-card .card-top {
+    margin-bottom: 17px;
+}
+
+.effects-card .module-icon {
+    width: 43px;
+    height: 43px;
+}
+
+.effects-card-content {
+    flex: 1;
+}
+
+.effects-card h3 {
+    margin: 0 0 9px;
+    font-size: 20px;
+}
+
+.effects-card p {
+    max-width: 440px;
+
+    color: var(--text-muted, #70808D);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.effects-card .card-arrow {
+    padding-top: 10px;
+}
+
+
+/* ==========================================
+   2. RR – ÚVOD
+   ========================================== */
+
+.rr-page {
+    padding-top: 28px;
+    padding-bottom: 55px;
+}
+
+.rr-intro {
+    padding-bottom: 20px;
+}
+
+.rr-back {
+    display: inline-block;
+    margin-bottom: 24px;
+
+    color: var(--teal, #307A85);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.rr-back:hover {
+    text-decoration: underline;
+}
+
+.rr-kicker,
+.rr-eyebrow {
+    color: var(--teal, #307A85);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.rr-intro h1 {
+    margin: 8px 0 14px;
+
+    color: var(--navy, #173452);
+    font-size: clamp(36px, 5vw, 53px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.rr-lead {
+    max-width: 930px;
+    margin: 0 0 13px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.rr-note {
+    max-width: 930px;
+    margin: 0;
+
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rr-lead strong,
+.rr-note strong {
+    color: var(--navy, #173452);
+}
+
+
+/* ==========================================
+   3. VNITŘNÍ NAVIGACE
+   ========================================== */
+
+.rr-local-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+
+    padding: 13px 0;
+    margin-bottom: 24px;
+
+    border-top: 1px solid var(--border, #DDE5E9);
+    border-bottom: 1px solid var(--border, #DDE5E9);
+}
+
+.rr-local-nav a {
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rr-local-nav a:hover {
+    color: var(--teal, #307A85);
+}
+
+.rr-local-nav a:focus-visible {
+    outline: 2px solid var(--amber, #D0A05B);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   4. HLAVNÍ SEKCE
+   ========================================== */
+
+.rr-section {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid var(--border, #DDE5E9);
+    scroll-margin-top: 20px;
+}
+
+.rr-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 11px;
+}
+
+.rr-section-head h2 {
+    margin: 6px 0 0;
+
+    color: var(--navy, #173452);
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.rr-section-description {
+    max-width: 850px;
+    margin: 0 0 18px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   5. BÍLÉ PANELY
+   ========================================== */
+
+.rr-panel {
+    min-width: 0;
+    padding: 27px;
+
+    background: var(--white, #FFFFFF);
+    border: 1px solid var(--border, #DDE5E9);
+    border-radius: 9px;
+}
+
+.rr-panel h3 {
+    margin: 0 0 22px;
+
+    color: var(--navy, #173452);
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+
+/* ==========================================
+   6. EXPERIMENT – DVA SLOUPCE
+   ========================================== */
+
+.rr-experiment-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.25fr);
+
+    gap: 20px;
+    align-items: stretch;
+}
+
+
+/* ==========================================
+   7. VSTUPNÍ PARAMETRY
+   ========================================== */
+
+.rr-field {
+    margin-bottom: 25px;
+}
+
+.rr-field label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--navy, #173452);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rr-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.rr-label-row output {
+    color: var(--teal, #307A85);
+    font-size: 19px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.rr-field input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+
+    accent-color: var(--teal, #307A85);
+    cursor: pointer;
+}
+
+.rr-range {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--text-muted, #70808D);
+    font-size: 12px;
+}
+
+.rr-small {
+    margin: 10px 0 0;
+
+    color: var(--text-muted, #70808D);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.rr-field select {
+    width: 100%;
+    padding: 11px 13px;
+
+    background: #FFFFFF;
+    color: var(--navy, #173452);
+
+    border: 1px solid #CAD6DB;
+    border-radius: 5px;
+
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.rr-reset {
+    width: 100%;
+    padding: 11px 14px;
+
+    background: #EDF4F4;
+    color: var(--teal, #307A85);
+
+    border: 1px solid #C5DADB;
+    border-radius: 5px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rr-reset:hover {
+    background: #E1EEEE;
+}
+
+.rr-field input:focus-visible,
+.rr-field select:focus-visible,
+.rr-reset:focus-visible {
+    outline: 2px solid var(--amber, #D0A05B);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   8. HLAVNÍ VÝSLEDEK
+   ========================================== */
+
+.rr-primary {
+    padding: 22px;
+    margin-bottom: 17px;
+
+    background: #F2F7F7;
+    border-left: 4px solid var(--teal, #307A85);
+    border-radius: 3px;
+}
+
+.rr-primary > output {
+    display: block;
+    margin: 8px 0;
+
+    color: var(--teal, #307A85);
+    font-size: clamp(35px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.rr-primary > p {
+    margin: 0;
+
+    color: var(--text-muted, #70808D);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   9. OSTATNÍ VÝSLEDKY
+   ========================================== */
+
+.rr-result-row {
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--border, #DDE5E9);
+}
+
+.rr-title-with-help {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.rr-title-with-help > span {
+    flex: 1;
+}
+
+.rr-result-row > output {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--navy, #173452);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.rr-live {
+    margin-top: 19px;
+    padding: 17px 19px;
+
+    background: #EDF3F4;
+    border-radius: 5px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rr-live strong {
+    color: var(--navy, #173452);
+}
+
+
+/* ==========================================
+   10. NÁPOVĚDY – POUZE KLIKNUTÍ
+   ========================================== */
+
+/*
+   Všechny nápovědy používají třídu .rr-help.
+
+   Jejich zobrazení řídí atribut open
+   na HTML prvku <details>.
+
+   Neexistuje žádné automatické zobrazení
+   při najetí myší.
+
+   Platí to pro:
+   - běžné otazníky
+   - žárovku "Co vyzkoušet?"
+*/
+
+.rr-help {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.rr-help > summary {
+    list-style: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    padding: 0;
+
+    cursor: pointer;
+    user-select: none;
+
+    border: 1px solid #CEE0E2;
+    border-radius: 50%;
+
+    background: #E5EFF0;
+    color: var(--teal, #307A85);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rr-help > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rr-help > summary::marker {
+    content: "";
+}
+
+.rr-help > summary:hover {
+    background: #D6E8E9;
+}
+
+.rr-help > summary:focus-visible {
+    outline: 2px solid var(--amber, #D0A05B);
+    outline-offset: 3px;
+}
+
+
+/* Samotný obsah nápovědy */
+
+.rr-help-content {
+    position: absolute;
+    z-index: 100;
+
+    top: calc(100% + 8px);
+    right: 0;
+
+    width: min(300px, 76vw);
+    padding: 16px 18px;
+
+    background: #FFFFFF;
+    border: 1px solid #CCD9DE;
+    border-radius: 7px;
+
+    box-shadow:
+        0 8px 22px rgba(23, 52, 82, 0.13);
+
+    color: var(--text-secondary, #546575);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.rr-help-content strong {
+    color: var(--navy, #173452);
+}
+
+.rr-help-content p {
+    margin: 8px 0 0;
+}
+
+
+/* Zavřená nápověda: obsah vždy skrytý */
+
+.rr-page details.rr-help:not([open])
+    > .rr-help-content {
+    display: none !important;
+}
+
+
+/* Otevřená nápověda: obsah zobrazený */
+
+.rr-page details.rr-help[open]
+    > .rr-help-content {
+    display: block;
+}
+
+
+/* Žárovka – jiný vzhled, stejné chování */
+
+.rr-help-tip > summary {
+    width: auto;
+    height: auto;
+
+    padding: 8px 12px;
+    gap: 7px;
+
+    border-radius: 6px;
+    border-color: #E9DBBB;
+
+    background: #F8F3E9;
+    color: #836027;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rr-help-tip > summary:hover {
+    background: #F3EBD9;
+}
+
+.rr-help-tip .rr-help-content {
+    width: min(340px, 82vw);
+}
+
+
+/* ==========================================
+   11. GRAFY VEDLE SEBE
+   ========================================== */
+
+.rr-charts-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+    align-items: stretch;
+}
+
+.rr-chart-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rr-chart-panel h3 {
+    margin: 0 0 9px;
+    font-size: 18px;
+}
+
+.rr-chart-desc {
+    min-height: 66px;
+    margin: 0 0 14px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.rr-chart-box {
+    position: relative;
+
+    width: 100%;
+    height: 290px;
+    min-width: 0;
+}
+
+.rr-chart-box canvas {
+    max-width: 100%;
+}
+
+.rr-chart-note {
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   12. MATEMATIKA A INTERPRETACE
+   ========================================== */
+
+.rr-learning-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+    align-items: start;
+}
+
+.rr-learning-section {
+    min-width: 0;
+    scroll-margin-top: 20px;
+}
+
+.rr-learning-section > .rr-section-head {
+    min-height: 86px;
+    align-items: flex-start;
+}
+
+.rr-learning-section > .rr-section-head h2 {
+    font-size: 24px;
+}
+
+
+/* ==========================================
+   13. MATEMATICKÝ PRINCIP
+   ========================================== */
+
+.rr-formulas h3 {
+    margin: 0 0 13px;
+    font-size: 17px;
+}
+
+.rr-formulas > p {
+    margin: 13px 0;
+
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rr-equation {
+    padding: 15px 18px;
+
+    background: #F3F7F8;
+    border-radius: 5px;
+
+    color: var(--navy, #173452);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 2vw, 24px);
+
+    overflow-x: auto;
+}
+
+.rr-example {
+    margin-top: 13px;
+
+    color: var(--teal, #307A85);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.rr-formulas hr {
+    margin: 27px 0;
+
+    border: 0;
+    border-top: 1px solid var(--border, #DDE5E9);
+}
+
+
+/* ==========================================
+   14. INTERPRETACE
+   ========================================== */
+
+.rr-interpretation-item {
+    padding: 13px 0 20px;
+    margin-bottom: 16px;
+
+    border-top: 2px solid var(--teal, #307A85);
+}
+
+.rr-interpretation-item h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy, #173452);
+    font-size: 17px;
+}
+
+.rr-interpretation-item p {
+    margin: 0;
+
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rr-question {
+    margin-top: 10px;
+    padding: 22px;
+
+    background: #EDF3F4;
+    border-radius: 7px;
+}
+
+.rr-question h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy, #173452);
+    font-size: 17px;
+}
+
+.rr-question p {
+    margin: 0 0 14px;
+
+    color: var(--text-secondary, #546575);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rr-question summary {
+    color: var(--teal, #307A85);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rr-question details p {
+    margin: 13px 0 0;
+}
+
+.rr-question summary:focus-visible {
+    outline: 2px solid var(--amber, #D0A05B);
+    outline-offset: 4px;
+}
+
+.rr-build {
+    margin: 18px 0 0;
+
+    color: var(--text-muted, #70808D);
+    font-size: 11px;
+    text-align: right;
+}
+
+
+/* ==========================================
+   15. RESPONZIVNÍ ROZLOŽENÍ
+   ========================================== */
+
+@media (max-width: 760px) {
+
+    .rr-experiment-grid,
+    .rr-charts-grid,
+    .rr-learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rr-chart-box {
+        height: 300px;
+    }
+
+    .rr-chart-desc {
+        min-height: 0;
+    }
+
+    .rr-learning-grid {
+        gap: 32px;
+    }
+
+    .rr-learning-section > .rr-section-head {
+        min-height: 0;
+    }
+
+    .rr-learning-section:first-child {
+        padding-bottom: 28px;
+
+        border-bottom:
+            1px solid var(--border, #DDE5E9);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .relative-effects-page,
+    .rr-page {
+        padding-top: 24px;
+        padding-bottom: 45px;
+    }
+
+    .relative-effects-intro {
+        padding-bottom: 24px;
+    }
+
+    .relative-effects-intro h1 {
+        margin-bottom: 16px;
+    }
+
+    .relative-effects-modules .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .effects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .effects-card {
+        min-height: 185px;
+    }
+
+    .rr-section-head h2 {
+        font-size: 24px;
+    }
+
+    .rr-lead,
+    .module-lead {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .rr-local-nav {
+        gap: 11px 20px;
+    }
+
+    .rr-section {
+        margin-bottom: 25px;
+        padding-bottom: 25px;
+    }
+
+    .rr-panel {
+        padding: 20px;
+    }
+
+    .rr-chart-box {
+        height: 255px;
+    }
+
+    .rr-section-head {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .rr-question {
+        padding: 18px;
+    }
+
+    .rr-help-content {
+        width: min(280px, 82vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rr-page *,
+    .relative-effects-page * {
+        scroll-behavior: auto;
+    }
+}

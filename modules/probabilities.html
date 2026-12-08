@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pravděpodobnosti | HTA Probability Lab</title>
+<meta content="Interaktivní výuka pravděpodobností, intenzity rizika a modelových cyklů." name="description"/>
+<!-- Společná grafická identita -->
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<!-- Vzhled modulu Pravděpodobnosti -->
+<link href="../css/probabilities.css?v=2.2" rel="stylesheet"/>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- ======================================
+         HORNÍ NAVIGACE
+         ====================================== -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="container probability-module">
+<!-- ==================================
+             ÚVOD MODULU
+             ================================== -->
+<header class="module-heading">
+<a class="back-link" href="../index.html#moduly">
+                ← Zpět na výukové moduly
+            </a>
+<div class="module-kicker">
+                MODUL 01 / 06
+            </div>
+<h1>Pravděpodobnosti</h1>
+<p class="module-introduction">
+                Jak se pravděpodobnost události mění
+                s délkou sledovaného období? Jak ji
+                převést na délku modelového cyklu
+                a jak se projeví ve vývoji kohorty?
+            </p>
+</header><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#experiment">Experiment</a><a href="#grafy">Grafy</a><a href="#princip">Princip výpočtu</a><a href="#interpretace">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<!-- NAVIGACE V MODULU -->
+
+<!-- ==================================
+             01 / EXPERIMENT
+             ================================== -->
+<section class="module-section" id="experiment">
+<div class="section-heading-module">
+<span class="section-eyebrow">
+                    01 / EXPERIMENT
+                </span>
+<h2>
+                    Pravděpodobnost v modelových cyklech
+                </h2>
+</div>
+<p class="section-description">
+                Měňte vstupní parametry a sledujte,
+                jak ovlivňují pravděpodobnost události
+                a očekávaný počet událostí v modelované kohortě.
+            </p>
+<div class="experiment-grid">
+<!-- LEVÝ PANEL -->
+<div class="lab-panel parameters-panel">
+<h3>Vstupní parametry</h3>
+<!-- Roční pravděpodobnost -->
+<div class="form-group">
+<div class="input-heading">
+<label for="annualRisk">
+                                Roční pravděpodobnost události
+                            </label>
+<output for="annualRisk" id="annualRiskValue">
+                                20 %
+                            </output>
+</div>
+<input id="annualRisk" max="90" min="0" step="1" type="range" value="20"/>
+<div class="range-limits">
+<span>0 %</span>
+<span>90 %</span>
+</div>
+</div>
+<!-- Délka cyklu -->
+<div class="form-group">
+<label for="cycleLength">
+                            Délka modelového cyklu
+                        </label>
+<select id="cycleLength">
+<option value="1">1 měsíc</option>
+<option selected="" value="3">3 měsíce</option>
+<option value="6">6 měsíců</option>
+<option value="12">12 měsíců</option>
+</select>
+</div>
+<!-- Časový horizont -->
+<div class="form-group">
+<label for="timeHorizon">
+                            Časový horizont
+                        </label>
+<select id="timeHorizon">
+<option selected="" value="12">1 rok</option>
+<option value="24">2 roky</option>
+<option value="60">5 let</option>
+</select>
+</div>
+<!-- Kohorta -->
+<div class="form-group">
+<label for="cohortSize">
+                            Velikost výchozí kohorty
+                        </label>
+<select id="cohortSize">
+<option value="100">100 osob</option>
+<option selected="" value="1000">
+                                1 000 osob
+                            </option>
+<option value="10000">10 000 osob</option>
+</select>
+</div>
+<button class="reset-button" id="resetParameters" type="button">
+
+                        Obnovit výchozí nastavení
+
+                    </button>
+</div>
+<!-- PRAVÝ PANEL -->
+<div class="lab-panel results-panel">
+<h3>Výsledky modelu</h3>
+<div class="main-result">
+<span class="result-label">
+                            Pravděpodobnost události
+                            během jednoho cyklu
+                        </span>
+<output aria-live="polite" id="cycleProbability">
+                            5,43 %
+                        </output>
+<p>
+                            Podmíněná pravděpodobnost pro osobu,
+                            u které událost na začátku cyklu
+                            dosud nenastala.
+                        </p>
+</div>
+<div class="secondary-results">
+<div class="result-item">
+<span>Intenzita rizika (hazard)</span>
+<strong id="annualHazardValue">
+                                0,2231 / rok
+                            </strong>
+</div>
+<div class="result-item">
+<span>Počet modelových cyklů</span>
+<strong id="numberOfCycles">
+                                4
+                            </strong>
+</div>
+<div class="result-item">
+<span>
+                                Očekávané události
+                                v prvním cyklu
+                            </span>
+<strong id="firstCycleEvents">
+                                54,26
+                            </strong>
+</div>
+<div class="result-item">
+<span>
+                                Kumulativní pravděpodobnost
+                                do konce horizontu
+                            </span>
+<strong id="horizonProbability">
+                                20,00 %
+                            </strong>
+</div>
+</div>
+<p class="results-note">
+                        Počty událostí představují očekávané
+                        hodnoty, nikoliv skutečně pozorované
+                        počty pacientů.
+                    </p>
+</div>
+</div>
+</section>
+<!-- ==================================
+             02 / GRAFY
+             ================================== -->
+<section class="module-section" id="grafy">
+<div class="section-heading-module">
+<span class="section-eyebrow">
+                    02 / VIZUALIZACE
+                </span>
+<h2>Co se děje v čase?</h2>
+</div>
+<p class="section-description">
+                Porovnejte kumulativní pravděpodobnost
+                události s očekávanými novými událostmi
+                v jednotlivých modelových cyklech.
+            </p>
+<!-- DVA GRAFY VEDLE SEBE -->
+<div class="charts-grid">
+<!-- GRAF 1 -->
+<div class="lab-panel graph-panel">
+<div class="graph-heading">
+<h3>
+                            Kumulativní pravděpodobnost
+                        </h3>
+<p>
+                            Pravděpodobnost, že událost nastane
+                            do daného času. Body označují
+                            hranice modelových cyklů.
+                        </p>
+</div>
+<div class="chart-container">
+<canvas aria-label="Kumulativní pravděpodobnost události v čase a hranice modelových cyklů" id="probabilityChart" role="img">
+</canvas>
+</div>
+<div class="chart-legend">
+<span>
+<i aria-hidden="true" class="legend-line"></i>
+                            Kumulativní pravděpodobnost
+                        </span>
+<span>
+<i aria-hidden="true" class="legend-dot"></i>
+                            Hranice cyklů
+                        </span>
+<span>
+<i aria-hidden="true" class="legend-line hta-linear-legend"></i>
+                            Nesprávná lineární extrapolace
+                        </span>
+</div>
+</div>
+<!-- GRAF 2 -->
+<div class="lab-panel graph-panel">
+<div class="graph-heading">
+<h3>
+                            Nové události v cyklech
+                        </h3>
+<p>
+                            Očekávaný počet nových událostí
+                            během jednotlivých cyklů
+                            v modelované kohortě.
+                        </p>
+</div>
+<div class="chart-container">
+<canvas aria-label="Očekávané počty nových událostí v jednotlivých modelových cyklech" id="cohortChart" role="img">
+</canvas>
+</div>
+<p class="graph-explanation" id="cohortExplanation">
+                        Počty nových událostí v cyklech
+                        závisí také na počtu osob,
+                        u kterých událost dosud nenastala.
+                    </p>
+</div>
+</div>
+</section>
+<!-- ==================================
+             BLOKY 03 A 04 VEDLE SEBE
+             ================================== -->
+<div class="learning-grid">
+<!-- 03 / MATEMATICKÝ PRINCIP -->
+<section class="module-section learning-section" id="princip">
+<div class="section-heading-module">
+<span class="section-eyebrow">
+                        03 / MATEMATICKÝ PRINCIP
+                    </span>
+<h2>
+                        Jak se pravděpodobnost převádí?
+                    </h2>
+</div>
+<div class="lab-panel formula-panel">
+<h3>
+                        Krok 1 – Převod na intenzitu rizika
+                    </h3>
+<div class="formula">
+                        r = −ln(1 − p<sub>rok</sub>)
+                    </div>
+<p>
+                        Roční pravděpodobnost převedeme
+                        na konstantní roční intenzitu rizika.
+                    </p>
+<div class="formula-example" id="hazardCalculation">
+                        r = −ln(1 − 0,20) = 0,2231
+                    </div>
+<div class="formula-divider"></div>
+<h3>
+                        Krok 2 – Převod na délku cyklu
+                    </h3>
+<div class="formula">
+                        p<sub>cyklus</sub> =
+                        1 − exp(−r · Δt)
+                    </div>
+<p>
+                        Délku cyklu Δt vyjadřujeme v letech,
+                        protože r představuje roční intenzitu
+                        rizika.
+                    </p>
+<div class="formula-example" id="cycleCalculation">
+                        p = 1 − exp(−0,2231 × 3/12)
+                        = 5,43 %
+                    </div>
+<div class="formula-divider"></div>
+<h3>
+                        Krok 3 – Pravděpodobnost v horizontu
+                    </h3>
+<div class="formula">
+                        F(T) = 1 − exp(−r · T)
+                    </div>
+<p>
+                        Kumulativní pravděpodobnost
+                        do konce sledovaného období.
+                    </p>
+<div class="formula-example" id="horizonCalculation">
+                        F(1 rok) = 20,00 %
+                    </div>
+</div>
+</section>
+<!-- 04 / INTERPRETACE -->
+<section class="module-section learning-section" id="interpretace">
+<div class="section-heading-module">
+<span class="section-eyebrow">
+                        04 / INTERPRETACE
+                    </span>
+<h2>
+                        Jak výsledky správně chápat?
+                    </h2>
+</div>
+<div class="interpretation-panel">
+<div class="interpretation-block">
+<h3>
+                            Co znamená vypočtená hodnota?
+                        </h3>
+<p id="dynamicInterpretation">
+                            Pravděpodobnost události
+                            během tříměsíčního cyklu
+                            činí 5,43 %.
+                        </p>
+</div>
+<div class="interpretation-block">
+<h3>
+                            Jaké předpoklady používáme?
+                        </h3>
+<p>
+                            Předpokládáme konstantní intenzitu
+                            rizika v čase, homogenní kohortu,
+                            jednu sledovanou první událost
+                            a nepřítomnost konkurenčních rizik.
+                        </p>
+</div>
+<div class="interpretation-block">
+<h3>
+                            Na co si dát pozor?
+                        </h3>
+<p>
+                            Podmíněná pravděpodobnost během
+                            cyklu není totéž jako podíl
+                            původní kohorty, u kterého
+                            v daném cyklu nově nastane událost.
+                            Tyto hodnoty se mohou lišit.
+                        </p>
+</div>
+<div class="learning-question">
+<h3>Otázka k zamyšlení</h3>
+<p>
+                            Pokud je pravděpodobnost události
+                            ve stejně dlouhých cyklech
+                            konstantní, proč postupně klesá
+                            očekávaný počet nových událostí?
+                        </p>
+<details>
+<summary>
+                                Zobrazit vysvětlení
+                            </summary>
+<p>
+                                Stejná přechodová pravděpodobnost
+                                se v každém cyklu aplikuje
+                                pouze na osoby, u kterých
+                                událost dosud nenastala.
+                                Jejich počet postupně klesá,
+                                a proto klesá i očekávaný
+                                počet nových událostí.
+                            </p>
+</details>
+</div>
+</div>
+</section>
+</div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Správný převod a časté chyby</h2><p>Roční, dvouleté ani pětileté riziko nelze převádět na kratší cykly prostým dělením. Při konstantním hazardu platí <strong>p(cyklus) = 1 − (1 − p(T))<sup>Δt/T</sup></strong>. Jde o ekvivalent převodu přes hazard λ = −ln(1−p(T))/T.</p><div class="hta-calc" data-calc="prob"><label>Výchozí riziko (%) <input id="hta-p-risk" max="99.999" min="0" step="1" type="number" value="20"/></label><label>Riziko udané za <select id="hta-p-period"><option value="1">1 rok</option><option value="2">2 roky</option><option value="5">5 let</option></select></label><label>Cyklus <select id="hta-p-cycle"><option value="1">1 měsíc</option><option selected="" value="3">3 měsíce</option><option value="6">6 měsíců</option><option value="12">12 měsíců</option></select></label><output aria-live="polite" class="hta-result" id="hta-p-output"></output></div><p><strong>Proč konkurenční rizika?</strong> Pokud může pacient ze stejného stavu progredovat i zemřít, samostatně převedené izolované pravděpodobnosti se nemusí sčítat na správný celek. Viz <a href="markov.html">modul Markovovy modely a DES</a>.</p></section>
+</main>
+<!-- ======================================
+         FAKULTNÍ ZÁPATÍ
+         ====================================== -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského
+                        inženýrství ČVUT
+                    </h2>
+<p>
+                        České vysoké učení technické v Praze
+                    </p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>
+                    HTA Probability Lab · FBMI ČVUT
+                </span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../index.html">
+                        Úvodní stránka
+                    </a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<!-- Knihovna Chart.js musí být načtena jako první -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<!-- Vlastní výpočty a obsluha modulu -->
+<script src="../js/probabilities.js?v=2.2"></script>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>

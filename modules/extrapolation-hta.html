@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Extrapolace v HTA | HTA Probability Lab</title>
+<link href="../css/home.css?v=2.2" rel="stylesheet"/>
+<link href="../css/extrapolation.css?v=2.2" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js?v=2.2"></script>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../css/ui-refinements.css?v=2.2" rel="stylesheet"/>
+<link href="../css/didactic-extras.css?v=2.2" rel="stylesheet"/>
+<link href="../css/section-navigation.css?v=2.3.3" rel="stylesheet"/>    <script src="../js/theme-manager.js?v=0.5"></script>
+    <script src="../js/theme-effects.js?v=1.5"></script>
+    <link rel="stylesheet" href="../css/themes/oldschool.css?v=1.1">
+    <link rel="stylesheet" href="../css/themes/matrix.css?v=1.7">
+    <link rel="stylesheet" href="../css/themes/synthwave.css?v=1.0">
+    <link rel="stylesheet" href="../css/themes/synthwave-banner.css?v=1.2">
+    <link rel="stylesheet" href="../css/theme-switcher.css?v=0.1">
+</head>
+<body>
+<!-- Jednotná navigace HTA Probability Lab -->
+<header class="site-header">
+<div class="container header-inner">
+<a class="site-brand" href="../index.html">
+<svg aria-hidden="true" class="brand-symbol" viewbox="0 0 50 38">
+<path d="M3 5h11v7h10v8h10v8h12" fill="none" stroke="#83D6CD" stroke-width="2.8"></path>
+<circle cx="34" cy="28" fill="#D0A05B" r="3.2"></circle>
+</svg>
+<span>Interaktivní výuková laboratoř</span>
+</a>
+<nav aria-label="Hlavní navigace" class="main-navigation">
+<a href="../index.html#moduly">Moduly</a>
+                <label class="theme-control" for="hta-theme-select">Vzhled
+                    <select id="hta-theme-select" aria-label="Vzhled aplikace">
+                        <option value="classic">Klasický</option>
+                        <option value="oldschool">Oldschool</option>
+                        <option value="matrix">Kód</option>
+                        <option value="synthwave">Synthwave</option>
+                    </select>
+                </label>
+<a href="../o-projektu.html">O projektu</a>
+</nav>
+</div>
+</header>
+<main class="ex-page">
+<a class="ex-back" href="../index.html">
+    ← Zpět na přehled modulů
+  </a>
+<div class="ex-kicker">
+    MODUL 04 · EXTRAPOLACE PŘEŽITÍ
+  </div>
+<h1>Jak extrapolace ovlivňuje výsledky HTA?</h1>
+<p class="ex-lead">
+    Ze stejné pozorované Kaplanovy–Meierovy
+    křivky můžeme vytvořit několik dlouhodobých
+    projekcí přežití. Podívejme se, jak volba
+    extrapolace ovlivňuje očekávaný čas bez
+    události během horizontu ekonomického modelu.
+  </p><nav aria-label="Orientace na stránce" class="hta-section-navigation"><a href="#hta-experiment">Experiment</a><a href="#hta-results">Výsledky</a><a href="#hta-area">Plocha pod křivkou</a><a href="#hta-conclusion">Interpretace</a><a href="#prakticka-interpretace">Praktická interpretace</a></nav>
+<nav aria-label="Části modulu extrapolace" class="ex-tabs hta-submodule-navigation">
+<a class="ex-tab" href="extrapolation.html">
+      1 · Princip a parametrické modely
+    </a>
+<a aria-current="page" class="ex-tab active" href="extrapolation-hta.html">
+      2 · Extrapolace v HTA
+    </a>
+
+</nav>
+<!-- ======================================
+       01 / SPOLEČNÁ KM A EXTRAPOLACE
+       ====================================== -->
+<section class="ex-section" id="hta-experiment">
+<div class="ex-eyebrow">
+      01 / SPOLEČNÁ KM KŘIVKA
+    </div>
+<h2>Jedna studie, několik dlouhodobých projekcí</h2>
+<p class="ex-intro">
+      Pozorovaná KM křivka končí ve třetím roce.
+      Za tímto bodem pokračuje šest modelů.
+      Každý z nich používá stejný výchozí
+      bod, ale jiný předpoklad o budoucím
+      průběhu událostí.
+    </p>
+<div class="ex-grid">
+<div class="ex-panel">
+<h3>Nastavení HTA experimentu</h3>
+<div class="ex-field">
+<div class="ex-field-head">
+<label for="htaHorizon">
+              Horizont HTA modelu
+            </label>
+<output id="htaHorizonValue">20 let</output>
+</div>
+<input id="htaHorizon" max="30" min="5" step="1" type="range" value="20"/>
+<p class="ex-small">
+            Pozorování trvá 3 roky.
+            Zbývající část horizontu
+            je modelovaná.
+          </p>
+</div>
+<div class="ex-field">
+<div class="ex-field-head">
+<label for="htaTime">
+              Hodnocený čas
+            </label>
+<output id="htaTimeValue">10 let</output>
+</div>
+<input id="htaTime" max="20" min="0" step="0.5" type="range" value="10"/>
+</div>
+<h3>Zvýraznit extrapolaci</h3>
+<div class="ex-choice" id="htaModelButtons">
+<button aria-pressed="true" data-hta-model="all" type="button">
+            Všechny modely
+          </button>
+<button aria-pressed="false" data-hta-model="exponential" type="button">
+            Exponenciální
+          </button>
+<button aria-pressed="false" data-hta-model="weibull" type="button">
+            Weibullův
+          </button>
+<button aria-pressed="false" data-hta-model="lognormal" type="button">
+            Log-normální
+          </button>
+<button aria-pressed="false" data-hta-model="gompertz" type="button">Gompertzův</button>
+<button aria-pressed="false" data-hta-model="loglogistic" type="button">Log-logistický</button>
+<button aria-pressed="false" data-hta-model="gengamma" type="button">Zobecněné gama</button>
+</div>
+</div>
+<div class="ex-panel">
+<h3>Průběh přežití v HTA modelu</h3>
+<div class="ex-chart">
+<canvas aria-label="Pozorovaná KM křivka
+                  a šest extrapolací přežití" id="htaMainChart" role="img">
+</canvas>
+</div>
+<p class="ex-small">
+          Do 3. roku používáme pozorovanou
+          Kaplanovu–Meierovu křivku.
+          Od konce 3. roku pokračuje
+          každá modelová projekce.
+          Svislá čára označuje konec pozorování.
+        </p>
+<div class="ex-callout" id="htaInterpretation" style="margin-top:18px">
+          Dlouhodobé výsledky jsou závislé
+          na extrapolačním předpokladu.
+        </div></div>
+</div>
+</section>
+<!-- ======================================
+       02 / VÝSLEDKY V KONKRÉTNÍM ČASE
+       ====================================== -->
+<section class="ex-section" id="hta-results">
+<div class="ex-eyebrow">
+      02 / VÝSLEDNÉ PŘEŽITÍ
+    </div>
+<h2>Jak rozdílné jsou modelové výsledky?</h2>
+<p class="ex-intro">
+      Porovnejte předpokládané přežití
+      ve zvoleném čase a vybraných
+      budoucích letech.
+    </p>
+<div class="ex-panel">
+<p class="hta-scroll-hint">↔ Tabulku se šesti modely lze posunout vodorovně.</p><div class="ex-table-wrap">
+<table class="ex-table">
+<thead>
+<tr>
+<th>Výstup</th>
+<th>Exponenciální</th>
+<th>Weibullův</th>
+<th>Log-normální</th><th>Zobecněné gama</th><th>Log-logistický</th><th>Gompertzův</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td id="htaSelectedTimeLabel">
+                Přežití po 10 letech
+              </td>
+<td id="htaSelectedExp">—</td>
+<td id="htaSelectedWei">—</td>
+<td id="htaSelectedLog">—</td><td id="htaSelectedGG">—</td><td id="htaSelectedLL">—</td><td id="htaSelectedGom">—</td>
+</tr>
+<tr>
+<td>Přežití po 5 letech</td>
+<td id="hta5Exp">—</td>
+<td id="hta5Wei">—</td>
+<td id="hta5Log">—</td><td id="hta5GG">—</td><td id="hta5LL">—</td><td id="hta5Gom">—</td>
+</tr>
+<tr>
+<td>Přežití po 10 letech</td>
+<td id="hta10Exp">—</td>
+<td id="hta10Wei">—</td>
+<td id="hta10Log">—</td><td id="hta10GG">—</td><td id="hta10LL">—</td><td id="hta10Gom">—</td>
+</tr>
+<tr>
+<td>Přežití po 20 letech</td>
+<td id="hta20Exp">—</td>
+<td id="hta20Wei">—</td>
+<td id="hta20Log">—</td><td id="hta20GG">—</td><td id="hta20LL">—</td><td id="hta20Gom">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="ex-small">
+        Hodnoty pro 20 let lze porovnat
+        i při kratším nastaveném horizontu,
+        ale nejsou pak součástí výsledku
+        daného HTA modelu.
+      </p>
+</div>
+</section>
+<!-- ======================================
+       03 / PLOCHA POD KŘIVKOU
+       ====================================== -->
+<section class="ex-section" id="hta-area">
+<div class="ex-eyebrow">
+      03 / PLOCHA POD KŘIVKOU
+    </div>
+<h2>Kolik očekávaného času pochází z extrapolace?</h2>
+<p class="ex-intro">
+      Plocha pod křivkou přežití představuje
+      očekávaný čas bez sledované události
+      do daného horizontu.
+
+      Rozdělíme ji na pozorovanou část
+      a část odhadovanou za koncem studie.
+    </p>
+<div class="ex-grid">
+<div class="ex-panel">
+<h3>Vyberte model</h3>
+<div class="ex-choice" id="htaAreaButtons">
+<button aria-pressed="true" data-area-model="exponential" type="button">
+            Exponenciální model
+          </button>
+<button aria-pressed="false" data-area-model="weibull" type="button">
+            Weibullův model
+          </button>
+<button aria-pressed="false" data-area-model="lognormal" type="button">
+            Log-normální model
+          </button>
+<button aria-pressed="false" data-area-model="gompertz" type="button">Gompertzův</button>
+<button aria-pressed="false" data-area-model="loglogistic" type="button">Log-logistický</button>
+<button aria-pressed="false" data-area-model="gengamma" type="button">Zobecněné gama</button>
+</div>
+<div class="ex-results" style="margin-top:20px">
+<div class="ex-result">
+<span>Čas bez události v pozorované části</span>
+<output id="htaObservedArea">—</output>
+</div>
+<div class="ex-result">
+<span>Čas bez události z extrapolace</span>
+<output id="htaProjectedArea">—</output>
+</div>
+<div class="ex-result">
+<span>Celkový očekávaný čas bez události</span>
+<output id="htaTotalArea">—</output>
+</div>
+<div class="ex-result">
+<span>Podíl výsledku z extrapolace</span>
+<output id="htaProjectedShare">—</output>
+</div>
+</div>
+</div>
+<div class="ex-panel">
+<h3>Pozorovaná a extrapolovaná plocha</h3>
+<div class="ex-chart medium">
+<canvas aria-label="Plocha pod křivkou
+                  přežití rozdělená na pozorovanou
+                  a extrapolovanou část" id="htaAreaChart" role="img">
+</canvas>
+</div>
+<p class="ex-small">
+          Plocha má jednotku let.
+          Nejde o QALY, protože zde
+          nezohledňujeme kvalitu života.
+          Neuvažujeme konkurenční rizika.
+        </p>
+<div class="ex-callout" id="htaAreaExplanation" style="margin-top:18px">
+          Plocha pod křivkou se sčítá
+          z pozorované a extrapolované části.
+        </div></div>
+</div>
+</section>
+<!-- ======================================
+       04 / INTERPRETACE
+       ====================================== -->
+<section class="ex-section" id="hta-conclusion">
+<div class="ex-eyebrow">
+      04 / INTERPRETACE
+    </div>
+<h2>Proč volba extrapolace v HTA záleží?</h2>
+<div class="ex-two">
+<div class="ex-panel">
+<h3>Stejné pozorování, jiné výsledky</h3>
+<p class="ex-desc">
+          Všechny modely vycházejí ze stejné
+          pozorované křivky a stejného posledního
+          bodu studie. Přesto se mohou lišit
+          v očekávaném času bez události.
+        </p>
+<p class="ex-desc">
+          Rozdíly mohou ovlivnit výsledky
+          ekonomického modelu, například
+          dobu strávenou ve zdravotním stavu,
+          náklady nebo QALY při následném
+          zapojení užitků.
+        </p>
+</div>
+<div class="ex-panel">
+<h3>Delší horizont znamená větší roli předpokladů</h3>
+<p class="ex-desc">
+          Čím dále extrapolujeme za pozorovaná
+          data, tím důležitější je klinická
+          věrohodnost předpokládaného průběhu.
+        </p>
+<p class="ex-desc">
+          Nejvyšší přežití automaticky neznamená
+          nejlepší model a nejnižší přežití
+          nemusí být nejrealističtější.
+        </p>
+</div>
+</div>
+<div class="ex-callout teal" style="margin-top:20px">
+<strong>Důležité:</strong>
+      Tento nástroj slouží k pochopení vlivu
+      extrapolačních předpokladů. Nejde o klinickou
+      predikci ani automatický výběr vhodného modelu.
+      V reálném HTA hodnocení je nutné zohlednit
+      dostupná klinická data, biologickou věrohodnost
+      a dlouhodobé externí informace.
+    </div>
+<section aria-label="Doplnění výukového vysvětlení" class="hta-didactic" id="prakticka-interpretace"><p class="hta-eyebrow">DOPLNĚNÍ · PRAKTICKÁ INTERPRETACE</p><h2>Vztah přežití a výsledku HTA</h2><p>Plocha pod křivkou přežití do horizontu T je <strong>RMST(T) = ∫ S(t) dt</strong>. Podíl výsledku pocházející z extrapolované části ukazuje, nakolik výstup závisí na předpokladech za horizontem studie.</p><p>V praxi se často napojuje pozorované KM přežití v čase t* na podmíněné přežití modelu: <strong>S(t) = S<sub>KM</sub>(t*) · S<sub>model</sub>(t) / S<sub>model</sub>(t*)</strong> pro t &gt; t*. Při výběru t* je nutné zohlednit nejistotu konce KM křivky.</p><p>Prověřuje se také mortalita obecné populace, trvání účinku léčby, možnost vyhasínání účinku (waning) a rozdíly mezi společným a samostatným modelováním ramen.</p></section><div class="ex-next">
+<strong>Co bude následovat?</strong>
+<p class="ex-desc">
+        V dalších modulech využijeme funkce přežití
+        a pravděpodobnosti při přechodu k
+        Markovovým modelům a simulacím.
+      </p>
+<a href="../index.html">
+        Zpět na přehled modulů →
+      </a>
+</div>
+</section>
+<div class="ex-footer">
+    Modul 04 · Extrapolace v HTA · sestavení 1.0
+  </div>
+</main>
+<script src="../js/extrapolation.js?v=2.2"></script>
+<script src="../js/extrapolation-hta.js?v=2.2"></script>
+<!-- Jednotné fakultní zápatí -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-main">
+<!-- Dočasná značka do dodání oficiálního loga -->
+<div aria-hidden="true" class="faculty-mark">
+                    ČVUT
+                </div>
+<div class="faculty-information">
+<h2>
+                        Fakulta biomedicínského inženýrství ČVUT
+                    </h2>
+<p>České vysoké učení technické v Praze</p>
+<p>
+                        Výukový nástroj pro oblast hodnocení
+                        zdravotnických technologií
+                        a zdravotně-ekonomického modelování.
+                    </p>
+</div>
+</div>
+<div class="footer-bottom">
+<span>HTA Probability Lab · FBMI ČVUT</span>
+<nav aria-label="Odkazy v zápatí">
+<a href="../o-projektu.html">O projektu</a>
+<a href="../o-projektu.html#metodika">
+                        Metodika a zdroje
+                    </a>
+<a href="../o-projektu.html#upozorneni">
+                        Upozornění
+                    </a>
+</nav>
+</div>
+</div>
+</footer>
+<script src="../js/didactic-extras.js?v=2.2"></script>
+</body>
+</html>
