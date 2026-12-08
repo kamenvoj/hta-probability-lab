@@ -12,7 +12,7 @@ Obsah i kód jsou poskytovány pod licencí [Creative Commons Uveďte původ–N
 
 Aplikaci můžete volně používat, sdílet a upravovat pro nekomerční účely, pokud uvedete původ, například:
 
-> HTA Probability Lab. V. Kamenský, FBMI ČVUT v Praze. https://kamenvoj.github.io/hta-probability-lab/
+> HTA Probability Lab. V. Kamenský, G. Donin, O. Gajdoš. FBMI ČVUT v Praze, 2026. https://kamenvoj.github.io/hta-probability-lab/
 
 ## Použité knihovny
 
