@@ -432,26 +432,24 @@ a {
     padding-bottom: 24px;
 }
 
-/* Oficiální logo ČVUT dle Grafického manuálu identity ČVUT (2020).
-   Výška čtverce 88 px ≈ 24 mm (doporučené minimum, kap. 1.16).
-   Soubory se nesmí přebarvovat ani deformovat (kap. 1.43) –
+/* Oficiální logo FBMI ČVUT dle Grafického manuálu identity ČVUT (2020),
+   kap. 1.19 (základní) a 1.20 (negativ). Výška čtverce ≈ 87 px,
+   tj. nad minimem 10 mm pro loga fakult (kap. 1.16).
+   Logo se nesmí přebarvovat ani deformovat (kap. 1.44) –
    motivy proto přepínají jen mezi povolenými variantami. */
 .faculty-mark {
-    width: 180px;
+    width: 292px;
+    max-width: 100%;
     height: 88px;
     flex-shrink: 0;
 
-    background: url("../assets/cvut/logo_CVUT.svg") no-repeat center / contain;
+    background: url("../assets/cvut/fbmi_logo.svg") no-repeat left center / contain;
 }
 
-/* Kód: negativ s lineárním rámečkem – klidné tmavé pozadí (kap. 1.5) */
-html[data-theme="matrix"] .faculty-mark {
-    background-image: url("../assets/cvut/logo_CVUT_negativ.svg");
-}
-
-/* Synthwave: bílé inverzní čtverce – vhodné i na pestré podklady (kap. 1.5) */
+/* Kód a Synthwave: negativ na tmavém pozadí (kap. 1.20) */
+html[data-theme="matrix"] .faculty-mark,
 html[data-theme="synthwave"] .faculty-mark {
-    background-image: url("../assets/cvut/logo_CVUT_doplnkova_verze_negativ.svg");
+    background-image: url("../assets/cvut/fbmi_logo_negativ.svg");
 }
 
 @media (max-width: 600px) {
