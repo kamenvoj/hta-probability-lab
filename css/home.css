@@ -428,25 +428,36 @@ a {
 .footer-main {
     display: flex;
     align-items: flex-start;
-    gap: 23px;
+    gap: 28px; /* ochranná zóna ≥ 1/5 čtverce (kap. 1.14) */
     padding-bottom: 24px;
 }
 
+/* Oficiální logo ČVUT dle Grafického manuálu identity ČVUT (2020).
+   Výška čtverce 88 px ≈ 24 mm (doporučené minimum, kap. 1.16).
+   Soubory se nesmí přebarvovat ani deformovat (kap. 1.43) –
+   motivy proto přepínají jen mezi povolenými variantami. */
 .faculty-mark {
-    width: 65px;
-    height: 65px;
+    width: 180px;
+    height: 88px;
     flex-shrink: 0;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: url("../assets/cvut/logo_CVUT.svg") no-repeat center / contain;
+}
 
-    background: var(--navy);
-    color: var(--white);
+/* Kód: negativ s lineárním rámečkem – klidné tmavé pozadí (kap. 1.5) */
+html[data-theme="matrix"] .faculty-mark {
+    background-image: url("../assets/cvut/logo_CVUT_negativ.svg");
+}
 
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+/* Synthwave: bílé inverzní čtverce – vhodné i na pestré podklady (kap. 1.5) */
+html[data-theme="synthwave"] .faculty-mark {
+    background-image: url("../assets/cvut/logo_CVUT_doplnkova_verze_negativ.svg");
+}
+
+@media (max-width: 600px) {
+    .footer-main {
+        flex-direction: column;
+    }
 }
 
 .faculty-information h2 {
@@ -611,7 +622,7 @@ a {
     }
 
     .footer-main {
-        gap: 15px;
+        gap: 18px;
     }
 }
 
