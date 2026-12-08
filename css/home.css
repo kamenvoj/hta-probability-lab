@@ -349,15 +349,14 @@ a {
     scroll-margin-top: 20px;
 }
 
-/* Ve vzhledech, kde má sekce vlastní pozadí a rámeček,
-   odsadit text od okraje. Klasický vzhled pozadí nemá. */
-html:is([data-theme="oldschool"],[data-theme="matrix"],[data-theme="synthwave"]) .about-section {
+/* Vnitřní odsazení sekcí – jednotně ve všech vzhledech. */
+.about-section {
     padding-left: 32px;
     padding-right: 32px;
 }
 
 @media (max-width: 600px) {
-    html:is([data-theme="oldschool"],[data-theme="matrix"],[data-theme="synthwave"]) .about-section {
+    .about-section {
         padding-left: 18px;
         padding-right: 18px;
     }
